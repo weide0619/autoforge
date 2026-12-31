@@ -37,3 +37,14 @@ On resume, a DONE step is reused only when the tool, tool version, request diges
 ## Independent evaluation set
 
 `eval/independent/` holds a second quote pair (project Kestrel, BOM REV-D, suppliers Northwind and Meridian, lines 021–048) and 39 questions in English, Chinese and Malay written before any pipeline run. `eval/score.py` accepts `fixture`, `labels_path` and `output_path`, and keeps the original heldout mapping as the regression set. `eval/summarize.py` reports pass rate by trial, language and difficulty, false accepts, wrong quantities, cross-supplier leaks, over-refusals, citation exactness, latency percentiles, tokens, calls and retries. Results before and after the Malay planner fix are kept side by side; see `docs/independent-eval.md`.
+
+## FlowEngine receipt link
+
+`POST /api/cases` accepts an optional `flow_run_id`. The server reads `GET {FLOWENGINE_URL}/v1/runs/{id}/receipt` (read-only, default `http://127.0.0.1:8450`), then verifies the envelope against the snapshot reports before any case row is written:
+
+- schema version is `flowengine.receipt/v1` and state is `SUCCEEDED` (a pending or failed run answers 409 from FlowEngine and is rejected);
+- `input_digest` equals `sha256` of canonical `{"reports":[A,B]}` for the snapshot reports (shared rule: compact UTF-8 JSON, sorted keys, no ASCII escaping; `fixtures/receipt-vector.json` is asserted by both the Go and Python suites);
+- the two report entries match supplier, project, BOM revision and id, quote id/revision, audit run id and each report's canonical digest;
+- `line_key` exists in both reports with a verifiable quantity, and each `shortage` equals `max(0, need - qty)` from the source rows; quotes must list exactly the two suppliers.
+
+Any mismatch returns 409 and creates no case. A case is keyed by `(flow_run_id, snapshot digest)`: repeating the same question returns the original case regardless of the Idempotency-Key, while a different question for the same run returns 409. The verified summary is stored with the case (`flow` in API responses) and recorded as a `flow_receipt` step. Approval and export recompute the snapshot digest, so editing the stored snapshot afterwards answers 409 STALE_SOURCE for both. `scripts/flow_link_e2e.py` runs the real two-service acceptance and writes `docs/flow-link-e2e.json`.

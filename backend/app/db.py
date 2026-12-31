@@ -76,6 +76,10 @@ def initialize():
         db.execute(
             "UPDATE steps SET state='UNKNOWN',error='Interrupted before completion',ended_at=unixepoch() WHERE state='INTENT'"
         )
+        columns = {row["name"] for row in db.execute("PRAGMA table_info(cases)")}
+        for name in ("flow_run_id", "flow_digest", "flow_receipt"):
+            if name not in columns:
+                db.execute(f"ALTER TABLE cases ADD COLUMN {name} TEXT")
 
 
 class StepLog:
@@ -163,6 +167,8 @@ def view(db, row):
     case = dict(row)
     for field in ("snapshot", "fingerprint", "request_key"):
         case.pop(field)
+    receipt = case.pop("flow_receipt", None)
+    case["flow"] = json.loads(receipt) if receipt else None
     case["result"] = json.loads(case["result"]) if case["result"] else None
     draft = db.execute(
         "SELECT * FROM drafts WHERE case_id=? ORDER BY revision DESC LIMIT 1", (row["id"],)
@@ -187,3 +193,10 @@ def view(db, row):
         )
     ]
     return case
+
+
+def linked_case(db, run_id, flow_digest):
+    """Return the case already bound to this FlowEngine run and snapshot, if any."""
+    return db.execute(
+        "SELECT * FROM cases WHERE flow_run_id=? AND flow_digest=?", (run_id, flow_digest)
+    ).fetchone()

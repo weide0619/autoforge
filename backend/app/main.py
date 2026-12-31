@@ -9,8 +9,9 @@ from fastapi import FastAPI, Header, HTTPException, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import flowlink
 from .agent import investigate
-from .db import StepLog, budget_used, connect, digest, encode, initialize, save_draft, view
+from .db import StepLog, budget_used, connect, digest, encode, initialize, linked_case, save_draft, view
 from .provider import MAX_BYTES, MAX_CALLS, LocalModel
 from .reports import ROOT, Reports
 
@@ -32,6 +33,7 @@ class Question(Body):
     question: str = Field(min_length=1, max_length=500)
     mode: Literal["rules", "local", "replay"] = "rules"
     quote_ids: tuple[int, int] | None = None
+    flow_run_id: str | None = Field(default=None, max_length=64)
 
 
 class Version(Body):
@@ -67,6 +69,25 @@ def load_reports(ids):
         raise HTTPException(503, "Source unavailable") from exc
     except (KeyError, ValueError, TypeError) as exc:
         raise HTTPException(422, "Invalid source pair") from exc
+
+
+def load_flow_receipt(run_id, reports):
+    try:
+        with httpx.Client(
+            base_url=os.environ.get("FLOWENGINE_URL", "http://127.0.0.1:8450"), timeout=5, trust_env=False
+        ) as client:
+            envelope = flowlink.fetch(client, run_id)
+    except flowlink.ReceiptError as exc:
+        raise HTTPException(409, f"Flow receipt rejected: {exc}") from exc
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, "FlowEngine unavailable") from exc
+    try:
+        verified = flowlink.verify(envelope, reports)
+    except flowlink.ReceiptError as exc:
+        raise HTTPException(409, f"Flow receipt rejected: {exc}") from exc
+    if verified["run_id"] != run_id:
+        raise HTTPException(409, "Flow receipt rejected: run id mismatch")
+    return verified
 
 
 def recheck(case):
@@ -105,6 +126,11 @@ def run(sid):
     try:
         journal = StepLog(sid, version, snapshot)
         result = investigate(row["question"], reports, model=model, replay=replay, steps=journal)
+        if row["flow_receipt"]:
+            result["flow"] = json.loads(row["flow_receipt"])
+            result["steps"].append(
+                {"tool": "flow_receipt", "verified": True, "run_id": result["flow"]["run_id"]}
+            )
         state = "NEEDS_REVIEW" if result["draft"] else "ANSWERED"
     except (httpx.HTTPError, ValueError, KeyError) as exc:
         state = "INTERRUPTED"
@@ -140,17 +166,28 @@ def create(
         body.quote_ids is not None or body.question != "Draft a request for Supplier A line 004."
     ):
         raise HTTPException(422, "Replay requires the bundled draft scenario")
+    if body.flow_run_id is not None and body.mode == "replay":
+        raise HTTPException(422, "Replay does not accept a FlowEngine run")
     fp = digest(body.model_dump())
     with connect() as db:
         if previous := existing(db, key, fp):
             return previous
     reports = load_reports(body.quote_ids)
+    flow = load_flow_receipt(body.flow_run_id, reports) if body.flow_run_id else None
+    snapshot_digest = digest(reports.raw)
     sid = uuid4().hex
     with connect(True) as db:
         if previous := existing(db, key, fp):
             return previous
+        if flow:
+            row = linked_case(db, body.flow_run_id, snapshot_digest)
+            if row:
+                if row["question"] == body.question and row["mode"] == body.mode:
+                    return view(db, row)
+                raise HTTPException(409, "FlowEngine run already linked to another case")
         db.execute(
-            "INSERT INTO cases(id,request_key,fingerprint,question,mode,state,source,snapshot) VALUES(?,?,?,?,?,'INVESTIGATING',?,?)",
+            "INSERT INTO cases(id,request_key,fingerprint,question,mode,state,source,snapshot,flow_run_id,flow_digest,flow_receipt)"
+            " VALUES(?,?,?,?,?,'INVESTIGATING',?,?,?,?,?)",
             (
                 sid,
                 key,
@@ -159,6 +196,9 @@ def create(
                 body.mode,
                 "live" if body.quote_ids else "snapshot",
                 encode(reports.raw),
+                body.flow_run_id,
+                snapshot_digest if flow else None,
+                encode(flow) if flow else None,
             ),
         )
         db.execute("INSERT INTO attempts(case_id,version,state) VALUES(?,1,'INVESTIGATING')", (sid,))
@@ -212,6 +252,10 @@ def lookup(db, did):
     case = read(db, draft["case_id"])
     if case["version"] != draft["revision"]:
         raise HTTPException(409, "Stale draft")
+    content = json.loads(draft["content"])
+    actual = digest([case["id"], case["version"], content, digest(json.loads(case["snapshot"]))])
+    if actual != draft["digest"]:
+        raise HTTPException(409, "STALE_SOURCE")
     return draft, case
 
 

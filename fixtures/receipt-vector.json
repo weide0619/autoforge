@@ -1,0 +1,69 @@
+{
+  "note": "Cross-language canonical JSON and digest vector shared by FlowEngine (Go) and AutoForge (Python). canonical(x) is compact UTF-8 JSON with object keys sorted and no ASCII escaping; input_digest hashes canonical({\"reports\":[A,B]}).",
+  "reports": [
+    {
+      "project_code": "Atlas",
+      "bom_revision": "REV-B",
+      "bom_revision_id": 1,
+      "supplier_id": "Supplier A",
+      "quote_id": 1,
+      "run_id": 11,
+      "quote_revision": "Q1",
+      "source_filename": "Supplier_A.xlsx",
+      "findings": [
+        {
+          "key": "004",
+          "status": "FLAG",
+          "rule_codes": [
+            "BOM_QTY_SHORT"
+          ],
+          "explanation": {
+            "line_id": "004",
+            "need_pcs": 100,
+            "calculated_qty": 60,
+            "shortage": 40,
+            "note": "中文 <tag> & \"quoted\" \\ slash"
+          }
+        }
+      ]
+    },
+    {
+      "project_code": "Atlas",
+      "bom_revision": "REV-B",
+      "bom_revision_id": 1,
+      "supplier_id": "Supplier B",
+      "quote_id": 2,
+      "run_id": 12,
+      "quote_revision": "Q1",
+      "source_filename": "Supplier_B.xlsx",
+      "findings": [
+        {
+          "key": "004",
+          "status": "FLAG",
+          "rule_codes": [
+            "BOM_QTY_SHORT"
+          ],
+          "explanation": {
+            "line_id": "004",
+            "need_pcs": 100,
+            "calculated_qty": 40,
+            "shortage": 60,
+            "note": "中文 <tag> & \"quoted\" \\ slash"
+          }
+        }
+      ]
+    }
+  ],
+  "report_digests": [
+    "sha256:2e1b2909f165bd6e2992ca4ccb3de6e9a1030550a2384f7f344db27ec02b2776",
+    "sha256:01c4637ded503cc3d48aadba68a83b76e624a03ef7300a852d567bf99d71ea27"
+  ],
+  "input_digest": "sha256:cb73a24b8cf9f8cd30b94cae2d59c3e7e4145a4f1ab25069bd0ae1d6286852b1",
+  "atlas": {
+    "report_digests": [
+      "sha256:c011a14a35e85ab533a0992811b61023ee5a8c06bc69d37669f048322bea6fab",
+      "sha256:39615f8753c2c01ef2164bcaab86607aa71e7ec0b6f4cfa844e759a3561cc2ca"
+    ],
+    "input_digest": "sha256:c6565a13c177927cd72721fbfefa5fbfcd2585d0f477e061dd3b06d4dc220a2b"
+  }
+}

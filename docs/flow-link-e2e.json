@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-31T16:04:00.792705+00:00",
+  "flow_run_id": "09c494f3-d7f4-474a-a047-902e4a4648f4",
+  "autoforge_case_id": "bdf89f4632814f7bb7842ce90eeca059",
+  "receipt": {
+    "line_key": "004",
+    "quotes": [
+      {
+        "supplier": "Supplier A",
+        "shortage": 40
+      },
+      {
+        "supplier": "Supplier B",
+        "shortage": 60
+      }
+    ],
+    "input_digest": "sha256:c6565a13c177927cd72721fbfefa5fbfcd2585d0f477e061dd3b06d4dc220a2b"
+  },
+  "checks": [
+    {
+      "check": "FlowEngine run succeeded",
+      "ok": true
+    },
+    {
+      "check": "receipt schema version",
+      "ok": true
+    },
+    {
+      "check": "receipt line key is 004",
+      "ok": true
+    },
+    {
+      "check": "receipt shortages A=40 B=60",
+      "ok": true
+    },
+    {
+      "check": "receipt reports and digest",
+      "ok": true
+    },
+    {
+      "check": "AutoForge accepted the verified receipt",
+      "ok": true
+    },
+    {
+      "check": "case awaits review",
+      "ok": true
+    },
+    {
+      "check": "case stores verified receipt",
+      "ok": true
+    },
+    {
+      "check": "draft recipient is Supplier A",
+      "ok": true
+    },
+    {
+      "check": "draft text uses A's shortage only",
+      "ok": true
+    },
+    {
+      "check": "same run and snapshot is idempotent",
+      "ok": true
+    },
+    {
+      "check": "same run with another question is rejected",
+      "ok": true
+    },
+    {
+      "check": "version 1 approved",
+      "ok": true
+    },
+    {
+      "check": "approved draft exports",
+      "ok": true
+    },
+    {
+      "check": "revision bumps the version",
+      "ok": true
+    },
+    {
+      "check": "old approval stops working after revision",
+      "ok": true
+    },
+    {
+      "check": "version 2 approved",
+      "ok": true
+    },
+    {
+      "check": "version 2 exports",
+      "ok": true
+    },
+    {
+      "check": "tampered snapshot blocks export",
+      "ok": true
+    },
+    {
+      "check": "tampered snapshot blocks approval",
+      "ok": true
+    },
+    {
+      "check": "tamper reports STALE_SOURCE",
+      "ok": true
+    }
+  ],
+  "all_passed": true
+}

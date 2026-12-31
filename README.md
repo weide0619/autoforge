@@ -70,9 +70,13 @@ The blind run scored 38/39 for rules and tools: Malay "sebut harga" (quotation) 
 - The model budget is cumulative across resumes (4 calls, 12,000 estimated bytes) and `POST /api/cases/{id}/resume` returns 409 when it is exhausted or after three resumes. A concurrent second resume with the same version returns 409.
 - `Reports.live` rejects missing fields, a repeated alias, invalid JSON and version mismatches with 422, and answers 503 when the upstream is unreachable. A finding that changes while the version metadata stays the same invalidates approval and export with 409 STALE_SOURCE.
 
+## FlowEngine receipt link
+
+`POST /api/cases` accepts an optional `flow_run_id` and reads `GET {FLOWENGINE_URL}/v1/runs/{id}/receipt` (default `http://127.0.0.1:8450`). Before a case is created the envelope is verified against the snapshot reports: schema `flowengine.receipt/v1`, state SUCCEEDED, canonical input digest over both reports, report metadata and per-report digests, line key present in both reports with each shortage equal to `max(0, need - qty)`, and exactly one quote per supplier. A mismatch returns 409 and creates no case; a failed run returns 409; an unreachable FlowEngine returns 503. Cases are keyed by `(flow_run_id, snapshot digest)`: repeating the question returns the same case, another question for the same run returns 409. Approval and export recompute the snapshot digest, so editing the stored snapshot answers 409 STALE_SOURCE for both. `scripts/flow_link_e2e.py` drives both live services; the recorded run is in [flow-link-e2e.json](docs/flow-link-e2e.json) (21 checks). The digest rule is pinned by `fixtures/receipt-vector.json`, asserted by both Go and Python tests.
+
 ## Verification
 
-Local results include 35 Python tests at 92.07% statement coverage, a Chrome workflow, and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace. Identity is a self-entered reviewer name. Resume retries inference using the saved source with the cumulative per-case budget.
+Local results include 58 Python tests at 92.72% statement coverage, a Chrome workflow, and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace. Identity is a self-entered reviewer name. Resume retries inference using the saved source with the cumulative per-case budget.
 
 ```sh
 uv run ruff check backend tests eval
