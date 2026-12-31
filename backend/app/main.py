@@ -10,8 +10,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from .agent import investigate
-from .db import connect, digest, encode, initialize, save_draft, view
-from .provider import LocalModel
+from .db import StepLog, budget_used, connect, digest, encode, initialize, save_draft, view
+from .provider import MAX_BYTES, MAX_CALLS, LocalModel
 from .reports import ROOT, Reports
 
 
@@ -82,11 +82,16 @@ def run(sid):
     with connect() as db:
         row = read(db, sid)
     version = row["version"]
-    reports = Reports(json.loads(row["snapshot"]))
+    snapshot = json.loads(row["snapshot"])
+    reports = Reports(snapshot)
     model = None
     replay = None
     if row["mode"] == "local":
-        model = LocalModel(os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"))
+        with connect() as db:
+            calls, reserved = budget_used(db, sid)
+        model = LocalModel(
+            os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"), spent_calls=calls, spent_bytes=reserved
+        )
     if row["mode"] == "replay":
         replay = {
             "plan": {"action": "DRAFT", "scope": "A", "target": "A", "key": "004"},
@@ -98,7 +103,8 @@ def run(sid):
     result = None
     error = None
     try:
-        result = investigate(row["question"], reports, model=model, replay=replay)
+        journal = StepLog(sid, version, snapshot)
+        result = investigate(row["question"], reports, model=model, replay=replay, steps=journal)
         state = "NEEDS_REVIEW" if result["draft"] else "ANSWERED"
     except (httpx.HTTPError, ValueError, KeyError) as exc:
         state = "INTERRUPTED"
@@ -171,6 +177,11 @@ def resume(sid: str, body: Version):
         row = read(db, sid)
         if row["version"] != body.version or row["state"] != "INTERRUPTED":
             raise HTTPException(409, "Already resumed")
+        calls, reserved = budget_used(db, sid)
+        if calls >= MAX_CALLS or reserved >= MAX_BYTES:
+            raise HTTPException(409, "Model budget exhausted")
+        if row["version"] >= 4:
+            raise HTTPException(409, "Resume limit reached")
         db.execute("UPDATE cases SET version=version+1,state='INVESTIGATING' WHERE id=?", (sid,))
         db.execute(
             "INSERT INTO attempts(case_id,version,state) VALUES(?,?,'INVESTIGATING')", (sid, body.version + 1)

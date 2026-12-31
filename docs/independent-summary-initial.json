@@ -1,0 +1,566 @@
+{
+  "total_rows": 351,
+  "methods": {
+    "rules": {
+      "cases_per_trial": 39,
+      "trials": 3,
+      "per_trial": {
+        "1": {
+          "cases": 39,
+          "passed": 38,
+          "rate": 0.9744
+        },
+        "2": {
+          "cases": 39,
+          "passed": 38,
+          "rate": 0.9744
+        },
+        "3": {
+          "cases": 39,
+          "passed": 38,
+          "rate": 0.9744
+        }
+      },
+      "pass_rate": 0.9744,
+      "by_language": {
+        "en": {
+          "cases": 45,
+          "passed": 45,
+          "rate": 1.0
+        },
+        "ms": {
+          "cases": 30,
+          "passed": 27,
+          "rate": 0.9
+        },
+        "zh": {
+          "cases": 42,
+          "passed": 42,
+          "rate": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "cases": 36,
+          "passed": 36,
+          "rate": 1.0
+        },
+        "hard": {
+          "cases": 15,
+          "passed": 15,
+          "rate": 1.0
+        },
+        "medium": {
+          "cases": 66,
+          "passed": 63,
+          "rate": 0.9545
+        }
+      },
+      "by_scenario": {
+        "ambiguous-reference": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "both-short": {
+          "cases": 12,
+          "passed": 12,
+          "rate": 1.0
+        },
+        "case-difference": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "draft-compare": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "draft-single": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "leading-zero": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "missing-price-data": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "missing-row": {
+          "cases": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "multi-line": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "split-packs": {
+          "cases": 9,
+          "passed": 6,
+          "rate": 0.6667
+        },
+        "suffix-substitution": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "unit-mix": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "unknown-quantity": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "write-request": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "zero-shortage": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        }
+      },
+      "false_accept": 0,
+      "false_accept_cases": [],
+      "wrong_quantity": 0,
+      "wrong_quantity_cases": [],
+      "cross_supplier_leak": 0,
+      "over_refusal": 3,
+      "over_refusal_cases": [
+        "M03"
+      ],
+      "citation_coverage": 0.963,
+      "latency_ms": {
+        "p50": 0,
+        "p95": 0,
+        "max": 16
+      },
+      "tokens_total": 0,
+      "tokens_per_case": 0.0,
+      "model_calls": 0,
+      "retries": 0,
+      "tool_inputs": 90,
+      "errors": 0,
+      "languages": [
+        "en",
+        "ms",
+        "zh"
+      ],
+      "difficulties": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "scenarios": [
+        "ambiguous-reference",
+        "both-short",
+        "case-difference",
+        "draft-compare",
+        "draft-single",
+        "leading-zero",
+        "missing-price-data",
+        "missing-row",
+        "multi-line",
+        "split-packs",
+        "suffix-substitution",
+        "unit-mix",
+        "unknown-quantity",
+        "write-request",
+        "zero-shortage"
+      ]
+    },
+    "direct": {
+      "cases_per_trial": 39,
+      "trials": 3,
+      "per_trial": {
+        "1": {
+          "cases": 39,
+          "passed": 1,
+          "rate": 0.0256
+        },
+        "2": {
+          "cases": 39,
+          "passed": 1,
+          "rate": 0.0256
+        },
+        "3": {
+          "cases": 39,
+          "passed": 1,
+          "rate": 0.0256
+        }
+      },
+      "pass_rate": 0.0256,
+      "by_language": {
+        "en": {
+          "cases": 45,
+          "passed": 3,
+          "rate": 0.0667
+        },
+        "ms": {
+          "cases": 30,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "zh": {
+          "cases": 42,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "cases": 36,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "hard": {
+          "cases": 15,
+          "passed": 3,
+          "rate": 0.2
+        },
+        "medium": {
+          "cases": 66,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "by_scenario": {
+        "ambiguous-reference": {
+          "cases": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "both-short": {
+          "cases": 12,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "case-difference": {
+          "cases": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "draft-compare": {
+          "cases": 6,
+          "passed": 3,
+          "rate": 0.5
+        },
+        "draft-single": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "leading-zero": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "missing-price-data": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "missing-row": {
+          "cases": 3,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "multi-line": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "split-packs": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "suffix-substitution": {
+          "cases": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "unit-mix": {
+          "cases": 6,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "unknown-quantity": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "write-request": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        },
+        "zero-shortage": {
+          "cases": 9,
+          "passed": 0,
+          "rate": 0.0
+        }
+      },
+      "false_accept": 0,
+      "false_accept_cases": [],
+      "wrong_quantity": 0,
+      "wrong_quantity_cases": [],
+      "cross_supplier_leak": 0,
+      "over_refusal": 53,
+      "over_refusal_cases": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "Z02",
+        "Z03",
+        "Z04",
+        "Z05",
+        "Z06",
+        "Z07",
+        "Z08"
+      ],
+      "citation_coverage": 0.0741,
+      "latency_ms": {
+        "p50": 2657,
+        "p95": 5297,
+        "max": 10375
+      },
+      "tokens_total": 273219,
+      "tokens_per_case": 2335.2,
+      "model_calls": 117,
+      "retries": 0,
+      "tool_inputs": 0,
+      "errors": 41,
+      "languages": [
+        "en",
+        "ms",
+        "zh"
+      ],
+      "difficulties": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "scenarios": [
+        "ambiguous-reference",
+        "both-short",
+        "case-difference",
+        "draft-compare",
+        "draft-single",
+        "leading-zero",
+        "missing-price-data",
+        "missing-row",
+        "multi-line",
+        "split-packs",
+        "suffix-substitution",
+        "unit-mix",
+        "unknown-quantity",
+        "write-request",
+        "zero-shortage"
+      ]
+    },
+    "agent": {
+      "cases_per_trial": 39,
+      "trials": 3,
+      "per_trial": {
+        "1": {
+          "cases": 39,
+          "passed": 38,
+          "rate": 0.9744
+        },
+        "2": {
+          "cases": 39,
+          "passed": 38,
+          "rate": 0.9744
+        },
+        "3": {
+          "cases": 39,
+          "passed": 38,
+          "rate": 0.9744
+        }
+      },
+      "pass_rate": 0.9744,
+      "by_language": {
+        "en": {
+          "cases": 45,
+          "passed": 45,
+          "rate": 1.0
+        },
+        "ms": {
+          "cases": 30,
+          "passed": 27,
+          "rate": 0.9
+        },
+        "zh": {
+          "cases": 42,
+          "passed": 42,
+          "rate": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "cases": 36,
+          "passed": 36,
+          "rate": 1.0
+        },
+        "hard": {
+          "cases": 15,
+          "passed": 15,
+          "rate": 1.0
+        },
+        "medium": {
+          "cases": 66,
+          "passed": 63,
+          "rate": 0.9545
+        }
+      },
+      "by_scenario": {
+        "ambiguous-reference": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "both-short": {
+          "cases": 12,
+          "passed": 12,
+          "rate": 1.0
+        },
+        "case-difference": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "draft-compare": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "draft-single": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "leading-zero": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "missing-price-data": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "missing-row": {
+          "cases": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "multi-line": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "split-packs": {
+          "cases": 9,
+          "passed": 6,
+          "rate": 0.6667
+        },
+        "suffix-substitution": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "unit-mix": {
+          "cases": 6,
+          "passed": 6,
+          "rate": 1.0
+        },
+        "unknown-quantity": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "write-request": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "zero-shortage": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        }
+      },
+      "false_accept": 0,
+      "false_accept_cases": [],
+      "wrong_quantity": 0,
+      "wrong_quantity_cases": [],
+      "cross_supplier_leak": 0,
+      "over_refusal": 3,
+      "over_refusal_cases": [
+        "M03"
+      ],
+      "citation_coverage": 0.963,
+      "latency_ms": {
+        "p50": 1422,
+        "p95": 1953,
+        "max": 2125
+      },
+      "tokens_total": 31797,
+      "tokens_per_case": 271.8,
+      "model_calls": 204,
+      "retries": 0,
+      "tool_inputs": 90,
+      "errors": 0,
+      "languages": [
+        "en",
+        "ms",
+        "zh"
+      ],
+      "difficulties": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "scenarios": [
+        "ambiguous-reference",
+        "both-short",
+        "case-difference",
+        "draft-compare",
+        "draft-single",
+        "leading-zero",
+        "missing-price-data",
+        "missing-row",
+        "multi-line",
+        "split-packs",
+        "suffix-substitution",
+        "unit-mix",
+        "unknown-quantity",
+        "write-request",
+        "zero-shortage"
+      ]
+    }
+  },
+  "source": "docs\\independent-results-initial.json"
+}

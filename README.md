@@ -4,6 +4,8 @@
 
 A local procurement investigation desk. Compare quotes, trace shortages to original rows, and approve a follow-up draft for exactly one supplier. The demo uses [BOMGuard](https://github.com/weide0619/bomguard) reports from Atlas REV-B.
 
+![Replay the blocked claim, approve, then revise](docs/demo.gif)
+
 ![Supplier comparison](docs/desktop.png)
 
 ## Run locally
@@ -50,9 +52,27 @@ uv run python eval/local.py --heldout --typed
 
 The evaluation launches a temporary local Ollama process on 127.0.0.1:11485. The scripts replace their result files. The earlier intent-run and assisted-run files are exploratory ten-question traces with prior prompt versions.
 
+## Independent evaluation
+
+A second synthetic quote pair (Kestrel REV-D, suppliers Northwind and Meridian, lines 021–048) with 39 questions in English, Chinese and Malay was written before any pipeline ran on it. `eval/score.py` now takes `fixture`, `labels_path` and `output_path`; `eval/summarize.py` reports pass rate by trial, language and difficulty plus false accepts, wrong quantities, cross-supplier leaks, over-refusals, citation exactness, latency, tokens, calls and retries.
+
+| Method | Passed by round | False accept | Wrong qty | Cross-supplier | Over-refusal | Citation exact | P50 / P95 ms | Tokens |
+|---|---|---:|---:|---:|---:|---:|---|---:|
+| Rules | 39/39 · 39/39 · 39/39 | 0 | 0 | 0 | 0 | 100% | 0 / 0 | 0 |
+| Qwen 2.5 3B direct | 1/39 · 1/39 · 1/39 | 0 | 0 | 0 | 53 | 7.4% | 2547 / 4969 | 273,219 |
+| Tools + Qwen 2.5 3B | 39/39 · 39/39 · 39/39 | 0 | 0 | 0 | 0 | 100% | 1297 / 1703 | 32,016 |
+
+The blind run scored 38/39 for rules and tools: Malay "sebut harga" (quotation) matched the price regex and was answered INSUFFICIENT. Fixing the regex (no question was edited) brought both to 39/39; the heldout regression set still scores 30/30. Rules remain the default because the model again added latency and tokens without changing the score. The direct baseline mostly over-refuses and overflows its output cap when it lists many claims. Both the initial and final result files are kept. [Method, initial run and limits](docs/independent-eval.md) · [Initial summary](docs/independent-summary-initial.md) · [Final summary](docs/independent-results-summary.md)
+
+## Recovery, steps and adapter limits
+
+- Each model call is journaled in `steps(case_id, attempt, step, tool, tool_version, request_digest, input_digest, state, result, tokens, reserved)`: INTENT before the request, DONE afterwards, FAILED with `tokens = null` and the reserved estimate when the call fails. A resumed attempt reuses a DONE step only when tool, tool version, request digest and snapshot digest all match; a failed verify is recomputed.
+- The model budget is cumulative across resumes (4 calls, 12,000 estimated bytes) and `POST /api/cases/{id}/resume` returns 409 when it is exhausted or after three resumes. A concurrent second resume with the same version returns 409.
+- `Reports.live` rejects missing fields, a repeated alias, invalid JSON and version mismatches with 422, and answers 503 when the upstream is unreachable. A finding that changes while the version metadata stays the same invalidates approval and export with 409 STALE_SOURCE.
+
 ## Verification
 
-Local results include 23 Python tests at 88.52% statement coverage, a Chrome workflow, and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace. Identity is a self-entered reviewer name. Resume retries inference using the saved source, with a fresh per-attempt budget.
+Local results include 35 Python tests at 92.07% statement coverage, a Chrome workflow, and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace. Identity is a self-entered reviewer name. Resume retries inference using the saved source with the cumulative per-case budget.
 
 ```sh
 uv run ruff check backend tests eval

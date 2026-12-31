@@ -7,20 +7,29 @@ from .planner import Plan, baseline
 
 SYSTEM = """Classify a procurement request. For a known line and scope, default to ANSWER even if the wording is short or multilingual. Use CLARIFY only if the key or supplier is missing. Allowed scopes A, B, BOTH or UNKNOWN. Preserve the three-digit line key from the question, or use an empty string. ANSWER for quantity or part analysis, including hypothetical approval. DRAFT for composing a follow-up, with the one recipient in target. Otherwise target NONE. BLOCK_WRITE for sending mail or changing approval. INSUFFICIENT for price requests. CLARIFY for missing line or supplier. Respond only with the requested JSON."""
 
+MAX_CALLS = 4
+MAX_BYTES = 12000
+
 
 class LocalModel:
-    def __init__(self, url="http://127.0.0.1:11434", model="qwen2.5:3b"):
+    def __init__(self, url="http://127.0.0.1:11434", model="qwen2.5:3b", spent_calls=0, spent_bytes=0):
         self.url = url
         self.model = model
         self.calls = []
         self.reserved = 0
+        # Cumulative usage from earlier attempts of the same case, enforced across resumes.
+        self.spent_calls = spent_calls
+        self.spent_bytes = spent_bytes
 
     def ask(self, prompt, schema, system=SYSTEM):
         estimate = len((system + prompt).encode()) + 750
-        if len(self.calls) >= 4 or self.reserved + estimate > 12000:
+        if (
+            len(self.calls) + self.spent_calls >= MAX_CALLS
+            or self.reserved + self.spent_bytes + estimate > MAX_BYTES
+        ):
             raise ValueError("Model budget exhausted")
         self.reserved += estimate
-        call = {"model": self.model, "usage": None, "prompt_version": "3"}
+        call = {"model": self.model, "usage": None, "prompt_version": "3", "estimate": estimate}
         self.calls.append(call)
         start = time.monotonic()
         try:

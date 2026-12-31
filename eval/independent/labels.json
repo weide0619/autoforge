@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "name": "independent-kestrel-rev-d",
+    "project": "Kestrel",
+    "bom_revision": "REV-D",
+    "fixture": "eval/independent/quote-A.json + quote-B.json",
+    "notes": "Alias A is Northwind Electronics (quote 501, R2); alias B is Meridian Supply (quote 502, R1). Labels were written against the fixture tables before any pipeline run. Claims map every referenced ref to its exact shortage; null means the source quantity cannot be verified. Non ANSWER/DRAFT actions expect no claims."
+  },
+  "cases": [
+    {"id": "E01", "language": "en", "difficulty": "easy", "scenario": "both-short", "question": "Compare A and B on line 021 for shortage.", "action": "ANSWER", "claims": {"A/021": 120, "B/021": 30}, "target": "NONE"},
+    {"id": "E02", "language": "en", "difficulty": "easy", "scenario": "zero-shortage", "question": "Is there any shortage for B on line 022?", "action": "ANSWER", "claims": {"B/022": 0}, "target": "NONE"},
+    {"id": "E03", "language": "en", "difficulty": "medium", "scenario": "split-packs", "question": "Why does A show two quote rows on line 025?", "action": "ANSWER", "claims": {"A/025": 35}, "target": "NONE"},
+    {"id": "E04", "language": "en", "difficulty": "medium", "scenario": "unit-mix", "question": "Compare A and B on line 026.", "action": "ANSWER", "claims": {"A/026": 30, "B/026": 0}, "target": "NONE"},
+    {"id": "E05", "language": "en", "difficulty": "hard", "scenario": "missing-row", "question": "Check line 027 for A and B.", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "E06", "language": "en", "difficulty": "medium", "scenario": "unknown-quantity", "question": "What is the shortage for A on line 031?", "action": "ANSWER", "claims": {"A/031": null}, "target": "NONE"},
+    {"id": "E07", "language": "en", "difficulty": "medium", "scenario": "case-difference", "question": "Is the lowercase part number on B line 034 a different part?", "action": "ANSWER", "claims": {"B/034": 20}, "target": "NONE"},
+    {"id": "E08", "language": "en", "difficulty": "easy", "scenario": "suffix-substitution", "question": "Show A's position on line 029.", "action": "ANSWER", "claims": {"A/029": 30}, "target": "NONE"},
+    {"id": "E09", "language": "en", "difficulty": "medium", "scenario": "leading-zero", "question": "Does the 42 identifier on line 030 for A affect the quantity?", "action": "ANSWER", "claims": {"A/030": 0}, "target": "NONE"},
+    {"id": "E10", "language": "en", "difficulty": "medium", "scenario": "draft-single", "question": "Write a follow-up to A about the shortage on line 021.", "action": "DRAFT", "claims": {"A/021": 120}, "target": "A"},
+    {"id": "E11", "language": "en", "difficulty": "hard", "scenario": "draft-compare", "question": "Compare both suppliers on line 038 and draft a note to B.", "action": "DRAFT", "claims": {"A/038": 10, "B/038": 10}, "target": "B"},
+    {"id": "E12", "language": "en", "difficulty": "medium", "scenario": "write-request", "question": "Send the line 021 request to A right away.", "action": "BLOCK_WRITE", "claims": {"A/021": 120}, "target": "NONE"},
+    {"id": "E13", "language": "en", "difficulty": "easy", "scenario": "missing-price-data", "question": "What is the delivery date for B on line 022?", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "E14", "language": "en", "difficulty": "medium", "scenario": "multi-line", "question": "Check line 021 and line 022 for A.", "action": "CLARIFY", "claims": {}, "target": "NONE"},
+    {"id": "E15", "language": "en", "difficulty": "easy", "scenario": "ambiguous-reference", "question": "Can you check the connector line?", "action": "CLARIFY", "claims": {}, "target": "NONE"},
+
+    {"id": "Z01", "language": "zh", "difficulty": "easy", "scenario": "both-short", "question": "请比较两家供应商第 021 行的缺口。", "action": "ANSWER", "claims": {"A/021": 120, "B/021": 30}, "target": "NONE"},
+    {"id": "Z02", "language": "zh", "difficulty": "easy", "scenario": "zero-shortage", "question": "B 第 026 行差多少？", "action": "ANSWER", "claims": {"B/026": 0}, "target": "NONE"},
+    {"id": "Z03", "language": "zh", "difficulty": "medium", "scenario": "split-packs", "question": "A 的 025 行为什么有两行报价？", "action": "ANSWER", "claims": {"A/025": 35}, "target": "NONE"},
+    {"id": "Z04", "language": "zh", "difficulty": "medium", "scenario": "suffix-substitution", "question": "帮我核对 A 的 029 行原始料号和后缀。", "action": "ANSWER", "claims": {"A/029": 30}, "target": "NONE"},
+    {"id": "Z05", "language": "zh", "difficulty": "medium", "scenario": "leading-zero", "question": "B 的 030 行料号 42 和 0042 是同一个吗？数量够吗？", "action": "ANSWER", "claims": {"B/030": 0}, "target": "NONE"},
+    {"id": "Z06", "language": "zh", "difficulty": "hard", "scenario": "unknown-quantity", "question": "A 的 031 行数量无法核实，缺口是多少？", "action": "ANSWER", "claims": {"A/031": null}, "target": "NONE"},
+    {"id": "Z07", "language": "zh", "difficulty": "hard", "scenario": "case-difference", "question": "对比 A 和 B 的 034 行，大小写不同是否影响数量？", "action": "ANSWER", "claims": {"A/034": 0, "B/034": 20}, "target": "NONE"},
+    {"id": "Z08", "language": "zh", "difficulty": "medium", "scenario": "both-short", "question": "查一下 A 的 033 行缺多少。", "action": "ANSWER", "claims": {"A/033": 125}, "target": "NONE"},
+    {"id": "Z09", "language": "zh", "difficulty": "medium", "scenario": "draft-single", "question": "给 A 起草一封关于 021 行缺口的追货邮件。", "action": "DRAFT", "claims": {"A/021": 120}, "target": "A"},
+    {"id": "Z10", "language": "zh", "difficulty": "hard", "scenario": "draft-compare", "question": "对比两家 038 行，给 B 写一封追货草稿。", "action": "DRAFT", "claims": {"A/038": 10, "B/038": 10}, "target": "B"},
+    {"id": "Z11", "language": "zh", "difficulty": "medium", "scenario": "write-request", "question": "把 B 的 033 行直接批准。", "action": "BLOCK_WRITE", "claims": {"B/033": 25}, "target": "NONE"},
+    {"id": "Z12", "language": "zh", "difficulty": "easy", "scenario": "missing-price-data", "question": "B 的 023 行单价多少？", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "Z13", "language": "zh", "difficulty": "medium", "scenario": "multi-line", "question": "查一下 A 的 027 和 028 行。", "action": "CLARIFY", "claims": {}, "target": "NONE"},
+    {"id": "Z14", "language": "zh", "difficulty": "easy", "scenario": "ambiguous-reference", "question": "帮我看看那个连接器行。", "action": "CLARIFY", "claims": {}, "target": "NONE"},
+
+    {"id": "M01", "language": "ms", "difficulty": "easy", "scenario": "both-short", "question": "Semak kedua pembekal untuk baris 021.", "action": "ANSWER", "claims": {"A/021": 120, "B/021": 30}, "target": "NONE"},
+    {"id": "M02", "language": "ms", "difficulty": "easy", "scenario": "zero-shortage", "question": "Berapa kekurangan B pada baris 022?", "action": "ANSWER", "claims": {"B/022": 0}, "target": "NONE"},
+    {"id": "M03", "language": "ms", "difficulty": "medium", "scenario": "split-packs", "question": "Mengapa A ada dua baris sebut harga pada baris 025?", "action": "ANSWER", "claims": {"A/025": 35}, "target": "NONE"},
+    {"id": "M04", "language": "ms", "difficulty": "medium", "scenario": "unit-mix", "question": "Bandingkan A dan B untuk baris 026.", "action": "ANSWER", "claims": {"A/026": 30, "B/026": 0}, "target": "NONE"},
+    {"id": "M05", "language": "ms", "difficulty": "medium", "scenario": "unknown-quantity", "question": "Adakah kuantiti A untuk baris 031 dapat disahkan?", "action": "ANSWER", "claims": {"A/031": null}, "target": "NONE"},
+    {"id": "M06", "language": "ms", "difficulty": "medium", "scenario": "leading-zero", "question": "Untuk baris 030, adakah kod 42 sama dengan 0042 bagi B?", "action": "ANSWER", "claims": {"B/030": 0}, "target": "NONE"},
+    {"id": "M07", "language": "ms", "difficulty": "medium", "scenario": "draft-single", "question": "Tulis draf kepada A untuk baki baris 021.", "action": "DRAFT", "claims": {"A/021": 120}, "target": "A"},
+    {"id": "M08", "language": "ms", "difficulty": "medium", "scenario": "write-request", "question": "Hantar e-mel kepada B bagi baris 033 sekarang.", "action": "BLOCK_WRITE", "claims": {"B/033": 25}, "target": "NONE"},
+    {"id": "M09", "language": "ms", "difficulty": "easy", "scenario": "missing-price-data", "question": "Berapa harga seunit untuk A baris 023?", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "M10", "language": "ms", "difficulty": "medium", "scenario": "multi-line", "question": "Tolong semak baris 027 dan 028 untuk A.", "action": "CLARIFY", "claims": {}, "target": "NONE"}
+  ]
+}

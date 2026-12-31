@@ -1,0 +1,1274 @@
+{
+  "project_code": "Kestrel",
+  "bom_revision": "REV-D",
+  "bom_revision_id": 7,
+  "run_id": 9001,
+  "quote_id": 501,
+  "source_filename": "Northwind_Quote.xlsx",
+  "supplier_id": "Northwind Electronics",
+  "quote_revision": "R2",
+  "findings": [
+    {
+      "key": "021",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "021",
+        "maker_required": "Renesas",
+        "mpn_required": "R5F100LEA",
+        "maker_quoted": "Renesas",
+        "mpn_quoted": "R5F100LEA",
+        "need_pcs": 300,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 120,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 2
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 2,
+        "quote_rows": [
+          2
+        ]
+      }
+    },
+    {
+      "key": "022",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "022",
+        "maker_required": "Microchip",
+        "mpn_required": "PIC16F1938-I/SO",
+        "maker_quoted": "Microchip",
+        "mpn_quoted": "PIC16F1938-I/SO",
+        "need_pcs": 250,
+        "packs": 25,
+        "pcs_per_pack": 10,
+        "calculated_qty": 250,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "25",
+            "pcs_per_pack": "10",
+            "calculated": 250,
+            "source_row": 3
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 3,
+        "quote_rows": [
+          3
+        ]
+      }
+    },
+    {
+      "key": "023",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "023",
+        "maker_required": "NXP",
+        "mpn_required": "LPC11U35FHI33",
+        "maker_quoted": "NXP",
+        "mpn_quoted": "LPC11U35FHI33",
+        "need_pcs": 90,
+        "packs": 6,
+        "pcs_per_pack": 10,
+        "calculated_qty": 60,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "6",
+            "pcs_per_pack": "10",
+            "calculated": 60,
+            "source_row": 4
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 4,
+        "quote_rows": [
+          4
+        ]
+      }
+    },
+    {
+      "key": "024",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "024",
+        "maker_required": "ON Semi",
+        "mpn_required": "NCV33272ADR2G",
+        "maker_quoted": "ON Semi",
+        "mpn_quoted": "NCV33272ADR2G",
+        "need_pcs": 160,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 60,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 5
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 5,
+        "quote_rows": [
+          5
+        ]
+      }
+    },
+    {
+      "key": "025",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_SPLIT_LINE_SUMMED",
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "025",
+        "maker_required": "Vishay",
+        "mpn_required": "CRCW060310K0FKEA",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "CRCW060310K0FKEA",
+        "need_pcs": 240,
+        "packs": null,
+        "pcs_per_pack": null,
+        "calculated_qty": 205,
+        "shortage": 35,
+        "quoted_rows": [
+          {
+            "packs": "5",
+            "pcs_per_pack": "25",
+            "calculated": 125,
+            "source_row": 6
+          },
+          {
+            "packs": "4",
+            "pcs_per_pack": "20",
+            "calculated": 80,
+            "source_row": 7
+          }
+        ],
+        "split_summed": true,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_SPLIT_LINE_SUMMED"
+          },
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 6,
+        "quote_rows": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "key": "026",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "026",
+        "maker_required": "Murata",
+        "mpn_required": "GRM31CR71H225KA88L",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM31CR71H225KA88L",
+        "need_pcs": 120,
+        "packs": 9,
+        "pcs_per_pack": 10,
+        "calculated_qty": 90,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "9",
+            "pcs_per_pack": "10",
+            "calculated": 90,
+            "source_row": 8
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 8,
+        "quote_rows": [
+          8
+        ]
+      }
+    },
+    {
+      "key": "027",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "027",
+        "maker_required": "TDK",
+        "mpn_required": "C1608X7R1E104K080AA",
+        "maker_quoted": "TDK",
+        "mpn_quoted": "C1608X7R1E104K080AA",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 9
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 9,
+        "quote_rows": [
+          9
+        ]
+      }
+    },
+    {
+      "key": "029",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX",
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "029",
+        "maker_required": "Analog Devices",
+        "mpn_required": "ADXL345BCCZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "ADXL345BCCZ-RL",
+        "need_pcs": 80,
+        "packs": 5,
+        "pcs_per_pack": 10,
+        "calculated_qty": 50,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "5",
+            "pcs_per_pack": "10",
+            "calculated": 50,
+            "source_row": 10
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX"
+          },
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 10,
+        "quote_rows": [
+          10
+        ]
+      }
+    },
+    {
+      "key": "030",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_LEADING_ZERO_LOST"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "030",
+        "maker_required": "Bourns",
+        "mpn_required": "0042",
+        "maker_quoted": "Bourns",
+        "mpn_quoted": "42",
+        "need_pcs": 60,
+        "packs": 6,
+        "pcs_per_pack": 10,
+        "calculated_qty": 60,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "6",
+            "pcs_per_pack": "10",
+            "calculated": 60,
+            "source_row": 11
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_LEADING_ZERO_LOST"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 11,
+        "quote_rows": [
+          11
+        ]
+      }
+    },
+    {
+      "key": "031",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_INVALID_PACKING"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "031",
+        "maker_required": "Infineon",
+        "mpn_required": "IPD90N04S4-04",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IPD90N04S4-04",
+        "need_pcs": 110,
+        "packs": null,
+        "pcs_per_pack": null,
+        "calculated_qty": null,
+        "shortage": null,
+        "quoted_rows": [
+          {
+            "packs": "n/a",
+            "pcs_per_pack": "n/a",
+            "calculated": null,
+            "source_row": 12
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_INVALID_PACKING"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 12,
+        "quote_rows": [
+          12
+        ]
+      }
+    },
+    {
+      "key": "032",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "032",
+        "maker_required": "STMicro",
+        "mpn_required": "L7805CD2T",
+        "maker_quoted": "STMicro",
+        "mpn_quoted": "L7805CD2T",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 13
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 13,
+        "quote_rows": [
+          13
+        ]
+      }
+    },
+    {
+      "key": "033",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "033",
+        "maker_required": "TE Connectivity",
+        "mpn_required": "1-2199298-2",
+        "maker_quoted": "TE Connectivity",
+        "mpn_quoted": "1-2199298-2",
+        "need_pcs": 500,
+        "packs": 15,
+        "pcs_per_pack": 25,
+        "calculated_qty": 375,
+        "shortage": 125,
+        "quoted_rows": [
+          {
+            "packs": "15",
+            "pcs_per_pack": "25",
+            "calculated": 375,
+            "source_row": 14
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 14,
+        "quote_rows": [
+          14
+        ]
+      }
+    },
+    {
+      "key": "034",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "034",
+        "maker_required": "TI",
+        "mpn_required": "LM358DR",
+        "maker_quoted": "TI",
+        "mpn_quoted": "lm358dr",
+        "need_pcs": 70,
+        "packs": 7,
+        "pcs_per_pack": 10,
+        "calculated_qty": 70,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "7",
+            "pcs_per_pack": "10",
+            "calculated": 70,
+            "source_row": 15
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 15,
+        "quote_rows": [
+          15
+        ]
+      }
+    },
+    {
+      "key": "035",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "035",
+        "maker_required": "Diodes Inc",
+        "mpn_required": "BAT54S-7-F",
+        "maker_quoted": "Diodes Inc",
+        "mpn_quoted": "BAT54S-7-F",
+        "need_pcs": 320,
+        "packs": 12,
+        "pcs_per_pack": 25,
+        "calculated_qty": 300,
+        "shortage": 20,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "25",
+            "calculated": 300,
+            "source_row": 16
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 16,
+        "quote_rows": [
+          16
+        ]
+      }
+    },
+    {
+      "key": "036",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "036",
+        "maker_required": "Wurth",
+        "mpn_required": "744043680",
+        "maker_quoted": "Wurth",
+        "mpn_quoted": "744043680",
+        "need_pcs": 45,
+        "packs": 6,
+        "pcs_per_pack": 5,
+        "calculated_qty": 30,
+        "shortage": 15,
+        "quoted_rows": [
+          {
+            "packs": "6",
+            "pcs_per_pack": "5",
+            "calculated": 30,
+            "source_row": 17
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 17,
+        "quote_rows": [
+          17
+        ]
+      }
+    },
+    {
+      "key": "037",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "037",
+        "maker_required": "Amphenol",
+        "mpn_required": "10118193-0001LF",
+        "maker_quoted": "Amphenol",
+        "mpn_quoted": "10118193-0001LF",
+        "need_pcs": 600,
+        "packs": 60,
+        "pcs_per_pack": 10,
+        "calculated_qty": 600,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "60",
+            "pcs_per_pack": "10",
+            "calculated": 600,
+            "source_row": 18
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 18,
+        "quote_rows": [
+          18
+        ]
+      }
+    },
+    {
+      "key": "038",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "038",
+        "maker_required": "Kemet",
+        "mpn_required": "C0805C104K5RACTU",
+        "maker_quoted": "Kemet",
+        "mpn_quoted": "C0805C104K5RACTU",
+        "need_pcs": 130,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 10,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 19
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 19,
+        "quote_rows": [
+          19
+        ]
+      }
+    },
+    {
+      "key": "039",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "039",
+        "maker_required": "Littelfuse",
+        "mpn_required": "0466002.NR",
+        "maker_quoted": "Littelfuse",
+        "mpn_quoted": "0466002.NR",
+        "need_pcs": 210,
+        "packs": 15,
+        "pcs_per_pack": 10,
+        "calculated_qty": 150,
+        "shortage": 60,
+        "quoted_rows": [
+          {
+            "packs": "15",
+            "pcs_per_pack": "10",
+            "calculated": 150,
+            "source_row": 20
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 20,
+        "quote_rows": [
+          20
+        ]
+      }
+    },
+    {
+      "key": "040",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "040",
+        "maker_required": "Molex",
+        "mpn_required": "0532610474",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "0532610474",
+        "need_pcs": 95,
+        "packs": 15,
+        "pcs_per_pack": 5,
+        "calculated_qty": 75,
+        "shortage": 20,
+        "quoted_rows": [
+          {
+            "packs": "15",
+            "pcs_per_pack": "5",
+            "calculated": 75,
+            "source_row": 21
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 21,
+        "quote_rows": [
+          21
+        ]
+      }
+    },
+    {
+      "key": "041",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "041",
+        "maker_required": "Nexperia",
+        "mpn_required": "74LVC1G14GW",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "74LVC1G14GW",
+        "need_pcs": 360,
+        "packs": 30,
+        "pcs_per_pack": 10,
+        "calculated_qty": 300,
+        "shortage": 60,
+        "quoted_rows": [
+          {
+            "packs": "30",
+            "pcs_per_pack": "10",
+            "calculated": 300,
+            "source_row": 22
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 22,
+        "quote_rows": [
+          22
+        ]
+      }
+    },
+    {
+      "key": "042",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "042",
+        "maker_required": "Abracon",
+        "mpn_required": "ABM8G-12.000MHZ-18-D2Y-T",
+        "maker_quoted": "Abracon",
+        "mpn_quoted": "ABM8G-12.000MHZ-18-D2Y-T",
+        "need_pcs": 55,
+        "packs": 11,
+        "pcs_per_pack": 5,
+        "calculated_qty": 55,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "11",
+            "pcs_per_pack": "5",
+            "calculated": 55,
+            "source_row": 23
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 23,
+        "quote_rows": [
+          23
+        ]
+      }
+    },
+    {
+      "key": "043",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "043",
+        "maker_required": "Skyworks",
+        "mpn_required": "SKY13330-361LF",
+        "maker_quoted": "Skyworks",
+        "mpn_quoted": "SKY13330-361LF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 24
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 24,
+        "quote_rows": [
+          24
+        ]
+      }
+    },
+    {
+      "key": "044",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "044",
+        "maker_required": "Maxim",
+        "mpn_required": "MAX3485ESA+",
+        "maker_quoted": "Maxim",
+        "mpn_quoted": "MAX3485ESA+",
+        "need_pcs": 75,
+        "packs": 12,
+        "pcs_per_pack": 5,
+        "calculated_qty": 60,
+        "shortage": 15,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "5",
+            "calculated": 60,
+            "source_row": 25
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 25,
+        "quote_rows": [
+          25
+        ]
+      }
+    },
+    {
+      "key": "045",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "045",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 260,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 60,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 26
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 26,
+        "quote_rows": [
+          26
+        ]
+      }
+    },
+    {
+      "key": "046",
+      "status": "PASS",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "046",
+        "maker_required": "Omron",
+        "mpn_required": "G6K-2F-Y-DC5",
+        "maker_quoted": "Omron",
+        "mpn_quoted": "G6K-2F-Y-DC5",
+        "need_pcs": 40,
+        "packs": 4,
+        "pcs_per_pack": 10,
+        "calculated_qty": 40,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "4",
+            "pcs_per_pack": "10",
+            "calculated": 40,
+            "source_row": 27
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 27,
+        "quote_rows": [
+          27
+        ]
+      }
+    },
+    {
+      "key": "047",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "047",
+        "maker_required": "Bourns",
+        "mpn_required": "CR0603-FX-1001ELF",
+        "maker_quoted": "Bourns",
+        "mpn_quoted": "CR0603-FX-1001ELF",
+        "need_pcs": 180,
+        "packs": 27,
+        "pcs_per_pack": 5,
+        "calculated_qty": 135,
+        "shortage": 45,
+        "quoted_rows": [
+          {
+            "packs": "27",
+            "pcs_per_pack": "5",
+            "calculated": 135,
+            "source_row": 28
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 28,
+        "quote_rows": [
+          28
+        ]
+      }
+    },
+    {
+      "key": "048",
+      "status": "FLAG",
+      "reason": "synthetic scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "048",
+        "maker_required": "Rohm",
+        "mpn_required": "BD33IA5WEFJ",
+        "maker_quoted": "Rohm",
+        "mpn_quoted": "BD33IA5WEFJ",
+        "need_pcs": 50,
+        "packs": 3,
+        "pcs_per_pack": 10,
+        "calculated_qty": 30,
+        "shortage": 20,
+        "quoted_rows": [
+          {
+            "packs": "3",
+            "pcs_per_pack": "10",
+            "calculated": 30,
+            "source_row": 29
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Northwind_Quote.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 29,
+        "quote_rows": [
+          29
+        ]
+      }
+    }
+  ]
+}

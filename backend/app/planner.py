@@ -17,7 +17,7 @@ WRITE = re.compile(
     re.I,
 )
 PRICE = re.compile(
-    r"便宜|价格|单价|报价金额|price|cost|cheap|harga|murah|交货日期|何时到货|lead time|delivery date",
+    r"便宜|价格|单价|报价金额|price|cost|cheap|(?<!sebut )\bharga\b|murah|交货日期|何时到货|lead time|delivery date",
     re.I,
 )
 DRAFT = re.compile(r"起草|写一|写封|草稿|拟一|draft|compose|write|draf|tulis", re.I)

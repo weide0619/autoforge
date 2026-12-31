@@ -36,6 +36,22 @@ def main():
 
                 evaluate(url, typed="--typed" in sys.argv)
                 return
+            if "--independent" in sys.argv:
+                from score import evaluate
+
+                out = ROOT / "docs/independent-results.json"
+                for i, arg in enumerate(sys.argv):
+                    if arg == "--out" and i + 1 < len(sys.argv):
+                        out = Path(sys.argv[i + 1])
+                evaluate(
+                    url,
+                    fixture=ROOT / "eval/independent",
+                    labels_path=ROOT / "eval/independent/labels.json",
+                    output_path=out,
+                    methods=["rules", "direct", "agent"],
+                    rounds=3,
+                )
+                return
             results = []
             reports = Reports.fixture()
             for q in json.loads((ROOT / "fixtures/questions.json").read_text(encoding="utf8")):
