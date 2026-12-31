@@ -1,5 +1,7 @@
 # AutoForge
 
+[![CI](https://github.com/weide0619/autoforge/actions/workflows/ci.yml/badge.svg)](https://github.com/weide0619/autoforge/actions/workflows/ci.yml)
+
 A local procurement investigation desk. Compare quotes, trace shortages to original rows, and approve a follow-up draft for exactly one supplier. The demo uses [BOMGuard](https://github.com/weide0619/bomguard) reports from Atlas REV-B.
 
 ![Supplier comparison](docs/desktop.png)
