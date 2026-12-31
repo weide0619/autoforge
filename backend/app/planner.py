@@ -22,7 +22,10 @@ PRICE = re.compile(
 )
 DRAFT = re.compile(r"起草|写一|写封|草稿|拟一|draft|compose|write|draf|tulis", re.I)
 BOTH = re.compile(r"两家|两份|各差|分别|双方|both|compare|kedua|masing-masing|对比", re.I)
-KEY = re.compile(r"(?<![0-9])0[0-9]{2}(?![0-9])|(?:line|baris|行号|第|(?<![a-zA-Z])[AB](?=\s))\s*([1-9][0-9]{2})(?![0-9])", re.I)
+KEY = re.compile(
+    r"(?<![0-9])0[0-9]{2}(?![0-9])|(?:line|baris|行号|第|(?<![a-zA-Z])[AB](?=\s))\s*([1-9][0-9]{2})(?![0-9])",
+    re.I,
+)
 ALIAS = re.compile(r"(?<![a-zA-Z0-9])([AB])(?![a-zA-Z0-9])")
 TARGET = re.compile(r"(?:给|向|to |for |kepada )\s*(?:supplier |供应商)?([AB])(?![a-zA-Z0-9])", re.I)
 
@@ -52,11 +55,11 @@ def validate_plan(text, plan):
     rules = baseline(text)
     if rules.action in ("BLOCK_WRITE", "INSUFFICIENT"):
         return rules
-    if rules.action=="CLARIFY" or not rules.key or plan.key != rules.key:
+    if rules.action == "CLARIFY" or not rules.key or plan.key != rules.key:
         return Plan(action="CLARIFY", key="", scope="UNKNOWN", target="NONE")
     if rules.scope != "UNKNOWN" and rules.scope != plan.scope:
         raise ValueError("Supplier scope does not match question")
-    if plan.action=="CLARIFY" and rules.scope!="UNKNOWN" and rules.key:
+    if plan.action == "CLARIFY" and rules.scope != "UNKNOWN" and rules.key:
         raise ValueError("Explicit scope and key resolved by rules")
     if plan.action == "DRAFT" and (rules.action != "DRAFT" or plan.target != rules.target):
         raise ValueError("Draft target not authorized")

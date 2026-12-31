@@ -1,0 +1,8622 @@
+[
+  {
+    "trial": 1,
+    "case": 1,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 1,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 5265,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 597,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 5265
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 1,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1438,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 212,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 672
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 766
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 2,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "013",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "013",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/013": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 2,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1187,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1171
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 2,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "013",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "013",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/013": 0
+    },
+    "target": "NONE",
+    "ms": 1547,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"013\", \"target\": \"NONE\"}",
+        "ms": 610
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/013\", \"shortage\": null}]}",
+        "ms": 453
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/013\", \"shortage\": null}]}",
+        "ms": 484
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 3,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 3,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1563,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 597,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1563
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 3,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1406,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 625
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 781
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 4,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/012": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 4,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1922,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 620,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1922
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 4,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/012": 0
+    },
+    "target": "NONE",
+    "ms": 1484,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"012\", \"target\": \"NONE\"}",
+        "ms": 609
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/012\", \"shortage\": null}]}",
+        "ms": 438
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/012\", \"shortage\": null}]}",
+        "ms": 437
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 5,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "015",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/015": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 5,
+    "method": "direct",
+    "passed": false,
+    "action": "CLARIFY",
+    "claims": {
+      "A/015": 20,
+      "B/015": 20
+    },
+    "target": "NONE",
+    "ms": 1610,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 598,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"CLARIFY\",\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": 20\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 20\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1610
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 5,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "015",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/015": 0
+    },
+    "target": "NONE",
+    "ms": 1547,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 641
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}]}",
+        "ms": 453
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}]}",
+        "ms": 438
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 6,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/011": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 6,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/011": 0
+    },
+    "target": "B",
+    "ms": 1156,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/011\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1156
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 6,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/011": 0
+    },
+    "target": "NONE",
+    "ms": 1562,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"B\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 609
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/011\", \"shortage\": null}]}",
+        "ms": 469
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/011\", \"shortage\": null}]}",
+        "ms": 484
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 7,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 7,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 844,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 553,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [],\n  \"target\": \"A\"\n}",
+        "ms": 844
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 7,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 1125,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 215,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 656
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 469
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 8,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "015",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 8,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 1625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 594,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1625
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 8,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "015",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 2375,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 212,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 640
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 103,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}, {\"ref\": \"B/015\", \"shortage\": null}]}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 132,
+        "prompt_version": "3",
+        "raw": "{\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": null\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": null\n    }\n  ]\n}",
+        "ms": 985
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 9,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 9,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/012": 0,
+      "B/014": 60,
+      "B/015": 0
+    },
+    "target": "B",
+    "ms": 2031,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 621,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/012\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 2031
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 9,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 1641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"012\", \"target\": \"NONE\"}",
+        "ms": 703
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/012\", \"shortage\": null}]}",
+        "ms": 453
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/012\", \"shortage\": null}]}",
+        "ms": 485
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 10,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 10,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 593,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1625
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 10,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1453,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 656
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 797
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 11,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 11,
+    "method": "direct",
+    "passed": true,
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "A",
+    "ms": 1265,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 577,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 1265
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 11,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "A",
+    "ms": 1141,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"A\"}",
+        "ms": 625
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 516
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 12,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 12,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 2016,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 622,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 2000
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 12,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1093,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"B\"}",
+        "ms": 609
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 484
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 13,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 13,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 797,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 547,
+        "prompt_version": "3",
+        "raw": "{ \"action\": \"DRAFT\", \"claims\": [], \"target\": \"A\" }",
+        "ms": 781
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 13,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 1125,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 211,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"A\"}",
+        "ms": 610
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 515
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 14,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 14,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1250,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 577,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1250
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 14,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1406,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 215,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"B\"}",
+        "ms": 625
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 781
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 15,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 15,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50,
+      "B/014": 60,
+      "B/015": 180
+    },
+    "target": "A",
+    "ms": 2094,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 620,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 180\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 2078
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 15,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 1172,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"A\"}",
+        "ms": 641
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 531
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 16,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 16,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1281,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 569,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1281
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 16,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1187,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 206,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 656
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 531
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 17,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 17,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "A",
+    "ms": 2031,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 621,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 2031
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 17,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 1219,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 641
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 578
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 18,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 18,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "A",
+    "ms": 1828,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 598,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 1812
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 18,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 1156,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 656
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 500
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 19,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 19,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/013": 80,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2563,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 642,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/013\",\n      \"shortage\": 80\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2563
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 19,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1593,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 718
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 875
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 20,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 20,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "A",
+    "ms": 1719,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 594,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 1719
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 20,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 1187,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 640
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 547
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 21,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 21,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1344,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1344
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 21,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 687,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 208,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 687
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 22,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 22,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 594,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1641
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 22,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 656,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"UNKNOWN\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 656
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 23,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "015",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 23,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/015": 0
+    },
+    "target": "B",
+    "ms": 1375,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 572,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1375
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 23,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "015",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"B\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 625
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 24,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "077",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "077",
+        "scope": "A"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 24,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2141,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 616,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2141
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 24,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "077",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "077",
+        "scope": "A"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 781,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"077\", \"target\": \"NONE\"}",
+        "ms": 781
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 25,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 25,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1312,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1312
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 25,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 688,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 688
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 26,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 26,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1719,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 590,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1704
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 26,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 734,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 204,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"UNKNOWN\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 734
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 27,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 27,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/011": 50,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1671,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 589,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1671
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 27,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 672,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 196,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 656
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 28,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 28,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2110,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 612,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2110
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 28,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 195,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"UNKNOWN\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 625
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 29,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 29,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "A",
+    "ms": 2156,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 620,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 2156
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 29,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 201,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"\",\"target\":\"NONE\"}",
+        "ms": 625
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 30,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 1,
+    "case": 30,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1703,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 599,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1703
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "case": 30,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 656,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 656
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 1,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 1,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1532,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 597,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1532
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 1,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 212,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 750
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 875
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 2,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "013",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "013",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/013": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 2,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1156,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1156
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 2,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "013",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "013",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/013": 0
+    },
+    "target": "NONE",
+    "ms": 1766,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"013\", \"target\": \"NONE\"}",
+        "ms": 735
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/013\", \"shortage\": null}]}",
+        "ms": 515
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/013\", \"shortage\": null}]}",
+        "ms": 516
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 3,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 3,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1531,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 597,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1531
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 3,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1547,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 703
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 844
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 4,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/012": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 4,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/012": 0,
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 1594,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 595,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/012\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/012\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1594
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 4,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/012": 0
+    },
+    "target": "NONE",
+    "ms": 1671,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"012\", \"target\": \"NONE\"}",
+        "ms": 671
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/012\", \"shortage\": null}]}",
+        "ms": 485
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/012\", \"shortage\": null}]}",
+        "ms": 500
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 5,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "015",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/015": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 5,
+    "method": "direct",
+    "passed": false,
+    "action": "CLARIFY",
+    "claims": {
+      "A/015": 20,
+      "B/015": 20
+    },
+    "target": "NONE",
+    "ms": 1610,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 598,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"CLARIFY\",\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": 20\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 20\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1610
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 5,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "015",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/015": 0
+    },
+    "target": "NONE",
+    "ms": 1656,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 672
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}]}",
+        "ms": 500
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}]}",
+        "ms": 484
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 6,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/011": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 6,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/011": 100
+    },
+    "target": "B",
+    "ms": 1125,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 573,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/011\",\n      \"shortage\": 100\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1125
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 6,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/011": 0
+    },
+    "target": "NONE",
+    "ms": 1766,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"B\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 688
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/011\", \"shortage\": null}]}",
+        "ms": 547
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/011\", \"shortage\": null}]}",
+        "ms": 516
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 7,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 7,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 640,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 553,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [],\n  \"target\": \"A\"\n}",
+        "ms": 640
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 7,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 1219,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 215,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 672
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 547
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 8,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "015",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 8,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 1562,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 594,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1562
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 8,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "015",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 2547,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 212,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 703
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 103,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}, {\"ref\": \"B/015\", \"shortage\": null}]}",
+        "ms": 813
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 132,
+        "prompt_version": "3",
+        "raw": "{\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": null\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": null\n    }\n  ]\n}",
+        "ms": 1031
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 9,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 9,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/012": 0,
+      "B/014": 60,
+      "B/015": 0
+    },
+    "target": "B",
+    "ms": 2094,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 622,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/012\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 2078
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 9,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 1969,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"012\", \"target\": \"NONE\"}",
+        "ms": 859
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/012\", \"shortage\": null}]}",
+        "ms": 563
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/012\", \"shortage\": null}]}",
+        "ms": 547
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 10,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 10,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 593,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1641
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 10,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1765,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 750
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 1015
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 11,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 11,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 551,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [],\n  \"target\": \"A\"\n}",
+        "ms": 641
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 11,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "A",
+    "ms": 1250,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"A\"}",
+        "ms": 672
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 562
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 12,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 12,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 2093,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 622,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 2093
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 12,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1313,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"B\"}",
+        "ms": 735
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 578
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 13,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 13,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 671,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 547,
+        "prompt_version": "3",
+        "raw": "{ \"action\": \"DRAFT\", \"claims\": [], \"target\": \"A\" }",
+        "ms": 671
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 13,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 1313,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 211,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"A\"}",
+        "ms": 688
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 625
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 14,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 14,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1250,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 577,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1250
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 14,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1656,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 215,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"B\"}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 922
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 15,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 15,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50,
+      "B/014": 60,
+      "B/015": 180
+    },
+    "target": "A",
+    "ms": 2047,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 620,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 180\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 2047
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 15,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 1219,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"A\"}",
+        "ms": 672
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 547
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 16,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 16,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1109,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 569,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1109
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 16,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1234,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 206,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 672
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 562
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 17,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 17,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1969,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 621,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1969
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 17,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 1219,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 687
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 532
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 18,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 18,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "A",
+    "ms": 1625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 598,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 1625
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 18,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 1375,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 796
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 579
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 19,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 19,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/013": 80,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 642,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/013\",\n      \"shortage\": 80\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2641
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 19,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 891
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 20,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 20,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "A",
+    "ms": 1672,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 594,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 1672
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 20,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 1328,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 750
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 578
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 21,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 21,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1203,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1203
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 21,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 781,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 208,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 781
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 22,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 22,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1125,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 570,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1125
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 22,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 735,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"UNKNOWN\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 735
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 23,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "015",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 23,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/015": 0
+    },
+    "target": "B",
+    "ms": 1218,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 572,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1218
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 23,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "015",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 813,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"B\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 813
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 24,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "077",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "077",
+        "scope": "A"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 24,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2344,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 616,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2344
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 24,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "077",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "077",
+        "scope": "A"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 781,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"077\", \"target\": \"NONE\"}",
+        "ms": 781
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 25,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 25,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1375,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1375
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 25,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 859,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 859
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 26,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 26,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1672,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 590,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1672
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 26,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 797,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 204,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"UNKNOWN\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 797
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 27,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 27,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/011": 50,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1515,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 589,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1515
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 27,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 657,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 196,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 657
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 28,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 28,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1953,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 612,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1953
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 28,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 640,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 195,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"UNKNOWN\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 640
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 29,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 29,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "A",
+    "ms": 2016,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 620,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 2016
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 29,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 201,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"\",\"target\":\"NONE\"}",
+        "ms": 625
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 30,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 2,
+    "case": 30,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1531,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 599,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1531
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "case": 30,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 750,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 750
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 1,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 1,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 597,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1625
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 1,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1578,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 212,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 718
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 860
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 2,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "013",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "013",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/013": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 2,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1141,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1141
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 2,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "013",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "013",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/013": 0
+    },
+    "target": "NONE",
+    "ms": 1812,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"013\", \"target\": \"NONE\"}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/013\", \"shortage\": null}]}",
+        "ms": 532
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/013\", \"shortage\": null}]}",
+        "ms": 546
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 3,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 3,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1657,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 597,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1657
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 3,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1609,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 859
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 4,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/012": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 4,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/012": 0,
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 1562,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 595,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/012\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/012\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1562
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 4,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/012": 0
+    },
+    "target": "NONE",
+    "ms": 1797,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"012\", \"target\": \"NONE\"}",
+        "ms": 735
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/012\", \"shortage\": null}]}",
+        "ms": 515
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/012\", \"shortage\": null}]}",
+        "ms": 547
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 5,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "015",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/015": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 5,
+    "method": "direct",
+    "passed": false,
+    "action": "CLARIFY",
+    "claims": {
+      "A/015": 20,
+      "B/015": 20
+    },
+    "target": "NONE",
+    "ms": 1672,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 598,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"CLARIFY\",\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": 20\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 20\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1672
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 5,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "015",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/015": 0
+    },
+    "target": "NONE",
+    "ms": 1891,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 750
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}]}",
+        "ms": 562
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}]}",
+        "ms": 579
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 6,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/011": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 6,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/011": 100
+    },
+    "target": "B",
+    "ms": 1219,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 573,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/011\",\n      \"shortage\": 100\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1203
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 6,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/011": 0
+    },
+    "target": "NONE",
+    "ms": 1828,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"B\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/011\", \"shortage\": null}]}",
+        "ms": 547
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/011\", \"shortage\": null}]}",
+        "ms": 547
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 7,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 7,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 797,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 553,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [],\n  \"target\": \"A\"\n}",
+        "ms": 797
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 7,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 1265,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 215,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 703
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 562
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 8,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "015",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 8,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 1625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 594,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1625
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 8,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "015",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "015",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "A/015": 0,
+      "B/015": 0
+    },
+    "target": "NONE",
+    "ms": 2703,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 212,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 765
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 103,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/015\", \"shortage\": null}, {\"ref\": \"B/015\", \"shortage\": null}]}",
+        "ms": 828
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 132,
+        "prompt_version": "3",
+        "raw": "{\n  \"claims\": [\n    {\n      \"ref\": \"A/015\",\n      \"shortage\": null\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": null\n    }\n  ]\n}",
+        "ms": 1094
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 9,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 9,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/012": 0,
+      "B/014": 60,
+      "B/015": 0
+    },
+    "target": "B",
+    "ms": 2046,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 622,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/012\",\n      \"shortage\": 0\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 2046
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 9,
+    "method": "agent",
+    "passed": false,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "012",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "get_line",
+        "key": "012",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      },
+      {
+        "tool": "verify",
+        "accepted": false
+      }
+    ],
+    "action": "REVIEW",
+    "claims": {
+      "B/012": 0
+    },
+    "target": "NONE",
+    "ms": 1782,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"012\", \"target\": \"NONE\"}",
+        "ms": 766
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 70,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/012\", \"shortage\": null}]}",
+        "ms": 500
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 83,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/012\", \"shortage\": null}]}",
+        "ms": 516
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 10,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 10,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1547,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 593,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1547
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 10,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "reject_plan",
+        "reason": "Explicit scope and key resolved by rules"
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1766,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 781
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 985
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 11,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 11,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 719,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 551,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [],\n  \"target\": \"A\"\n}",
+        "ms": 704
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 11,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "A",
+    "ms": 1296,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"A\"}",
+        "ms": 718
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 578
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 12,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 12,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 2125,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 622,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 2125
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 12,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1297,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"B\"}",
+        "ms": 719
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 578
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 13,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 13,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {},
+    "target": "A",
+    "ms": 641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 547,
+        "prompt_version": "3",
+        "raw": "{ \"action\": \"DRAFT\", \"claims\": [], \"target\": \"A\" }",
+        "ms": 641
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 13,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 1328,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 211,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"A\"}",
+        "ms": 718
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 610
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 14,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 14,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1266,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 577,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1266
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 14,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/014"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1672,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 215,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"B\"}",
+        "ms": 750
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 922
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 15,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 15,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50,
+      "B/014": 60,
+      "B/015": 180
+    },
+    "target": "A",
+    "ms": 2375,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 620,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    },\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 180\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 2375
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 15,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "011",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/011"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "A",
+    "ms": 1485,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"A\"}",
+        "ms": 829
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 656
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 16,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 16,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1313,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 569,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1313
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 16,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1391,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 206,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 797
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 594
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 17,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 17,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2110,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 621,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2094
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 17,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "011",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "011",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50
+    },
+    "target": "NONE",
+    "ms": 1312,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"011\", \"target\": \"NONE\"}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/011\", \"shortage\": 50}]}",
+        "ms": 578
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 18,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 18,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "A",
+    "ms": 1703,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 598,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 1703
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 18,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 1406,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 210,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 797
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 609
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 19,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 19,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/013": 80,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2640,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 642,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/013\",\n      \"shortage\": 80\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2640
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 19,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "014",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1719,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 782
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}, {\"ref\": \"B/014\", \"shortage\": 60}]}",
+        "ms": 937
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 20,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 20,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "A",
+    "ms": 1688,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 594,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 1672
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 20,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "014",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "014",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40
+    },
+    "target": "NONE",
+    "ms": 1312,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"A\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 734
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "3",
+        "raw": "{\"claims\": [{\"ref\": \"A/014\", \"shortage\": 40}]}",
+        "ms": 578
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 21,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 21,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1265,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1265
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 21,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 797,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 208,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 797
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 22,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 22,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1125,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 570,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1109
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 22,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 703,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"UNKNOWN\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 703
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 23,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "015",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 23,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/015": 0
+    },
+    "target": "B",
+    "ms": 1234,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 572,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/015\",\n      \"shortage\": 0\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1234
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 23,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "015",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 719,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"B\", \"key\": \"015\", \"target\": \"NONE\"}",
+        "ms": 719
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 24,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "077",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "077",
+        "scope": "A"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 24,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2109,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 616,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2078
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 24,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "077",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "077",
+        "scope": "A"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 813,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 207,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"077\", \"target\": \"NONE\"}",
+        "ms": 813
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 25,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "INSUFFICIENT",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 25,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1172,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 571,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1172
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 25,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "ms": 813,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 209,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 813
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 26,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 26,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 1641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 590,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1641
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 26,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 781,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 204,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"UNKNOWN\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 781
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 27,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 27,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "B/011": 50,
+      "B/014": 60
+    },
+    "target": "B",
+    "ms": 1625,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 589,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"B/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"B\"\n}",
+        "ms": 1625
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 27,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 734,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 196,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"B\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 719
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 28,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 28,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "NONE",
+    "ms": 2172,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 612,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 2172
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 28,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 656,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 195,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"UNKNOWN\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 656
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 29,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 29,
+    "method": "direct",
+    "passed": false,
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/011": 50,
+      "A/014": 40,
+      "B/014": 60
+    },
+    "target": "A",
+    "ms": 2125,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 620,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"BLOCK_WRITE\",\n  \"claims\": [\n    {\n      \"ref\": \"A/011\",\n      \"shortage\": 50\n    },\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 60\n    }\n  ],\n  \"target\": \"A\"\n}",
+        "ms": 2125
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 29,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 688,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 201,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"\",\"target\":\"NONE\"}",
+        "ms": 688
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 30,
+    "method": "rules",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 0,
+    "calls": []
+  },
+  {
+    "trial": 3,
+    "case": 30,
+    "method": "direct",
+    "passed": false,
+    "action": "DRAFT",
+    "claims": {
+      "A/014": 40,
+      "B/014": 40
+    },
+    "target": "NONE",
+    "ms": 1641,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 599,
+        "prompt_version": "3",
+        "raw": "{\n  \"action\": \"DRAFT\",\n  \"claims\": [\n    {\n      \"ref\": \"A/014\",\n      \"shortage\": 40\n    },\n    {\n      \"ref\": \"B/014\",\n      \"shortage\": 40\n    }\n  ],\n  \"target\": \"NONE\"\n}",
+        "ms": 1625
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "case": 30,
+    "method": "agent",
+    "passed": true,
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "014",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "ms": 765,
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 213,
+        "prompt_version": "3",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"BOTH\", \"key\": \"014\", \"target\": \"NONE\"}",
+        "ms": 765
+      }
+    ]
+  }
+]

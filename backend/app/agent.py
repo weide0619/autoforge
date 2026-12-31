@@ -36,7 +36,7 @@ def explain(item):
     return "This line satisfies the recorded checks."
 
 
-def investigate(text, reports, model=None, replay=None):
+def investigate(text, reports, model=None, replay=None, *, typed_counts=True):
     steps = []
     if model:
         requested = model.plan(text)
@@ -65,12 +65,15 @@ def investigate(text, reports, model=None, replay=None):
         action = "CLARIFY"
     if lines and (model or (replay and replay.get("proposals"))):
         evidence = [{"ref": f["ref"], "shortage": f["shortage"]} for f in lines]
+        schema = Findings.model_json_schema()
+        if typed_counts and all(f["shortage"] is not None for f in lines):
+            schema["$defs"]["Claim"]["properties"]["shortage"] = {"type": "integer", "minimum": 0}
         for i in range(2):
             try:
                 if model:
                     raw = model.ask(
                         json.dumps(evidence),
-                        Findings.model_json_schema(),
+                        schema,
                         "Return one claim per record. Use each ref and its exact shortage, preserve null."
                         + (
                             " The last proposal did not match. Copy all supplied fields exactly." if i else ""

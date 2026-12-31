@@ -44,6 +44,7 @@ class Reports:
                     supplier=report["supplier_id"],
                     file=report["source_filename"],
                     run=report["run_id"],
+                    revision=report["quote_revision"],
                     digest=digest,
                     key=key,
                     status=row["status"],

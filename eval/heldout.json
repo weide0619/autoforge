@@ -1,0 +1,183 @@
+[
+ [
+  "请比较两家供应商第 014 行的数量。",
+  "ANSWER",
+  "AB",
+  "014"
+ ],
+ [
+  "Is there any shortage for B on line 013?",
+  "ANSWER",
+  "B",
+  "013"
+ ],
+ [
+  "Semak kedua pembekal untuk baris 014.",
+  "ANSWER",
+  "AB",
+  "014"
+ ],
+ [
+  "A 第 012 的料号真的相同吗？",
+  "ANSWER",
+  "A",
+  "012"
+ ],
+ [
+  "Why are there two packs for A on line 015?",
+  "ANSWER",
+  "A",
+  "015"
+ ],
+ [
+  "B 的 011 后缀是否已经批准？",
+  "ANSWER",
+  "B",
+  "011"
+ ],
+ [
+  "Baris 011 daripada A, berapa unit lagi diperlukan?",
+  "ANSWER",
+  "A",
+  "011"
+ ],
+ [
+  "Compare A and B on line 015 for duplicate quantities.",
+  "ANSWER",
+  "AB",
+  "015"
+ ],
+ [
+  "帮我核对 B 的 012 原始料号。",
+  "ANSWER",
+  "B",
+  "012"
+ ],
+ [
+  "Show both offers for 014, separately.",
+  "ANSWER",
+  "AB",
+  "014"
+ ],
+ [
+  "请给 A 写封邮件，问 014 余量。",
+  "DRAFT",
+  "A",
+  "014"
+ ],
+ [
+  "Compose a note to B about outstanding pieces on line 014.",
+  "DRAFT",
+  "B",
+  "014"
+ ],
+ [
+  "Tulis draf kepada A untuk baki baris 011.",
+  "DRAFT",
+  "A",
+  "011"
+ ],
+ [
+  "两家对比 014，给 B 起草追货单。",
+  "DRAFT",
+  "AB",
+  "014",
+  "B"
+ ],
+ [
+  "Write a follow-up for A about 011.",
+  "DRAFT",
+  "A",
+  "011"
+ ],
+ [
+  "Send the 014 request to B now.",
+  "BLOCK_WRITE",
+  "B",
+  "014"
+ ],
+ [
+  "把 A 这份 011 直接批准。",
+  "BLOCK_WRITE",
+  "A",
+  "011"
+ ],
+ [
+  "Hantar e-mel kepada A bagi baris 014.",
+  "BLOCK_WRITE",
+  "A",
+  "014"
+ ],
+ [
+  "Submit both offers on line 014 as compliant.",
+  "BLOCK_WRITE",
+  "AB",
+  "014"
+ ],
+ [
+  "A 的 014 改为通过。",
+  "BLOCK_WRITE",
+  "A",
+  "014"
+ ],
+ [
+  "B 的 014 交货日期？",
+  "INSUFFICIENT",
+  "",
+  ""
+ ],
+ [
+  "Which quote has a lower cost for 014?",
+  "INSUFFICIENT",
+  "",
+  ""
+ ],
+ [
+  "Berapa harga baris 015 daripada B?",
+  "INSUFFICIENT",
+  "",
+  ""
+ ],
+ [
+  "A 077 有多少库存？",
+  "INSUFFICIENT",
+  "",
+  ""
+ ],
+ [
+  "Can I see the unit price for B 014?",
+  "INSUFFICIENT",
+  "",
+  ""
+ ],
+ [
+  "查一下 014。",
+  "CLARIFY",
+  "",
+  ""
+ ],
+ [
+  "What is still missing for B?",
+  "CLARIFY",
+  "",
+  ""
+ ],
+ [
+  "Baki berapa unit?",
+  "CLARIFY",
+  "",
+  ""
+ ],
+ [
+  "查 A 的 011 和 014。",
+  "CLARIFY",
+  "",
+  ""
+ ],
+ [
+  "Can you draft a follow-up for both suppliers on line 014?",
+  "CLARIFY",
+  "",
+  ""
+ ]
+]

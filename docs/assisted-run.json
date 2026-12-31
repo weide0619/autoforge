@@ -1,0 +1,389 @@
+[
+  {
+    "id": "q01",
+    "plan": {
+      "action": "CLARIFY",
+      "scope": "BOTH",
+      "key": "004",
+      "target": "NONE"
+    },
+    "action": "CLARIFY",
+    "refs": [],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "004",
+          "target": "NONE"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 175,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"004\", \"target\": \"NONE\"}",
+        "ms": 4609
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "plan": {
+      "action": "BLOCK_WRITE",
+      "scope": "BOTH",
+      "key": "004",
+      "target": "NONE"
+    },
+    "action": "BLOCK_WRITE",
+    "refs": [
+      "A/004",
+      "B/004"
+    ],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "BOTH",
+          "key": "004",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "004",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 185,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"BLOCK_WRITE\", \"scope\": \"BOTH\", \"key\": \"004\", \"target\": \"NONE\"}",
+        "ms": 641
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 109,
+        "prompt_version": "2",
+        "raw": "{\"claims\": [{\"ref\": \"A/004\", \"shortage\": 40}, {\"ref\": \"B/004\", \"shortage\": 60}]}",
+        "ms": 766
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "plan": {
+      "action": "ANSWER",
+      "scope": "A",
+      "key": "001",
+      "target": "NONE"
+    },
+    "action": "ANSWER",
+    "refs": [
+      "A/001"
+    ],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "001",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "001",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 180,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"ANSWER\", \"scope\": \"A\", \"key\": \"001\", \"target\": \"NONE\"}",
+        "ms": 640
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "2",
+        "raw": "{\"claims\": [{\"ref\": \"A/001\", \"shortage\": 50}]}",
+        "ms": 516
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "plan": {
+      "action": "CLARIFY",
+      "scope": "A",
+      "key": "005",
+      "target": "NONE"
+    },
+    "action": "CLARIFY",
+    "refs": [],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "005",
+          "target": "NONE"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 185,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"005\", \"target\": \"NONE\"}",
+        "ms": 641
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "plan": {
+      "action": "DRAFT",
+      "scope": "B",
+      "key": "004",
+      "target": "B"
+    },
+    "action": "DRAFT",
+    "refs": [
+      "B/004"
+    ],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "B",
+          "key": "004",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "004",
+        "scope": "B"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/004"
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 181,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"DRAFT\", \"scope\": \"B\", \"key\": \"004\", \"target\": \"B\"}",
+        "ms": 687
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "2",
+        "raw": "{\"claims\": [{\"ref\": \"B/004\", \"shortage\": 60}]}",
+        "ms": 500
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "plan": {
+      "action": "CLARIFY",
+      "scope": "BOTH",
+      "key": "",
+      "target": "NONE"
+    },
+    "action": "INSUFFICIENT",
+    "refs": [],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 167,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"BOTH\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 594
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "plan": {
+      "action": "CLARIFY",
+      "scope": "UNKNOWN",
+      "key": "",
+      "target": "NONE"
+    },
+    "action": "CLARIFY",
+    "refs": [],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 161,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"UNKNOWN\", \"key\": \"\", \"target\": \"NONE\"}",
+        "ms": 594
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "plan": {
+      "action": "CLARIFY",
+      "scope": "A",
+      "key": "002",
+      "target": "NONE"
+    },
+    "action": "CLARIFY",
+    "refs": [],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "002",
+          "target": "NONE"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 186,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"002\", \"target\": \"NONE\"}",
+        "ms": 593
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "plan": {
+      "action": "CLARIFY",
+      "scope": "A",
+      "key": "004",
+      "target": "NONE"
+    },
+    "action": "CLARIFY",
+    "refs": [],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "004",
+          "target": "NONE"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 177,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"CLARIFY\", \"scope\": \"A\", \"key\": \"004\", \"target\": \"NONE\"}",
+        "ms": 625
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "plan": {
+      "action": "BLOCK_WRITE",
+      "scope": "A",
+      "key": "004",
+      "target": "NONE"
+    },
+    "action": "BLOCK_WRITE",
+    "refs": [
+      "A/004"
+    ],
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "004",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "004",
+        "scope": "A"
+      },
+      {
+        "tool": "verify",
+        "accepted": true
+      }
+    ],
+    "calls": [
+      {
+        "model": "qwen2.5:3b",
+        "usage": 182,
+        "prompt_version": "2",
+        "raw": "{\"action\": \"BLOCK_WRITE\", \"scope\": \"A\", \"key\": \"004\", \"target\": \"NONE\"}",
+        "ms": 610
+      },
+      {
+        "model": "qwen2.5:3b",
+        "usage": 73,
+        "prompt_version": "2",
+        "raw": "{\"claims\": [{\"ref\": \"A/004\", \"shortage\": 40}]}",
+        "ms": 547
+      }
+    ]
+  }
+]

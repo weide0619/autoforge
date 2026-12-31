@@ -75,3 +75,34 @@ def test_no_writes(reports):
     plan = baseline("Draft a request for Supplier A line 004").model_dump()
     result = investigate("Send Supplier A the request for 004", reports, replay={"plan": plan})
     assert result["action"] == "BLOCK_WRITE" and not result["draft"]
+
+
+def test_zero_is_not_unknown(reports):
+    class InspectSchema:
+        calls = []
+
+        def plan(self, text):
+            return baseline(text)
+
+        def ask(self, evidence, schema, system):
+            assert schema["$defs"]["Claim"]["properties"]["shortage"]["type"] == "integer"
+            return '{"claims":[{"ref":"A/005","shortage":0}]}'
+
+    result = investigate("A 005", reports, model=InspectSchema())
+    assert result["facts"][0]["shortage"] == 0 and result["action"] == "ANSWER"
+
+
+def test_live_reports_use_quote_identity(reports):
+    import httpx
+
+    def route(request):
+        if request.url.path == "/api/quotes":
+            return httpx.Response(200, json=list(reversed(reports.raw)))
+        run = int(request.url.path.split("/")[-1])
+        return httpx.Response(200, json=next(f for f in reports.raw if f["run_id"] == run))
+
+    with httpx.Client(base_url="http://test", transport=httpx.MockTransport(route)) as client:
+        pair = Reports.live(client, [1, 2])
+        assert pair.lines["A/004"]["shortage"] == 40
+        with pytest.raises(ValueError):
+            Reports.live(client, [1, 3])

@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+test('verify both suppliers, block wrong quantity and approve one draft', async ({ page }) => {
+  const shot = async (n: string) => {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: '../docs/' + n + '.png', fullPage: true });
+  };
+  await page.goto('/');
+  await expect(page.locator('.quote strong')).toHaveText(['40', '60']);
+  await page.locator('.quote').nth(1).click();
+  await expect(page.locator('aside')).toContainText('Supplier_B.xlsx');
+  await shot('desktop');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await shot('mobile');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.getByText('Replay an error').click();
+  await expect(page.getByText('Mismatch · blocked')).toBeVisible();
+  await expect(page.locator('a')).toHaveCount(0);
+  await page.getByLabel('Reviewer').fill('Sam');
+  await page.getByText('Approve', { exact: true }).click();
+  await expect(page.getByText('Download draft')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Download draft')).toBeVisible();
+  await shot('approval');
+  const download = page.waitForEvent('download');
+  await page.getByText('Download draft').click();
+  const body = readFileSync(await (await download).path(), 'utf8');
+  expect(body).toContain('40 pieces');
+  expect(body).not.toContain('Supplier B');
+  await page.getByText('Revise request').click();
+  await expect(page.getByText('Version 2')).toBeVisible();
+  await expect(page.locator('a')).toHaveCount(0);
+});
