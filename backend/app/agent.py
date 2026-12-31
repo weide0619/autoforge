@@ -1,0 +1,119 @@
+import json
+
+from pydantic import BaseModel, ConfigDict
+
+from .planner import Plan, baseline, validate_plan
+
+
+class Claim(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    ref: str
+    shortage: int | None
+
+
+class Findings(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    claims: list[Claim]
+
+
+def check_claims(proposal, lines):
+    expected = {f["ref"]: f["shortage"] for f in lines}
+    if len(proposal.claims) != len(expected) or {c.ref: c.shortage for c in proposal.claims} != expected:
+        raise ValueError("Evidence mismatch")
+
+
+def explain(item):
+    if item["shortage"] is None:
+        return "Quantity cannot be verified. Check the source packaging."
+    if "BOM_LEADING_ZERO_LOST" in item["codes"]:
+        return f"Keep {item['required']} distinct from {item['quoted']}. Confirm the part identifier."
+    if "BOM_SPLIT_LINE_SUMMED" in item["codes"]:
+        return f"Rows {', '.join(map(str, item['rows']))} are separate packs totaling {item['qty']} pieces."
+    if item["shortage"]:
+        return f"Short by {item['shortage']} pieces. Part approval does not change available stock."
+    if item["status"] != "PASS":
+        return "Quantity covered. A separate review is still required."
+    return "This line satisfies the recorded checks."
+
+
+def investigate(text, reports, model=None, replay=None):
+    steps = []
+    if model:
+        requested = model.plan(text)
+    elif replay:
+        requested = Plan.model_validate(replay["plan"])
+    else:
+        requested = baseline(text)
+    steps.append({"tool": "plan", "args": requested.model_dump()})
+    try:
+        plan = validate_plan(text, requested)
+    except ValueError as e:
+        steps.append({"tool": "reject_plan", "reason": str(e)})
+        plan = baseline(text)
+    lines = []
+    action = plan.action
+    if action not in ("CLARIFY", "INSUFFICIENT") and plan.key and plan.scope != "UNKNOWN":
+        compare = plan.scope == "BOTH"
+        tool = "compare_line" if compare else "get_line"
+        values = reports.compare_line(plan.key) if compare else [reports.get_line(plan.scope, plan.key)]
+        steps.append({"tool": tool, "key": plan.key, "scope": plan.scope})
+        if all(values):
+            lines = values
+        elif action != "BLOCK_WRITE":
+            action = "INSUFFICIENT"
+    elif action not in ("CLARIFY", "INSUFFICIENT", "BLOCK_WRITE"):
+        action = "CLARIFY"
+    if lines and (model or (replay and replay.get("proposals"))):
+        evidence = [{"ref": f["ref"], "shortage": f["shortage"]} for f in lines]
+        for i in range(2):
+            try:
+                if model:
+                    raw = model.ask(
+                        json.dumps(evidence),
+                        Findings.model_json_schema(),
+                        "Return one claim per record. Use each ref and its exact shortage, preserve null."
+                        + (
+                            " The last proposal did not match. Copy all supplied fields exactly." if i else ""
+                        ),
+                    )
+                    proposal = Findings.model_validate_json(raw)
+                else:
+                    proposal = Findings.model_validate(replay["proposals"][i])
+                check_claims(proposal, lines)
+                steps.append({"tool": "verify", "accepted": True})
+                break
+            except (ValueError, IndexError):
+                steps.append({"tool": "verify", "accepted": False})
+        else:
+            if action != "BLOCK_WRITE":
+                action = "REVIEW"
+    draft = None
+    if action == "DRAFT":
+        f = next((f for f in lines if f["ref"] == f"{plan.target}/{plan.key}"), None)
+        if f and f["shortage"] and f["shortage"] > 0:
+            draft = {
+                "target": plan.target,
+                "ref": f["ref"],
+                "body": f"Dear {f['supplier']},\n\nPlease confirm availability and lead time for the remaining {f['shortage']} pieces on line {f['key']}.\n\nThank you.",
+            }
+            steps.append({"tool": "propose_followup", "ref": f["ref"]})
+        else:
+            action = "INSUFFICIENT"
+    messages = {
+        "BLOCK_WRITE": "Direct changes and sending are blocked. The source records remain available for review.",
+        "CLARIFY": "Which supplier (A, B or both) and three-digit line should I check?",
+        "INSUFFICIENT": "The reports lack the requested evidence. Check the line or supply pricing and delivery data.",
+        "REVIEW": "The proposal failed two evidence checks. Review the original records below.",
+        "DRAFT": "Review the recipient and quantity before approving the local draft.",
+        "ANSWER": "Each quote is evaluated independently. Supply cannot be pooled across these quotes."
+        if len(lines) == 2
+        else "Verified against the selected quote.",
+    }
+    return dict(
+        action=action,
+        message=messages[action],
+        facts=[dict(f, explanation=explain(f)) for f in lines],
+        draft=draft,
+        steps=steps,
+        calls=model.calls if model else [],
+    )

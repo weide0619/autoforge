@@ -1,0 +1,6049 @@
+{
+  "run_id": 1,
+  "quote_id": 1,
+  "source_filename": "Supplier_A.xlsx",
+  "supplier_id": "Supplier A",
+  "quote_revision": "Q1",
+  "bom_revision_id": 1,
+  "project_code": "Atlas",
+  "bom_revision": "REV-B",
+  "findings": [
+    {
+      "key": "001",
+      "status": "FLAG",
+      "reason": "后缀变化且未列入批准表；少50件",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX",
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "001",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR-A",
+        "need_pcs": 100,
+        "packs": 5,
+        "pcs_per_pack": 10,
+        "calculated_qty": 50,
+        "shortage": 50,
+        "quoted_rows": [
+          {
+            "packs": "5",
+            "pcs_per_pack": "10",
+            "calculated": 50,
+            "source_row": 2
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX",
+            "message": "料号后缀变化 'TPS5430DDAR' → 'TPS5430DDAR-A' 且未列入批准表"
+          },
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 50 少于需求 100",
+            "shortage": 50
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 2,
+        "quote_rows": [
+          2
+        ]
+      }
+    },
+    {
+      "key": "002",
+      "status": "FLAG",
+      "reason": "料号前导零丢失",
+      "rule_codes": [
+        "BOM_LEADING_ZERO_LOST"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "002",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "27",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 3
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_LEADING_ZERO_LOST",
+            "message": "BOM 要求 '0027'，报价为 '27'（前导零丢失）"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 3,
+        "quote_rows": [
+          3
+        ]
+      }
+    },
+    {
+      "key": "003",
+      "status": "CHECK",
+      "reason": "后缀变化且未列入批准表",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "003",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D-A",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 4
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX",
+            "message": "料号后缀变化 'GRM188R71C104KA01D' → 'GRM188R71C104KA01D-A' 且未列入批准表"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 4,
+        "quote_rows": [
+          4
+        ]
+      }
+    },
+    {
+      "key": "004",
+      "status": "FLAG",
+      "reason": "少40件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "004",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 100,
+        "packs": 6,
+        "pcs_per_pack": 10,
+        "calculated_qty": 60,
+        "shortage": 40,
+        "quoted_rows": [
+          {
+            "packs": "6",
+            "pcs_per_pack": "10",
+            "calculated": 60,
+            "source_row": 5
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 60 少于需求 100",
+            "shortage": 40
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 5,
+        "quote_rows": [
+          5
+        ]
+      }
+    },
+    {
+      "key": "005",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK",
+        "BOM_SPLIT_LINE_SUMMED"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "005",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": null,
+        "pcs_per_pack": null,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "2",
+            "pcs_per_pack": "10",
+            "calculated": 20,
+            "source_row": 6
+          },
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 7
+          }
+        ],
+        "split_summed": true,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          },
+          {
+            "rule_code": "BOM_SPLIT_LINE_SUMMED",
+            "message": "同一报价同一 line_id 的 2 行拆包已累加",
+            "rows": 2
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 6,
+        "quote_rows": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "key": "006",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "006",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 8
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 7,
+        "quote_rows": [
+          8
+        ]
+      }
+    },
+    {
+      "key": "007",
+      "status": "PASS",
+      "reason": "获批替代料且数量满足",
+      "rule_codes": [
+        "BOM_APPROVED_ALT",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "007",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041-A",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 9
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": true,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": "import",
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_APPROVED_ALT",
+            "message": "报价料号为本 BOM 版本该行已批准的替代料"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 8,
+        "quote_rows": [
+          9
+        ]
+      }
+    },
+    {
+      "key": "008",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "008",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 10
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 9,
+        "quote_rows": [
+          10
+        ]
+      }
+    },
+    {
+      "key": "009",
+      "status": "FLAG",
+      "reason": "漏报",
+      "rule_codes": [
+        "BOM_MISSING_QUOTE"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "009",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": null,
+        "mpn_quoted": null,
+        "need_pcs": 140,
+        "packs": null,
+        "pcs_per_pack": null,
+        "calculated_qty": 0,
+        "shortage": 140,
+        "quoted_rows": [],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_MISSING_QUOTE",
+            "message": "BOM 有需求但报价中无对应 line_id"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 10,
+        "quote_rows": []
+      }
+    },
+    {
+      "key": "010",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "010",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 11
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 11,
+        "quote_rows": [
+          11
+        ]
+      }
+    },
+    {
+      "key": "011",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "011",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 12
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 12,
+        "quote_rows": [
+          12
+        ]
+      }
+    },
+    {
+      "key": "012",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "012",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 13
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 13,
+        "quote_rows": [
+          13
+        ]
+      }
+    },
+    {
+      "key": "013",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "013",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 14
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 14,
+        "quote_rows": [
+          14
+        ]
+      }
+    },
+    {
+      "key": "014",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "014",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 15
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 15,
+        "quote_rows": [
+          15
+        ]
+      }
+    },
+    {
+      "key": "015",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "015",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 16
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 16,
+        "quote_rows": [
+          16
+        ]
+      }
+    },
+    {
+      "key": "016",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "016",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 17
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 17,
+        "quote_rows": [
+          17
+        ]
+      }
+    },
+    {
+      "key": "017",
+      "status": "FLAG",
+      "reason": "少30件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "017",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 15,
+        "pcs_per_pack": 10,
+        "calculated_qty": 150,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "15",
+            "pcs_per_pack": "10",
+            "calculated": 150,
+            "source_row": 18
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 150 少于需求 180",
+            "shortage": 30
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 18,
+        "quote_rows": [
+          18
+        ]
+      }
+    },
+    {
+      "key": "018",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "018",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 19
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 19,
+        "quote_rows": [
+          19
+        ]
+      }
+    },
+    {
+      "key": "019",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "019",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 20
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 20,
+        "quote_rows": [
+          20
+        ]
+      }
+    },
+    {
+      "key": "020",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "020",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 21
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 21,
+        "quote_rows": [
+          21
+        ]
+      }
+    },
+    {
+      "key": "021",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "021",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 22
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 22,
+        "quote_rows": [
+          22
+        ]
+      }
+    },
+    {
+      "key": "022",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "022",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 23
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 23,
+        "quote_rows": [
+          23
+        ]
+      }
+    },
+    {
+      "key": "023",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "023",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 24
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 24,
+        "quote_rows": [
+          24
+        ]
+      }
+    },
+    {
+      "key": "024",
+      "status": "CHECK",
+      "reason": "后缀变化且未列入批准表",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "024",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G-A",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 25
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX",
+            "message": "料号后缀变化 'MBR0520LT1G' → 'MBR0520LT1G-A' 且未列入批准表"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 25,
+        "quote_rows": [
+          25
+        ]
+      }
+    },
+    {
+      "key": "025",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "025",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 26
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 26,
+        "quote_rows": [
+          26
+        ]
+      }
+    },
+    {
+      "key": "026",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "026",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 27
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 27,
+        "quote_rows": [
+          27
+        ]
+      }
+    },
+    {
+      "key": "027",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "027",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 28
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 28,
+        "quote_rows": [
+          28
+        ]
+      }
+    },
+    {
+      "key": "028",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "028",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 29
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 29,
+        "quote_rows": [
+          29
+        ]
+      }
+    },
+    {
+      "key": "029",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "029",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 30
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 30,
+        "quote_rows": [
+          30
+        ]
+      }
+    },
+    {
+      "key": "030",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "030",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 31
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 31,
+        "quote_rows": [
+          31
+        ]
+      }
+    },
+    {
+      "key": "031",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "031",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 32
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 32,
+        "quote_rows": [
+          32
+        ]
+      }
+    },
+    {
+      "key": "032",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "032",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 33
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 33,
+        "quote_rows": [
+          33
+        ]
+      }
+    },
+    {
+      "key": "033",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "033",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 34
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 34,
+        "quote_rows": [
+          34
+        ]
+      }
+    },
+    {
+      "key": "034",
+      "status": "FLAG",
+      "reason": "少30件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "034",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 13,
+        "pcs_per_pack": 10,
+        "calculated_qty": 130,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "13",
+            "pcs_per_pack": "10",
+            "calculated": 130,
+            "source_row": 35
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 130 少于需求 160",
+            "shortage": 30
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 35,
+        "quote_rows": [
+          35
+        ]
+      }
+    },
+    {
+      "key": "035",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "035",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 36
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 36,
+        "quote_rows": [
+          36
+        ]
+      }
+    },
+    {
+      "key": "036",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "036",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 37
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 37,
+        "quote_rows": [
+          37
+        ]
+      }
+    },
+    {
+      "key": "037",
+      "status": "FLAG",
+      "reason": "漏报",
+      "rule_codes": [
+        "BOM_MISSING_QUOTE"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "037",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": null,
+        "mpn_quoted": null,
+        "need_pcs": 100,
+        "packs": null,
+        "pcs_per_pack": null,
+        "calculated_qty": 0,
+        "shortage": 100,
+        "quoted_rows": [],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_MISSING_QUOTE",
+            "message": "BOM 有需求但报价中无对应 line_id"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 38,
+        "quote_rows": []
+      }
+    },
+    {
+      "key": "038",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "038",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 38
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 39,
+        "quote_rows": [
+          38
+        ]
+      }
+    },
+    {
+      "key": "039",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "039",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 39
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 40,
+        "quote_rows": [
+          39
+        ]
+      }
+    },
+    {
+      "key": "040",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "040",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 40
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 41,
+        "quote_rows": [
+          40
+        ]
+      }
+    },
+    {
+      "key": "041",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "041",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 41
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 42,
+        "quote_rows": [
+          41
+        ]
+      }
+    },
+    {
+      "key": "042",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "042",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 42
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 43,
+        "quote_rows": [
+          42
+        ]
+      }
+    },
+    {
+      "key": "043",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "043",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 43
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 44,
+        "quote_rows": [
+          43
+        ]
+      }
+    },
+    {
+      "key": "044",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "044",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 44
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 45,
+        "quote_rows": [
+          44
+        ]
+      }
+    },
+    {
+      "key": "045",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "045",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 45
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 46,
+        "quote_rows": [
+          45
+        ]
+      }
+    },
+    {
+      "key": "046",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "046",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 46
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 47,
+        "quote_rows": [
+          46
+        ]
+      }
+    },
+    {
+      "key": "047",
+      "status": "CHECK",
+      "reason": "后缀变化且未列入批准表",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "047",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V-A",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 47
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX",
+            "message": "料号后缀变化 'ERJ-3EKF1002V' → 'ERJ-3EKF1002V-A' 且未列入批准表"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 48,
+        "quote_rows": [
+          47
+        ]
+      }
+    },
+    {
+      "key": "048",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "048",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 48
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 49,
+        "quote_rows": [
+          48
+        ]
+      }
+    },
+    {
+      "key": "049",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "049",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 49
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 50,
+        "quote_rows": [
+          49
+        ]
+      }
+    },
+    {
+      "key": "050",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "050",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 50
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 51,
+        "quote_rows": [
+          50
+        ]
+      }
+    },
+    {
+      "key": "051",
+      "status": "FLAG",
+      "reason": "少30件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "051",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 11,
+        "pcs_per_pack": 10,
+        "calculated_qty": 110,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "11",
+            "pcs_per_pack": "10",
+            "calculated": 110,
+            "source_row": 51
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 110 少于需求 140",
+            "shortage": 30
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 52,
+        "quote_rows": [
+          51
+        ]
+      }
+    },
+    {
+      "key": "052",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "052",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 52
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 53,
+        "quote_rows": [
+          52
+        ]
+      }
+    },
+    {
+      "key": "053",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "053",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 53
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 54,
+        "quote_rows": [
+          53
+        ]
+      }
+    },
+    {
+      "key": "054",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "054",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 54
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 55,
+        "quote_rows": [
+          54
+        ]
+      }
+    },
+    {
+      "key": "055",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "055",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 55
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 56,
+        "quote_rows": [
+          55
+        ]
+      }
+    },
+    {
+      "key": "056",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "056",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 56
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 57,
+        "quote_rows": [
+          56
+        ]
+      }
+    },
+    {
+      "key": "057",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "057",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 57
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 58,
+        "quote_rows": [
+          57
+        ]
+      }
+    },
+    {
+      "key": "058",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "058",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 58
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 59,
+        "quote_rows": [
+          58
+        ]
+      }
+    },
+    {
+      "key": "059",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "059",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 59
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 60,
+        "quote_rows": [
+          59
+        ]
+      }
+    },
+    {
+      "key": "060",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "060",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 60
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 61,
+        "quote_rows": [
+          60
+        ]
+      }
+    },
+    {
+      "key": "061",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "061",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 61
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 62,
+        "quote_rows": [
+          61
+        ]
+      }
+    },
+    {
+      "key": "062",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "062",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 62
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 63,
+        "quote_rows": [
+          62
+        ]
+      }
+    },
+    {
+      "key": "063",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "063",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 63
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 64,
+        "quote_rows": [
+          63
+        ]
+      }
+    },
+    {
+      "key": "064",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "064",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 64
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 65,
+        "quote_rows": [
+          64
+        ]
+      }
+    },
+    {
+      "key": "065",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "065",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 65
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 66,
+        "quote_rows": [
+          65
+        ]
+      }
+    },
+    {
+      "key": "066",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "066",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 66
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 67,
+        "quote_rows": [
+          66
+        ]
+      }
+    },
+    {
+      "key": "067",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "067",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 67
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 68,
+        "quote_rows": [
+          67
+        ]
+      }
+    },
+    {
+      "key": "068",
+      "status": "FLAG",
+      "reason": "少30件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "068",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 9,
+        "pcs_per_pack": 10,
+        "calculated_qty": 90,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "9",
+            "pcs_per_pack": "10",
+            "calculated": 90,
+            "source_row": 68
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 90 少于需求 120",
+            "shortage": 30
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 69,
+        "quote_rows": [
+          68
+        ]
+      }
+    },
+    {
+      "key": "069",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "069",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 69
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 70,
+        "quote_rows": [
+          69
+        ]
+      }
+    },
+    {
+      "key": "070",
+      "status": "CHECK",
+      "reason": "后缀变化且未列入批准表",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "070",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC-A",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 70
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX",
+            "message": "料号后缀变化 'CL10A106KP8NNNC' → 'CL10A106KP8NNNC-A' 且未列入批准表"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 71,
+        "quote_rows": [
+          70
+        ]
+      }
+    },
+    {
+      "key": "071",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "071",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 71
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 72,
+        "quote_rows": [
+          71
+        ]
+      }
+    },
+    {
+      "key": "072",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "072",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 72
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 73,
+        "quote_rows": [
+          72
+        ]
+      }
+    },
+    {
+      "key": "073",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "073",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 73
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 74,
+        "quote_rows": [
+          73
+        ]
+      }
+    },
+    {
+      "key": "074",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "074",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 74
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 75,
+        "quote_rows": [
+          74
+        ]
+      }
+    },
+    {
+      "key": "075",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "075",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 75
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 76,
+        "quote_rows": [
+          75
+        ]
+      }
+    },
+    {
+      "key": "076",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "076",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 76
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 77,
+        "quote_rows": [
+          76
+        ]
+      }
+    },
+    {
+      "key": "077",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "077",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 77
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 78,
+        "quote_rows": [
+          77
+        ]
+      }
+    },
+    {
+      "key": "078",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "078",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 78
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 79,
+        "quote_rows": [
+          78
+        ]
+      }
+    },
+    {
+      "key": "079",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "079",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 79
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 80,
+        "quote_rows": [
+          79
+        ]
+      }
+    },
+    {
+      "key": "080",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "080",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 80
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 81,
+        "quote_rows": [
+          80
+        ]
+      }
+    },
+    {
+      "key": "081",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "081",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 81
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 82,
+        "quote_rows": [
+          81
+        ]
+      }
+    },
+    {
+      "key": "082",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "082",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 82
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 83,
+        "quote_rows": [
+          82
+        ]
+      }
+    },
+    {
+      "key": "083",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "083",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 83
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 84,
+        "quote_rows": [
+          83
+        ]
+      }
+    },
+    {
+      "key": "084",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "084",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 84
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 85,
+        "quote_rows": [
+          84
+        ]
+      }
+    },
+    {
+      "key": "085",
+      "status": "FLAG",
+      "reason": "少30件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "085",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 7,
+        "pcs_per_pack": 10,
+        "calculated_qty": 70,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "7",
+            "pcs_per_pack": "10",
+            "calculated": 70,
+            "source_row": 85
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 70 少于需求 100",
+            "shortage": 30
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 86,
+        "quote_rows": [
+          85
+        ]
+      }
+    },
+    {
+      "key": "086",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "086",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 86
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 87,
+        "quote_rows": [
+          86
+        ]
+      }
+    },
+    {
+      "key": "087",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "087",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 87
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 88,
+        "quote_rows": [
+          87
+        ]
+      }
+    },
+    {
+      "key": "088",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "088",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 88
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 89,
+        "quote_rows": [
+          88
+        ]
+      }
+    },
+    {
+      "key": "089",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "089",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 89
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 90,
+        "quote_rows": [
+          89
+        ]
+      }
+    },
+    {
+      "key": "090",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "090",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 90
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 91,
+        "quote_rows": [
+          90
+        ]
+      }
+    },
+    {
+      "key": "091",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "091",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 91
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 92,
+        "quote_rows": [
+          91
+        ]
+      }
+    },
+    {
+      "key": "092",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "092",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 92
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 93,
+        "quote_rows": [
+          92
+        ]
+      }
+    },
+    {
+      "key": "093",
+      "status": "CHECK",
+      "reason": "后缀变化且未列入批准表",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "093",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF-A",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 93
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX",
+            "message": "料号后缀变化 'IRLZ44NPBF' → 'IRLZ44NPBF-A' 且未列入批准表"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 94,
+        "quote_rows": [
+          93
+        ]
+      }
+    },
+    {
+      "key": "094",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "094",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 94
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 95,
+        "quote_rows": [
+          94
+        ]
+      }
+    },
+    {
+      "key": "095",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "095",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 95
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 96,
+        "quote_rows": [
+          95
+        ]
+      }
+    },
+    {
+      "key": "096",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "096",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 96
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 97,
+        "quote_rows": [
+          96
+        ]
+      }
+    },
+    {
+      "key": "097",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "097",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 97
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 98,
+        "quote_rows": [
+          97
+        ]
+      }
+    },
+    {
+      "key": "098",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "098",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 98
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 99,
+        "quote_rows": [
+          98
+        ]
+      }
+    },
+    {
+      "key": "099",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "099",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 99
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 100,
+        "quote_rows": [
+          99
+        ]
+      }
+    },
+    {
+      "key": "100",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "100",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 100
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 101,
+        "quote_rows": [
+          100
+        ]
+      }
+    },
+    {
+      "key": "101",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "101",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 101
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 102,
+        "quote_rows": [
+          101
+        ]
+      }
+    },
+    {
+      "key": "102",
+      "status": "FLAG",
+      "reason": "少30件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "102",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 17,
+        "pcs_per_pack": 10,
+        "calculated_qty": 170,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "17",
+            "pcs_per_pack": "10",
+            "calculated": 170,
+            "source_row": 102
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 170 少于需求 200",
+            "shortage": 30
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 103,
+        "quote_rows": [
+          102
+        ]
+      }
+    },
+    {
+      "key": "103",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "103",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 103
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 104,
+        "quote_rows": [
+          103
+        ]
+      }
+    },
+    {
+      "key": "104",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "104",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 104
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 105,
+        "quote_rows": [
+          104
+        ]
+      }
+    },
+    {
+      "key": "105",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "105",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 105
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 106,
+        "quote_rows": [
+          105
+        ]
+      }
+    },
+    {
+      "key": "106",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "106",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 106
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 107,
+        "quote_rows": [
+          106
+        ]
+      }
+    },
+    {
+      "key": "107",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "107",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 107
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 108,
+        "quote_rows": [
+          107
+        ]
+      }
+    },
+    {
+      "key": "108",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "108",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 108
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 109,
+        "quote_rows": [
+          108
+        ]
+      }
+    },
+    {
+      "key": "109",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "109",
+        "maker_required": "Texas Instruments",
+        "mpn_required": "TPS5430DDAR",
+        "maker_quoted": "Texas Instruments",
+        "mpn_quoted": "TPS5430DDAR",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 109
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 110,
+        "quote_rows": [
+          109
+        ]
+      }
+    },
+    {
+      "key": "110",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "110",
+        "maker_required": "Vishay",
+        "mpn_required": "0027",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0027",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 110
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 111,
+        "quote_rows": [
+          110
+        ]
+      }
+    },
+    {
+      "key": "111",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "111",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71C104KA01D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71C104KA01D",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 111
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 112,
+        "quote_rows": [
+          111
+        ]
+      }
+    },
+    {
+      "key": "112",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "112",
+        "maker_required": "Nexperia",
+        "mpn_required": "BSS138P",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BSS138P",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 112
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 113,
+        "quote_rows": [
+          112
+        ]
+      }
+    },
+    {
+      "key": "113",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "113",
+        "maker_required": "STMicroelectronics",
+        "mpn_required": "STM32F103C8T6",
+        "maker_quoted": "STMicroelectronics",
+        "mpn_quoted": "STM32F103C8T6",
+        "need_pcs": 180,
+        "packs": 18,
+        "pcs_per_pack": 10,
+        "calculated_qty": 180,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "18",
+            "pcs_per_pack": "10",
+            "calculated": 180,
+            "source_row": 113
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 114,
+        "quote_rows": [
+          113
+        ]
+      }
+    },
+    {
+      "key": "114",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "114",
+        "maker_required": "Yageo",
+        "mpn_required": "100E05",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "100E05",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 114
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 115,
+        "quote_rows": [
+          114
+        ]
+      }
+    },
+    {
+      "key": "115",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "115",
+        "maker_required": "Molex",
+        "mpn_required": "22-27-2041",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "22-27-2041",
+        "need_pcs": 100,
+        "packs": 10,
+        "pcs_per_pack": 10,
+        "calculated_qty": 100,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "10",
+            "pcs_per_pack": "10",
+            "calculated": 100,
+            "source_row": 115
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 116,
+        "quote_rows": [
+          115
+        ]
+      }
+    },
+    {
+      "key": "116",
+      "status": "CHECK",
+      "reason": "后缀变化且未列入批准表",
+      "rule_codes": [
+        "BOM_UNAPPROVED_SUFFIX"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "116",
+        "maker_required": "Analog Devices",
+        "mpn_required": "AD8606ARMZ",
+        "maker_quoted": "Analog Devices",
+        "mpn_quoted": "AD8606ARMZ-A",
+        "need_pcs": 120,
+        "packs": 12,
+        "pcs_per_pack": 10,
+        "calculated_qty": 120,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "12",
+            "pcs_per_pack": "10",
+            "calculated": 120,
+            "source_row": 116
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": false,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_UNAPPROVED_SUFFIX",
+            "message": "料号后缀变化 'AD8606ARMZ' → 'AD8606ARMZ-A' 且未列入批准表"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 117,
+        "quote_rows": [
+          116
+        ]
+      }
+    },
+    {
+      "key": "117",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "117",
+        "maker_required": "Infineon",
+        "mpn_required": "IRLZ44NPBF",
+        "maker_quoted": "Infineon",
+        "mpn_quoted": "IRLZ44NPBF",
+        "need_pcs": 140,
+        "packs": 14,
+        "pcs_per_pack": 10,
+        "calculated_qty": 140,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "10",
+            "calculated": 140,
+            "source_row": 117
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 118,
+        "quote_rows": [
+          117
+        ]
+      }
+    },
+    {
+      "key": "118",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "118",
+        "maker_required": "Samsung",
+        "mpn_required": "CL10A106KP8NNNC",
+        "maker_quoted": "Samsung",
+        "mpn_quoted": "CL10A106KP8NNNC",
+        "need_pcs": 160,
+        "packs": 16,
+        "pcs_per_pack": 10,
+        "calculated_qty": 160,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "16",
+            "pcs_per_pack": "10",
+            "calculated": 160,
+            "source_row": 118
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 119,
+        "quote_rows": [
+          118
+        ]
+      }
+    },
+    {
+      "key": "119",
+      "status": "FLAG",
+      "reason": "少30件",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "119",
+        "maker_required": "Panasonic",
+        "mpn_required": "ERJ-3EKF1002V",
+        "maker_quoted": "Panasonic",
+        "mpn_quoted": "ERJ-3EKF1002V",
+        "need_pcs": 180,
+        "packs": 15,
+        "pcs_per_pack": 10,
+        "calculated_qty": 150,
+        "shortage": 30,
+        "quoted_rows": [
+          {
+            "packs": "15",
+            "pcs_per_pack": "10",
+            "calculated": 150,
+            "source_row": 119
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT",
+            "message": "报价计算数量 150 少于需求 180",
+            "shortage": 30
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 120,
+        "quote_rows": [
+          119
+        ]
+      }
+    },
+    {
+      "key": "120",
+      "status": "PASS",
+      "reason": "原型号数量满足",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "120",
+        "maker_required": "onsemi",
+        "mpn_required": "MBR0520LT1G",
+        "maker_quoted": "onsemi",
+        "mpn_quoted": "MBR0520LT1G",
+        "need_pcs": 200,
+        "packs": 20,
+        "pcs_per_pack": 10,
+        "calculated_qty": 200,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "20",
+            "pcs_per_pack": "10",
+            "calculated": 200,
+            "source_row": 120
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "Supplier_A.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH",
+            "message": "报价料号与 BOM 完全一致"
+          },
+          {
+            "rule_code": "BOM_QTY_OK",
+            "message": "报价计算数量满足需求"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 121,
+        "quote_rows": [
+          120
+        ]
+      }
+    }
+  ]
+}

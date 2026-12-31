@@ -1,0 +1,48 @@
+{
+  "name": "quote-check",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "read",
+      "kind": "validate_pair",
+      "needs": []
+    },
+    {
+      "id": "a",
+      "kind": "summarize_quote",
+      "needs": [
+        "read"
+      ],
+      "params": {
+        "supplier": "Supplier A",
+        "key": "004"
+      }
+    },
+    {
+      "id": "b",
+      "kind": "summarize_quote",
+      "needs": [
+        "read"
+      ],
+      "params": {
+        "supplier": "Supplier B",
+        "key": "004"
+      }
+    },
+    {
+      "id": "join",
+      "kind": "compare_independently",
+      "needs": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "receipt",
+      "kind": "record_result",
+      "needs": [
+        "join"
+      ]
+    }
+  ]
+}
