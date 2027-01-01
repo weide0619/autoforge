@@ -280,7 +280,10 @@ def execute_batch(batch_id, *, recover=False, fault=None):
         cases = db.execute(
             "SELECT * FROM batch_cases WHERE batch_id=? ORDER BY alias", (batch_id,)
         ).fetchall()
-        targets = [case for case in cases if case["state"] == ("INTERRUPTED" if recover else "PENDING")]
+        if recover:
+            targets = [case for case in cases if case["state"] in ("INTERRUPTED", "PENDING")]
+        else:
+            targets = [case for case in cases if case["state"] == "PENDING"]
         if recover and not targets:
             raise BatchConflict("No interrupted cases to recover")
         fault_alias = None

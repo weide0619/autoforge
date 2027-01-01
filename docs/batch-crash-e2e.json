@@ -1,0 +1,112 @@
+{
+  "all_passed": true,
+  "checks_passed": 12,
+  "checks_total": 12,
+  "scenarios": {
+    "after_create": {
+      "flow_run_id": "2e6a3341-b01d-46cb-aa91-3fe5d086e04b",
+      "batch_id": "21ef46470bfa4103ad125d5f33988e2d",
+      "key": "crash-after-create-431ac934"
+    },
+    "mid_execute": {
+      "flow_run_id": "1105afee-343f-4faf-8263-f5d8b2760269",
+      "batch_id": "c120a1b19cc3457da78f96bfa47e0310",
+      "key": "crash-mid-execute-6d1898a3"
+    },
+    "explicit_recover": {
+      "flow_run_id": "804c7d21-ae00-414c-8db9-bc0da1e9075c",
+      "batch_id": "e88ec31993ae4a61a73b2b96fa592828",
+      "key": "crash-explicit-recover-eeea8656"
+    }
+  },
+  "checks": [
+    {
+      "check": "Child process died hard after committing the batch",
+      "passed": true,
+      "detail": 137
+    },
+    {
+      "check": "Crash leaves batch INVESTIGATING with two PENDING cases and no drafts",
+      "passed": true,
+      "detail": [
+        "BATCH_CREATED"
+      ]
+    },
+    {
+      "check": "Replaying the same Idempotency-Key resumes the PENDING batch",
+      "passed": true,
+      "detail": [
+        200,
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "check": "Resumed batch has one creation, two starts, two drafts and one review event",
+      "passed": true,
+      "detail": [
+        "BATCH_CREATED",
+        "CASE_STARTED",
+        "CASE_STARTED",
+        "DRAFT_CREATED",
+        "DRAFT_CREATED",
+        "BATCH_NEEDS_REVIEW"
+      ]
+    },
+    {
+      "check": "Replaying again after recovery is idempotent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Child process died hard inside the drafting transaction",
+      "passed": true,
+      "detail": 137
+    },
+    {
+      "check": "Uncommitted drafts roll back to two PENDING cases and no draft rows",
+      "passed": true,
+      "detail": [
+        "BATCH_CREATED"
+      ]
+    },
+    {
+      "check": "SQLite recovers the WAL after the killed transaction",
+      "passed": true,
+      "detail": [
+        "ok",
+        "wal"
+      ]
+    },
+    {
+      "check": "Same-key replay after mid-execution crash drafts both suppliers on attempt 1",
+      "passed": true,
+      "detail": [
+        200,
+        "NEEDS_REVIEW"
+      ]
+    },
+    {
+      "check": "Crash recovery leaves exactly one batch and two supplier cases",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Explicit recover resumes PENDING cases left by a crash",
+      "passed": true,
+      "detail": [
+        "BATCH_CREATED",
+        "CASE_RESUMED",
+        "CASE_RESUMED",
+        "BATCH_RECOVERED",
+        "CASE_RECOVERED",
+        "CASE_RECOVERED",
+        "BATCH_NEEDS_REVIEW"
+      ]
+    },
+    {
+      "check": "Recovering a fully drafted batch is rejected with 409",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

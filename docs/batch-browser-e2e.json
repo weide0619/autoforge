@@ -2,17 +2,17 @@
   "all_passed": true,
   "checks_passed": 11,
   "checks_total": 11,
-  "flow_run_id": "1a2d8a46-3f29-4a25-a889-9fa120a9ee4d",
+  "flow_run_id": "3593dfc0-bf1f-4dcb-8ef0-2c666d3f2d85",
   "checks": [
     {
       "check": "BOMGuard batch button opens a FlowEngine run",
       "passed": true,
-      "detail": "1a2d8a46-3f29-4a25-a889-9fa120a9ee4d"
+      "detail": "3593dfc0-bf1f-4dcb-8ef0-2c666d3f2d85"
     },
     {
       "check": "FlowEngine batch run offers Open in AutoForge",
       "passed": true,
-      "detail": "http://127.0.0.1:8460/?batch_flow_run_id=1a2d8a46-3f29-4a25-a889-9fa120a9ee4d"
+      "detail": "http://127.0.0.1:8460/?batch_flow_run_id=3593dfc0-bf1f-4dcb-8ef0-2c666d3f2d85"
     },
     {
       "check": "AutoForge preview shows 11 A lines and 9 B lines",
@@ -30,7 +30,7 @@
     {
       "check": "Approved A downloads only A lines",
       "passed": true,
-      "detail": "followup-d0e3975b-A.txt"
+      "detail": "followup-1e6ac417-A.txt"
     },
     {
       "check": "B is still interrupted after A approval",
@@ -45,7 +45,7 @@
     {
       "check": "Approved B downloads only B lines",
       "passed": true,
-      "detail": "followup-d0e3975b-B.txt"
+      "detail": "followup-1e6ac417-B.txt"
     },
     {
       "check": "Audit trail records failure, recovery, approvals and completion",

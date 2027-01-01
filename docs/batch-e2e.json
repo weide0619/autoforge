@@ -2,8 +2,8 @@
   "all_passed": true,
   "checks_passed": 21,
   "checks_total": 21,
-  "flow_run_id": "ea073527-4f73-445c-a82f-6960ffe97464",
-  "batch_id": "3cde94d734fd4ed39738b24689559a80",
+  "flow_run_id": "0545e2bd-7b13-42a2-8e9e-e8864a9574f4",
+  "batch_id": "a39ec906aeae49c99fa203f8ac8522ad",
   "input_digest": "sha256:c6565a13c177927cd72721fbfefa5fbfcd2585d0f477e061dd3b06d4dc220a2b",
   "line_keys": [
     "001",
@@ -28,7 +28,7 @@
     "Supplier A": 540,
     "Supplier B": 480
   },
-  "audit_digest": "sha256:88f810e910814be8c862f0e14055727ea1b98d7a2aff8d9bff642c6ba51bef4d",
+  "audit_digest": "sha256:99185bcbc273cf7e6bffcfd6e442048c413665c68446e257f19a72bd2b94aa0d",
   "events": [
     "BATCH_CREATED",
     "CASE_STARTED",

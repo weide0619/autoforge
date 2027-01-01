@@ -76,6 +76,7 @@ const stateLabels: Record<string, string> = {
   COMPLETED: 'Completed',
   NO_SHORTAGE: 'No shortage',
   INVESTIGATING: 'Investigating',
+  PENDING: 'Pending · not started',
   APPROVED: 'Approved',
   REJECTED: 'Rejected',
   NO_SHORTAGE_CASE: 'No shortage',
@@ -391,11 +392,15 @@ export function BatchDesk({ runId }: { runId: string }) {
                 <RefreshCw size={15} /> Refresh
               </button>
             </div>
-            {(batch.state === 'PARTIAL' || batch.state === 'INTERRUPTED') && (
+            {batch.suppliers.some((item) => item.state === 'INTERRUPTED' || item.state === 'PENDING') && (
               <section className="batch-recover" data-testid="recover-panel">
                 <TriangleAlert />
                 <div>
-                  <strong>Partial failure: retry only interrupted supplier cases.</strong>
+                  <strong>
+                    {batch.state === 'PARTIAL'
+                      ? 'Partial failure: retry only interrupted supplier cases.'
+                      : 'Batch stopped before every supplier was drafted: resume unstarted or interrupted cases.'}
+                  </strong>
                   <small>
                     Completed drafts, approvals and revisions for other suppliers are kept unchanged.
                   </small>

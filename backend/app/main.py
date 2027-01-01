@@ -381,7 +381,15 @@ def create_batch(
         if existing:
             if existing["fingerprint"] != fp:
                 raise HTTPException(409, "Key already used")
-            return batch.view_batch(existing["id"])
+            pending = db.execute(
+                "SELECT count(*) FROM batch_cases WHERE batch_id=? AND state='PENDING'", (existing["id"],)
+            ).fetchone()[0]
+            batch_id = existing["id"]
+            if pending:
+                # A previous process may have died between creating the batch and
+                # drafting its supplier cases. Replaying the same request resumes it.
+                return batch.execute_batch(batch_id, fault=body.fault.model_dump() if body.fault else None)
+            return batch.view_batch(batch_id)
     envelope = fetch_flow(body.flow_run_id)
     if (
         not isinstance(envelope, dict)

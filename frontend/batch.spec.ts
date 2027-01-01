@@ -136,7 +136,7 @@ function finalize(batch: Batch) {
   batch.events.push({ id: batch.events.length + 1, kind: 'BATCH_' + batch.state, alias: null, supplier: null, detail: { state: batch.state }, created_at: 2 });
 }
 
-async function installMock(page: import('@playwright/test').Page, mode: 'fault' | 'normal') {
+async function installMock(page: import('@playwright/test').Page, mode: 'fault' | 'normal' | 'crashed') {
   let batch: Batch | null = null;
   const preview = {
     run_id: RUN_ID,
@@ -180,11 +180,37 @@ async function installMock(page: import('@playwright/test').Page, mode: 'fault' 
     if (path === `/api/batch-flows/${RUN_ID}` && method === 'GET') return json(preview);
     if (path === '/api/batches' && method === 'POST') {
       const body = request.postDataJSON() as { fault?: unknown };
-      batch = makeBatch(body.fault ? 'fault' : mode);
+      batch = makeBatch(body.fault ? 'fault' : mode === 'crashed' ? 'normal' : mode);
+      if (mode === 'crashed') {
+        batch.state = 'INVESTIGATING';
+        for (const item of batch.suppliers) {
+          item.state = 'PENDING';
+          item.attempts = 0;
+          item.draft = null;
+        }
+        batch.events = [
+          { id: 1, kind: 'BATCH_CREATED', alias: null, supplier: null, detail: { line_keys: ['001', '004', '009'] }, created_at: 1 },
+        ];
+      }
       return json(batch);
     }
     if (path === `/api/batches/${BATCH_ID}` && method === 'GET') return json(batch);
     if (path === `/api/batches/${BATCH_ID}/recover` && method === 'POST' && batch) {
+      if (mode === 'crashed' && batch.state === 'INVESTIGATING') {
+        for (const item of batch.suppliers) {
+          item.attempts = 1;
+          item.state = 'NEEDS_REVIEW';
+          item.error = null;
+          item.draft = draft(item.alias, item.lines);
+          batch.events.push({ id: batch.events.length + 1, kind: 'CASE_RESUMED', alias: item.alias, supplier: item.supplier, detail: { attempt: 1 }, created_at: 2 });
+        }
+        batch.events.push({ id: batch.events.length + 1, kind: 'BATCH_RECOVERED', alias: null, supplier: null, detail: { retried: ['A', 'B'] }, created_at: 2 });
+        for (const item of batch.suppliers) {
+          batch.events.push({ id: batch.events.length + 1, kind: 'CASE_RECOVERED', alias: item.alias, supplier: item.supplier, detail: { version: 1 }, created_at: 2 });
+        }
+        finalize(batch);
+        return json(batch);
+      }
       const b = batch.suppliers.find((item) => item.alias === 'B')!;
       if (b.state === 'INTERRUPTED') {
         b.attempts += 1;
@@ -306,4 +332,26 @@ test('normal batch isolates both suppliers and revision touches only one', async
   await expect(caseA.getByTestId('export-A')).toHaveCount(0);
   await expect(caseB).toContainText('Version 1');
   await expect(caseB.getByRole('button', { name: 'Approve B' })).toBeVisible();
+});
+
+test('batch left pending by a crash shows the resume panel and recovers both suppliers', async ({ page }) => {
+  await installMock(page, 'crashed');
+  await page.goto(`/?batch_flow_run_id=${RUN_ID}`);
+  await page.getByTestId('start-batch').click();
+  await expect(page.getByTestId('batch-state')).toHaveText('Investigating');
+  const caseA = page.getByTestId('case-A');
+  const caseB = page.getByTestId('case-B');
+  await expect(caseA).toContainText('Pending · not started');
+  await expect(caseB).toContainText('Pending · not started');
+  await expect(caseA).not.toContainText('Dear Supplier A');
+  await expect(page.getByTestId('recover-panel')).toBeVisible();
+  await expect(page.getByTestId('recover-panel')).toContainText('Batch stopped before every supplier was drafted');
+  await page.getByTestId('recover-batch').click();
+  await expect(page.getByTestId('batch-state')).toHaveText('Awaiting independent review');
+  await expect(caseA).toContainText('Line 001: 50 pieces');
+  await expect(caseA).toContainText('attempt 1');
+  await expect(caseB).toContainText('Line 004: 60 pieces');
+  await expect(caseB).not.toContainText('Supplier A');
+  await expect(page.getByTestId('recover-panel')).toHaveCount(0);
+  await expect(page.getByTestId('event-BATCH_RECOVERED')).toContainText('retried: A, B');
 });
