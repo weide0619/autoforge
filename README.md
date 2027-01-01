@@ -6,6 +6,8 @@ A local procurement investigation desk. Compare quotes, trace shortages to origi
 
 ![Replay the blocked claim, approve, then revise](docs/demo.gif)
 
+[Watch the 3-service walkthrough video (MP4)](docs/walkthrough.mp4) · [P7 single-origin gateway portal](docs/gateway-portal.png) · [Deployment guide](docs/deployment.md) · [External user trial guide](docs/user-trial-guide.md)
+
 ![Supplier comparison](docs/desktop.png)
 
 ## Run locally
