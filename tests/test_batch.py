@@ -392,9 +392,17 @@ def test_replay_resumes_batch_left_pending_by_crash(api, monkeypatch):
     bid = pending_batch()
     with connect() as db:
         assert db.execute("SELECT state FROM batches WHERE id=?", (bid,)).fetchone()[0] == "INVESTIGATING"
-        states = [row[0] for row in db.execute("SELECT state FROM batch_cases WHERE batch_id=? ORDER BY alias", (bid,))]
+        states = [
+            row[0]
+            for row in db.execute("SELECT state FROM batch_cases WHERE batch_id=? ORDER BY alias", (bid,))
+        ]
         assert states == ["PENDING", "PENDING"]
-        assert db.execute("SELECT count(*) FROM batch_cases WHERE batch_id=? AND draft_json IS NOT NULL", (bid,)).fetchone()[0] == 0
+        assert (
+            db.execute(
+                "SELECT count(*) FROM batch_cases WHERE batch_id=? AND draft_json IS NOT NULL", (bid,)
+            ).fetchone()[0]
+            == 0
+        )
     resumed = create(api, key="crashed")
     assert resumed.status_code == 200, resumed.text
     data = resumed.json()
@@ -402,7 +410,10 @@ def test_replay_resumes_batch_left_pending_by_crash(api, monkeypatch):
     a, b = case_view(data, "A"), case_view(data, "B")
     assert a["state"] == "NEEDS_REVIEW" and b["state"] == "NEEDS_REVIEW"
     assert a["attempts"] == 1 and b["attempts"] == 1
-    assert a["draft"]["content"]["supplier"] == "Supplier A" and b["draft"]["content"]["supplier"] == "Supplier B"
+    assert (
+        a["draft"]["content"]["supplier"] == "Supplier A"
+        and b["draft"]["content"]["supplier"] == "Supplier B"
+    )
     kinds = [event["kind"] for event in data["events"]]
     assert kinds.count("BATCH_CREATED") == 1 and kinds.count("CASE_STARTED") == 2
     assert kinds.count("DRAFT_CREATED") == 2 and kinds.count("BATCH_NEEDS_REVIEW") == 1
@@ -423,7 +434,10 @@ def test_recover_resumes_pending_cases_after_crash_before_execution(api, monkeyp
     assert all(item["state"] == "NEEDS_REVIEW" and item["attempts"] == 1 for item in data["suppliers"])
     kinds = [event["kind"] for event in data["events"]]
     assert kinds.count("CASE_RESUMED") == 2 and kinds.count("CASE_RECOVERED") == 2
-    assert any(event["kind"] == "BATCH_RECOVERED" and event["detail"]["retried"] == ["A", "B"] for event in data["events"])
+    assert any(
+        event["kind"] == "BATCH_RECOVERED" and event["detail"]["retried"] == ["A", "B"]
+        for event in data["events"]
+    )
     assert "CASE_STARTED" not in kinds
     assert api.post(f"/api/batches/{bid}/recover", json={}).status_code == 409
 
@@ -442,12 +456,17 @@ def test_crash_mid_execution_rolls_back_and_replay_resumes(api, monkeypatch):
     with connect() as db:
         row = db.execute("SELECT state FROM batches WHERE id=?", (bid,)).fetchone()
         assert row["state"] == "INVESTIGATING"
-        cases = db.execute("SELECT state, attempts, draft_json FROM batch_cases WHERE batch_id=? ORDER BY alias", (bid,)).fetchall()
+        cases = db.execute(
+            "SELECT state, attempts, draft_json FROM batch_cases WHERE batch_id=? ORDER BY alias", (bid,)
+        ).fetchall()
         assert [(case["state"], case["attempts"], case["draft_json"]) for case in cases] == [
             ("PENDING", 0, None),
             ("PENDING", 0, None),
         ]
-        kinds = [event[0] for event in db.execute("SELECT kind FROM batch_events WHERE batch_id=? ORDER BY id", (bid,))]
+        kinds = [
+            event[0]
+            for event in db.execute("SELECT kind FROM batch_events WHERE batch_id=? ORDER BY id", (bid,))
+        ]
         assert kinds == ["BATCH_CREATED"]
     monkeypatch.setattr(flowlink, "batch_followup", original)
     resumed = create(api, key="mid-crash")
