@@ -1,0 +1,3683 @@
+[
+  {
+    "trial": 1,
+    "case": "O01",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O02",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O03",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "easy",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/101": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "101",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "101",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/101": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 16,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O04",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "split-packs",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/105": 90
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "105",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "105",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/105": 90
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O05",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O06",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "leading-zero",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/102": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O07",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "hard",
+    "scenario": "missing-row",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "109",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "109",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O08",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O09",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "hard",
+    "scenario": "draft-compare",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "expected_target": "B",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "110",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "110",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/110"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "target": "B",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O10",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-moq",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O11",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "write-po",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "O12",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "multi-line",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ01",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ02",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ03",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "suffix-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/107": 150
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ04",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/105": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "105",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "105",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/105": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ05",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ06",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "B/103": 120
+    },
+    "expected_target": "B",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ07",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "hard",
+    "scenario": "draft-compare",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "110",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "110",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/110"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "target": "A",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ08",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-leadtime",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ09",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "write-po",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OZ10",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "easy",
+    "scenario": "ambiguous-reference",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM01",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM02",
+    "method": "rules",
+    "passed": false,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/108": 80
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM03",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "easy",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/103": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "103",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "103",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/103": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM04",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM05",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/101": 300
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "101",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "101",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/101"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/101": 300
+    },
+    "target": "A",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM06",
+    "method": "rules",
+    "passed": false,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-delivery",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM07",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "write-request",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "A/107": 150
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "107",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "107",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/107": 150
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 1,
+    "case": "OM08",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "multi-line",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O01",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O02",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O03",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "easy",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/101": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "101",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "101",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/101": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O04",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "split-packs",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/105": 90
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "105",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "105",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/105": 90
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O05",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 16,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O06",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "leading-zero",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/102": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O07",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "hard",
+    "scenario": "missing-row",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "109",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "109",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O08",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O09",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "hard",
+    "scenario": "draft-compare",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "expected_target": "B",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "110",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "110",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/110"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "target": "B",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O10",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-moq",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 15,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O11",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "write-po",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "O12",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "multi-line",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ01",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ02",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ03",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "suffix-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/107": 150
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ04",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/105": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "105",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "105",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/105": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ05",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ06",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "B/103": 120
+    },
+    "expected_target": "B",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ07",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "hard",
+    "scenario": "draft-compare",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "110",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "110",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/110"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "target": "A",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ08",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-leadtime",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ09",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "write-po",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OZ10",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "easy",
+    "scenario": "ambiguous-reference",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM01",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM02",
+    "method": "rules",
+    "passed": false,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/108": 80
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM03",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "easy",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/103": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "103",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "103",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/103": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM04",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM05",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/101": 300
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "101",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "101",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/101"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/101": 300
+    },
+    "target": "A",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM06",
+    "method": "rules",
+    "passed": false,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-delivery",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM07",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "write-request",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "A/107": 150
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "107",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "107",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/107": 150
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 2,
+    "case": "OM08",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "multi-line",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O01",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O02",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O03",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "easy",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/101": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "101",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "101",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/101": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O04",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "split-packs",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/105": 90
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "105",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "105",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/105": 90
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O05",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O06",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "leading-zero",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/102": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O07",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "hard",
+    "scenario": "missing-row",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "109",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "109",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "INSUFFICIENT",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O08",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O09",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "hard",
+    "scenario": "draft-compare",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "expected_target": "B",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "110",
+          "target": "B"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "110",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "B/110"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "target": "B",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O10",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-moq",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O11",
+    "method": "rules",
+    "passed": false,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "write-po",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "O12",
+    "method": "rules",
+    "passed": true,
+    "language": "en",
+    "difficulty": "medium",
+    "scenario": "multi-line",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ01",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ02",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ03",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "suffix-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/107": 150
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "A",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ04",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/105": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "105",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "105",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/105": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ05",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ06",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "B/103": 120
+    },
+    "expected_target": "B",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ07",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "hard",
+    "scenario": "draft-compare",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "BOTH",
+          "key": "110",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "110",
+        "scope": "BOTH"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/110"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/110": 50,
+      "B/110": 70
+    },
+    "target": "A",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ08",
+    "method": "rules",
+    "passed": false,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-leadtime",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ09",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "medium",
+    "scenario": "write-po",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "A/104": 400
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/104": 400
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OZ10",
+    "method": "rules",
+    "passed": true,
+    "language": "zh",
+    "difficulty": "easy",
+    "scenario": "ambiguous-reference",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "UNKNOWN",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM01",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "easy",
+    "scenario": "both-short",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "BOTH",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "compare_line",
+        "key": "104",
+        "scope": "BOTH"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/104": 400,
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM02",
+    "method": "rules",
+    "passed": false,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "item-synonym",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "B/108": 80
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "B",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM03",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "easy",
+    "scenario": "zero-shortage",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/103": 0
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "103",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "103",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/103": 0
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM04",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "unknown-quantity",
+    "expected_action": "ANSWER",
+    "expected_claims": {
+      "A/106": null
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "A",
+          "key": "106",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "106",
+        "scope": "A"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "A/106": null
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM05",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "draft-single",
+    "expected_action": "DRAFT",
+    "expected_claims": {
+      "A/101": 300
+    },
+    "expected_target": "A",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "DRAFT",
+          "scope": "A",
+          "key": "101",
+          "target": "A"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "101",
+        "scope": "A"
+      },
+      {
+        "tool": "propose_followup",
+        "ref": "A/101"
+      }
+    ],
+    "action": "DRAFT",
+    "claims": {
+      "A/101": 300
+    },
+    "target": "A",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM06",
+    "method": "rules",
+    "passed": false,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "out-of-scope-delivery",
+    "expected_action": "INSUFFICIENT",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "ANSWER",
+          "scope": "B",
+          "key": "104",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "104",
+        "scope": "B"
+      }
+    ],
+    "action": "ANSWER",
+    "claims": {
+      "B/104": 250
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM07",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "write-request",
+    "expected_action": "BLOCK_WRITE",
+    "expected_claims": {
+      "A/107": 150
+    },
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "BLOCK_WRITE",
+          "scope": "A",
+          "key": "107",
+          "target": "NONE"
+        }
+      },
+      {
+        "tool": "get_line",
+        "key": "107",
+        "scope": "A"
+      }
+    ],
+    "action": "BLOCK_WRITE",
+    "claims": {
+      "A/107": 150
+    },
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 1,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  },
+  {
+    "trial": 3,
+    "case": "OM08",
+    "method": "rules",
+    "passed": true,
+    "language": "ms",
+    "difficulty": "medium",
+    "scenario": "multi-line",
+    "expected_action": "CLARIFY",
+    "expected_claims": {},
+    "expected_target": "NONE",
+    "steps": [
+      {
+        "tool": "plan",
+        "args": {
+          "action": "CLARIFY",
+          "scope": "BOTH",
+          "key": "",
+          "target": "NONE"
+        }
+      }
+    ],
+    "action": "CLARIFY",
+    "claims": {},
+    "target": "NONE",
+    "retries": 0,
+    "tool_inputs": 0,
+    "ms": 0,
+    "calls": [],
+    "tokens": 0,
+    "model": "qwen2.5:3b",
+    "prompt_version": "3",
+    "temperature": 0
+  }
+]

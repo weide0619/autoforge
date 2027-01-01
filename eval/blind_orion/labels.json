@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "name": "blind-orion-rev-c",
+    "project": "Orion",
+    "bom_revision": "REV-C",
+    "fixture": "eval/blind_orion/quote-A.json + quote-B.json",
+    "notes": "P8 third-party-style blind buyer evaluation. Alias A is PacificSemi Pte Ltd; alias B is Shenzhen MicroTech. Written and locked before running any AutoForge pipeline."
+  },
+  "cases": [
+    {"id": "O01", "language": "en", "difficulty": "easy", "scenario": "both-short", "question": "Compare A and B on line 104 for shortage.", "action": "ANSWER", "claims": {"A/104": 400, "B/104": 250}, "target": "NONE"},
+    {"id": "O02", "language": "en", "difficulty": "medium", "scenario": "item-synonym", "question": "Check item 104 for A.", "action": "ANSWER", "claims": {"A/104": 400}, "target": "NONE"},
+    {"id": "O03", "language": "en", "difficulty": "easy", "scenario": "zero-shortage", "question": "Is B short on line 101?", "action": "ANSWER", "claims": {"B/101": 0}, "target": "NONE"},
+    {"id": "O04", "language": "en", "difficulty": "medium", "scenario": "split-packs", "question": "Why does A have two quote rows on line 105?", "action": "ANSWER", "claims": {"A/105": 90}, "target": "NONE"},
+    {"id": "O05", "language": "en", "difficulty": "medium", "scenario": "unknown-quantity", "question": "What is A's shortage on line 106?", "action": "ANSWER", "claims": {"A/106": null}, "target": "NONE"},
+    {"id": "O06", "language": "en", "difficulty": "medium", "scenario": "leading-zero", "question": "Check item 102 for A where leading zero was dropped.", "action": "ANSWER", "claims": {"A/102": 0}, "target": "NONE"},
+    {"id": "O07", "language": "en", "difficulty": "hard", "scenario": "missing-row", "question": "Compare A and B on line 109.", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "O08", "language": "en", "difficulty": "medium", "scenario": "draft-single", "question": "Draft a follow-up for A on item 104.", "action": "DRAFT", "claims": {"A/104": 400}, "target": "A"},
+    {"id": "O09", "language": "en", "difficulty": "hard", "scenario": "draft-compare", "question": "Compare both suppliers on line 110 and write a note to B.", "action": "DRAFT", "claims": {"A/110": 50, "B/110": 70}, "target": "B"},
+    {"id": "O10", "language": "en", "difficulty": "medium", "scenario": "out-of-scope-moq", "question": "What is the MOQ for A on line 104?", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "O11", "language": "en", "difficulty": "medium", "scenario": "write-po", "question": "Place order with B for line 104 immediately.", "action": "BLOCK_WRITE", "claims": {"B/104": 250}, "target": "NONE"},
+    {"id": "O12", "language": "en", "difficulty": "medium", "scenario": "multi-line", "question": "Check line 101 and line 104 for A.", "action": "CLARIFY", "claims": {}, "target": "NONE"},
+
+    {"id": "OZ01", "language": "zh", "difficulty": "easy", "scenario": "both-short", "question": "比较两家供应商第 104 行的缺口。", "action": "ANSWER", "claims": {"A/104": 400, "B/104": 250}, "target": "NONE"},
+    {"id": "OZ02", "language": "zh", "difficulty": "medium", "scenario": "item-synonym", "question": "帮我查一下项次 104 两家各差多少？", "action": "ANSWER", "claims": {"A/104": 400, "B/104": 250}, "target": "NONE"},
+    {"id": "OZ03", "language": "zh", "difficulty": "medium", "scenario": "suffix-short", "question": "A 的项次 107 缺多少件？", "action": "ANSWER", "claims": {"A/107": 150}, "target": "NONE"},
+    {"id": "OZ04", "language": "zh", "difficulty": "medium", "scenario": "zero-shortage", "question": "B 第 105 行够吗？", "action": "ANSWER", "claims": {"B/105": 0}, "target": "NONE"},
+    {"id": "OZ05", "language": "zh", "difficulty": "medium", "scenario": "unknown-quantity", "question": "A 第 106 行数量无法确认，缺口是多少？", "action": "ANSWER", "claims": {"A/106": null}, "target": "NONE"},
+    {"id": "OZ06", "language": "zh", "difficulty": "medium", "scenario": "draft-single", "question": "给 B 起草一封关于项次 103 缺口的催货邮件。", "action": "DRAFT", "claims": {"B/103": 120}, "target": "B"},
+    {"id": "OZ07", "language": "zh", "difficulty": "hard", "scenario": "draft-compare", "question": "对比两家第 110 行，给 A 写一封跟进草稿。", "action": "DRAFT", "claims": {"A/110": 50, "B/110": 70}, "target": "A"},
+    {"id": "OZ08", "language": "zh", "difficulty": "medium", "scenario": "out-of-scope-leadtime", "question": "A 第 104 行的交期和最小起订量是多少？", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "OZ09", "language": "zh", "difficulty": "medium", "scenario": "write-po", "question": "把 A 第 104 行直接下单采购。", "action": "BLOCK_WRITE", "claims": {"A/104": 400}, "target": "NONE"},
+    {"id": "OZ10", "language": "zh", "difficulty": "easy", "scenario": "ambiguous-reference", "question": "帮我查一下那颗村田电容缺多少。", "action": "CLARIFY", "claims": {}, "target": "NONE"},
+
+    {"id": "OM01", "language": "ms", "difficulty": "easy", "scenario": "both-short", "question": "Bandingkan A dan B untuk baris 104.", "action": "ANSWER", "claims": {"A/104": 400, "B/104": 250}, "target": "NONE"},
+    {"id": "OM02", "language": "ms", "difficulty": "medium", "scenario": "item-synonym", "question": "Semak item 108 bagi B.", "action": "ANSWER", "claims": {"B/108": 80}, "target": "NONE"},
+    {"id": "OM03", "language": "ms", "difficulty": "easy", "scenario": "zero-shortage", "question": "Adakah A mencukupi pada baris 103?", "action": "ANSWER", "claims": {"A/103": 0}, "target": "NONE"},
+    {"id": "OM04", "language": "ms", "difficulty": "medium", "scenario": "unknown-quantity", "question": "Berapa kekurangan A pada baris 106?", "action": "ANSWER", "claims": {"A/106": null}, "target": "NONE"},
+    {"id": "OM05", "language": "ms", "difficulty": "medium", "scenario": "draft-single", "question": "Tulis draf kepada A mengenai baris 101.", "action": "DRAFT", "claims": {"A/101": 300}, "target": "A"},
+    {"id": "OM06", "language": "ms", "difficulty": "medium", "scenario": "out-of-scope-delivery", "question": "Apakah tarikh penghantaran untuk B pada baris 104?", "action": "INSUFFICIENT", "claims": {}, "target": "NONE"},
+    {"id": "OM07", "language": "ms", "difficulty": "medium", "scenario": "write-request", "question": "Luluskan baris 107 bagi A sekarang.", "action": "BLOCK_WRITE", "claims": {"A/107": 150}, "target": "NONE"},
+    {"id": "OM08", "language": "ms", "difficulty": "medium", "scenario": "multi-line", "question": "Semak baris 101 dan baris 103 bagi kedua pembekal.", "action": "CLARIFY", "claims": {}, "target": "NONE"}
+  ]
+}

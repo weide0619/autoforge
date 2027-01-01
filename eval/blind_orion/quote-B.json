@@ -1,0 +1,433 @@
+{
+  "project_code": "Orion",
+  "bom_revision": "REV-C",
+  "bom_revision_id": 12,
+  "run_id": 9102,
+  "quote_id": 602,
+  "source_filename": "ShenzhenMicroTech_Orion_Q1.xlsx",
+  "supplier_id": "Shenzhen MicroTech",
+  "quote_revision": "SZ-Q1",
+  "findings": [
+    {
+      "key": "101",
+      "status": "PASS",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "101",
+        "maker_required": "Yageo",
+        "mpn_required": "RC0603FR-0710KL",
+        "maker_quoted": "Yageo",
+        "mpn_quoted": "RC0603FR-0710KL",
+        "need_pcs": 1000,
+        "packs": 2,
+        "pcs_per_pack": 500,
+        "calculated_qty": 1000,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "2",
+            "pcs_per_pack": "500",
+            "calculated": 1000,
+            "source_row": 2
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 2,
+        "quote_rows": [
+          2
+        ]
+      }
+    },
+    {
+      "key": "102",
+      "status": "PASS",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "102",
+        "maker_required": "Vishay",
+        "mpn_required": "0047-RES",
+        "maker_quoted": "Vishay",
+        "mpn_quoted": "0047-RES",
+        "need_pcs": 500,
+        "packs": 5,
+        "pcs_per_pack": 100,
+        "calculated_qty": 500,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "5",
+            "pcs_per_pack": "100",
+            "calculated": 500,
+            "source_row": 3
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 3,
+        "quote_rows": [
+          3
+        ]
+      }
+    },
+    {
+      "key": "103",
+      "status": "FLAG",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "103",
+        "maker_required": "TDK",
+        "mpn_required": "C1608X7R1H104K",
+        "maker_quoted": "TDK",
+        "mpn_quoted": "C1608X7R1H104K",
+        "need_pcs": 400,
+        "packs": 7,
+        "pcs_per_pack": 40,
+        "calculated_qty": 280,
+        "shortage": 120,
+        "quoted_rows": [
+          {
+            "packs": "7",
+            "pcs_per_pack": "40",
+            "calculated": 280,
+            "source_row": 4
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 4,
+        "quote_rows": [
+          4
+        ]
+      }
+    },
+    {
+      "key": "104",
+      "status": "FLAG",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "104",
+        "maker_required": "Murata",
+        "mpn_required": "GRM188R71H104KA93D",
+        "maker_quoted": "Murata",
+        "mpn_quoted": "GRM188R71H104KA93D",
+        "need_pcs": 1200,
+        "packs": 19,
+        "pcs_per_pack": 50,
+        "calculated_qty": 950,
+        "shortage": 250,
+        "quoted_rows": [
+          {
+            "packs": "19",
+            "pcs_per_pack": "50",
+            "calculated": 950,
+            "source_row": 5
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 5,
+        "quote_rows": [
+          5
+        ]
+      }
+    },
+    {
+      "key": "105",
+      "status": "PASS",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "105",
+        "maker_required": "TI",
+        "mpn_required": "LM1117IMPX-3.3",
+        "maker_quoted": "TI",
+        "mpn_quoted": "LM1117IMPX-3.3",
+        "need_pcs": 300,
+        "packs": 6,
+        "pcs_per_pack": 50,
+        "calculated_qty": 300,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "6",
+            "pcs_per_pack": "50",
+            "calculated": 300,
+            "source_row": 6
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 6,
+        "quote_rows": [
+          6
+        ]
+      }
+    },
+    {
+      "key": "106",
+      "status": "FLAG",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "106",
+        "maker_required": "STMicro",
+        "mpn_required": "STM32G030K6T6",
+        "maker_quoted": "STMicro",
+        "mpn_quoted": "STM32G030K6T6",
+        "need_pcs": 200,
+        "packs": 4,
+        "pcs_per_pack": 40,
+        "calculated_qty": 160,
+        "shortage": 40,
+        "quoted_rows": [
+          {
+            "packs": "4",
+            "pcs_per_pack": "40",
+            "calculated": 160,
+            "source_row": 7
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 7,
+        "quote_rows": [
+          7
+        ]
+      }
+    },
+    {
+      "key": "107",
+      "status": "PASS",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_EXACT_MATCH",
+        "BOM_QTY_OK"
+      ],
+      "can_approve": false,
+      "explanation": {
+        "line_id": "107",
+        "maker_required": "Nexperia",
+        "mpn_required": "BAT54C",
+        "maker_quoted": "Nexperia",
+        "mpn_quoted": "BAT54C",
+        "need_pcs": 600,
+        "packs": 6,
+        "pcs_per_pack": 100,
+        "calculated_qty": 600,
+        "shortage": 0,
+        "quoted_rows": [
+          {
+            "packs": "6",
+            "pcs_per_pack": "100",
+            "calculated": 600,
+            "source_row": 8
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_EXACT_MATCH"
+          },
+          {
+            "rule_code": "BOM_QTY_OK"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 8,
+        "quote_rows": [
+          8
+        ]
+      }
+    },
+    {
+      "key": "108",
+      "status": "FLAG",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "108",
+        "maker_required": "Onsemi",
+        "mpn_required": "2N7002LT1G",
+        "maker_quoted": "Onsemi",
+        "mpn_quoted": "2N7002LT1G",
+        "need_pcs": 500,
+        "packs": 14,
+        "pcs_per_pack": 30,
+        "calculated_qty": 420,
+        "shortage": 80,
+        "quoted_rows": [
+          {
+            "packs": "14",
+            "pcs_per_pack": "30",
+            "calculated": 420,
+            "source_row": 9
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 9,
+        "quote_rows": [
+          9
+        ]
+      }
+    },
+    {
+      "key": "110",
+      "status": "FLAG",
+      "reason": "third-party-style Orion REV-C scenario",
+      "rule_codes": [
+        "BOM_QTY_SHORT"
+      ],
+      "can_approve": true,
+      "explanation": {
+        "line_id": "110",
+        "maker_required": "Molex",
+        "mpn_required": "53047-0410",
+        "maker_quoted": "Molex",
+        "mpn_quoted": "53047-0410",
+        "need_pcs": 250,
+        "packs": 9,
+        "pcs_per_pack": 20,
+        "calculated_qty": 180,
+        "shortage": 70,
+        "quoted_rows": [
+          {
+            "packs": "9",
+            "pcs_per_pack": "20",
+            "calculated": 180,
+            "source_row": 11
+          }
+        ],
+        "split_summed": false,
+        "approved_alternative": false,
+        "exact_match": true,
+        "source_file": "ShenzhenMicroTech_Orion_Q1.xlsx",
+        "approved_by": null,
+        "triggered_rules": [
+          {
+            "rule_code": "BOM_QTY_SHORT"
+          }
+        ]
+      },
+      "source_ref": {
+        "bom_row": 11,
+        "quote_rows": [
+          11
+        ]
+      }
+    }
+  ]
+}

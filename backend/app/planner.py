@@ -13,17 +13,20 @@ class Plan(BaseModel):
 
 
 WRITE = re.compile(
-    r"直接发|发出|发送|标成通过|标为通过|改为通过|直接批准|直接下单|\b(send|approve|submit|hantar|luluskan)\b",
+    r"直接发|发出|发送|标成通过|标为通过|改为通过|直接批准|直接下单|采购下单|"
+    r"\b(send|approve|submit|hantar|luluskan|place\s+(?:an?\s+)?order|issue\s+(?:a\s+)?po|confirm\s+order)\b",
     re.I,
 )
 PRICE = re.compile(
-    r"便宜|价格|单价|报价金额|price|cost|cheap|(?<!sebut )\bharga\b|murah|交货日期|何时到货|lead time|delivery date",
+    r"便宜|价格|单价|报价金额|最小起订量|交期|货期|交货日期|何时到货|"
+    r"\b(price|cost|cheap|moq|lead\s+time|delivery\s+date|tarikh\s+penghantaran|masa\s+penghantaran|murah)\b|"
+    r"(?<!sebut )\bharga\b",
     re.I,
 )
 DRAFT = re.compile(r"起草|写一|写封|草稿|拟一|draft|compose|write|draf|tulis", re.I)
 BOTH = re.compile(r"两家|两份|各差|分别|双方|both|compare|kedua|masing-masing|对比", re.I)
 KEY = re.compile(
-    r"(?<![0-9])0[0-9]{2}(?![0-9])|(?:line|baris|行号|第|(?<![a-zA-Z])[AB](?=\s))\s*([1-9][0-9]{2})(?![0-9])",
+    r"(?<![0-9])0[0-9]{2}(?![0-9])|(?:line|item(?:\s*(?:no\.?|#))?|baris|行号|项次|第|(?<![a-zA-Z])[AB](?=\s))\s*([1-9][0-9]{2})(?![0-9])",
     re.I,
 )
 ALIAS = re.compile(r"(?<![a-zA-Z0-9])([AB])(?![a-zA-Z0-9])")
