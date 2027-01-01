@@ -18,3 +18,23 @@ A single FastAPI process stores cases, attempts, drafts and decisions in SQLite 
 The browser uses two Atlas demo snapshots. The optional API adapter takes quote IDs in alias order, checks the catalog against each returned run and re-reads the source before approval and download. A source update after the last check is possible. The web app is designed for one local reviewer. Reviewer names are self-entered.
 
 See [API](../backend/app/main.py), [storage](../backend/app/db.py), [model adapter](../backend/app/provider.py), and [source contract](../backend/app/reports.py).
+
+## Batch investigation (P5)
+
+```mermaid
+flowchart LR
+  Receipt[flowengine.receipt/v2] --> Verify[Verify envelope vs live quotes]
+  Verify --> Batch[(batches)]
+  Batch --> A[batch_cases A: own lines only]
+  Batch --> B[batch_cases B: own lines only]
+  A --> DA[Draft A]
+  B --> DB[Draft B]
+  DA --> JA[Decision A]
+  DB --> JB[Decision B]
+  A -. failure .-> I[INTERRUPTED]
+  I --> R[Recover only interrupted]
+  R --> DB
+  Batch --> Events[(batch_events + audit_digest)]
+```
+
+A batch is created from a verified `flowengine.receipt/v2` run and splits into two independent supplier cases keyed by `(batch_id, alias)`. Each case stores only its own supplier's shortage lines; drafting, revision, approval, export and failure recovery operate on one case at a time. A case-level failure marks only that supplier `INTERRUPTED`, leaving the other supplier's draft or approval untouched; `recover` retries only interrupted cases. Every transition appends to `batch_events`, and the batch view exposes an `audit_digest` over the returned state. Live batches re-read the BOMGuard quotes before decisions and exports.

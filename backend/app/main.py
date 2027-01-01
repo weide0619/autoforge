@@ -9,7 +9,7 @@ from fastapi import FastAPI, Header, HTTPException, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import flowlink
+from . import batch, flowlink
 from .agent import investigate
 from .db import StepLog, budget_used, connect, digest, encode, initialize, linked_case, save_draft, view
 from .provider import MAX_BYTES, MAX_CALLS, LocalModel
@@ -23,6 +23,27 @@ async def lifespan(app):
 
 
 app = FastAPI(title="AutoForge", lifespan=lifespan)
+
+
+@app.exception_handler(batch.BatchNotFound)
+def batch_not_found(request, exc):
+    from fastapi.responses import JSONResponse
+
+    return JSONResponse({"detail": str(exc)}, status_code=404)
+
+
+@app.exception_handler(batch.BatchConflict)
+def batch_conflict(request, exc):
+    from fastapi.responses import JSONResponse
+
+    return JSONResponse({"detail": str(exc)}, status_code=409)
+
+
+@app.exception_handler(batch.BatchUnavailable)
+def batch_unavailable(request, exc):
+    from fastapi.responses import JSONResponse
+
+    return JSONResponse({"detail": str(exc)}, status_code=503)
 
 
 class Body(BaseModel):
@@ -48,6 +69,22 @@ class Decision(Version):
 
 class Edit(Version):
     topic: Literal["availability", "delivery"]
+
+
+class Fault(Body):
+    supplier: str = Field(min_length=1, max_length=64)
+    stage: Literal["draft"] = "draft"
+
+
+class BatchCreate(Body):
+    flow_run_id: str = Field(min_length=1, max_length=64)
+    quote_ids: tuple[int, int] | None = None
+    mode: Literal["rules"] = "rules"
+    fault: Fault | None = None
+
+
+class BatchRecover(Body):
+    fault: Fault | None = None
 
 
 def read(db, sid):
@@ -277,6 +314,151 @@ def create(
         )
         db.execute("INSERT INTO attempts(case_id,version,state) VALUES(?,1,'INVESTIGATING')", (sid,))
     return run(sid)
+
+
+@app.get("/api/batch-flows/{run_id}")
+def preview_batch_flow(run_id: str):
+    envelope = fetch_flow(run_id)
+    if (
+        not isinstance(envelope, dict)
+        or envelope.get("schema_version") != flowlink.BATCH_SCHEMA_VERSION
+        or envelope.get("source") != "bomguard-batch"
+    ):
+        raise HTTPException(409, "Not a batch receipt")
+    metas = envelope.get("reports")
+    if (
+        not isinstance(metas, list)
+        or len(metas) != 2
+        or not all(isinstance(m, dict) and type(m.get("quote_id")) is int for m in metas)
+    ):
+        raise HTTPException(409, "Invalid live reports")
+    ids = [m["quote_id"] for m in metas]
+    reports = load_reports(ids)
+    try:
+        summary = flowlink.verify_batch(envelope, reports)
+    except flowlink.ReceiptError as exc:
+        raise HTTPException(409, f"Flow receipt rejected: {exc}") from exc
+    if summary["run_id"] != run_id:
+        raise HTTPException(409, "Flow receipt rejected: run id mismatch")
+    snapshot_digest = "sha256:" + digest(reports.raw)
+    existing = batch.find_batch_for_run(run_id, snapshot_digest)
+    by_name = {item["supplier"]: item for item in summary["suppliers"]}
+    suppliers = []
+    for index, report in enumerate(reports.raw):
+        alias = "AB"[index]
+        item = by_name[report["supplier_id"]]
+        lines = [dict(line) for line in item["lines"] if line["shortage"] > 0]
+        suppliers.append(
+            {
+                "alias": alias,
+                "name": report["supplier_id"],
+                "revision": report["quote_revision"],
+                "lines": lines,
+                "total_shortage": sum(line["shortage"] for line in lines),
+            }
+        )
+    return {
+        "run_id": run_id,
+        "schema_version": summary["schema_version"],
+        "input_digest": summary["input_digest"],
+        "line_keys": summary["line_keys"],
+        "project": reports.raw[0]["project_code"],
+        "revision": reports.raw[0]["bom_revision"],
+        "quote_ids": ids,
+        "batch_id": existing["id"] if existing else None,
+        "suppliers": suppliers,
+        "lines": summary["lines"],
+    }
+
+
+@app.post("/api/batches")
+def create_batch(
+    body: BatchCreate, key: Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=128)]
+):
+    fp = digest(body.model_dump())
+    with connect() as db:
+        existing = db.execute("SELECT * FROM batches WHERE request_key=?", (key,)).fetchone()
+        if existing:
+            if existing["fingerprint"] != fp:
+                raise HTTPException(409, "Key already used")
+            return batch.view_batch(existing["id"])
+    envelope = fetch_flow(body.flow_run_id)
+    if (
+        not isinstance(envelope, dict)
+        or envelope.get("schema_version") != flowlink.BATCH_SCHEMA_VERSION
+        or envelope.get("source") != "bomguard-batch"
+    ):
+        raise HTTPException(409, "Not a batch receipt")
+    if not body.quote_ids:
+        raise HTTPException(409, "Live batch receipt requires BOMGuard quotes")
+    reports = load_reports(body.quote_ids)
+    try:
+        summary = flowlink.verify_batch(envelope, reports)
+    except flowlink.ReceiptError as exc:
+        raise HTTPException(409, f"Flow receipt rejected: {exc}") from exc
+    if summary["run_id"] != body.flow_run_id:
+        raise HTTPException(409, "Flow receipt rejected: run id mismatch")
+    if body.fault:
+        allowed = {item["supplier"] for item in summary["suppliers"]} | {"A", "B"}
+        if body.fault.supplier not in allowed:
+            raise HTTPException(409, "Unknown supplier for fault injection")
+    batch_id, _ = batch.create_batch(
+        key=key,
+        fingerprint=fp,
+        run_id=body.flow_run_id,
+        snapshot=reports.raw,
+        envelope=envelope,
+        summary=summary,
+        source="live" if body.quote_ids else "snapshot",
+    )
+    return batch.execute_batch(batch_id, fault=body.fault.model_dump() if body.fault else None)
+
+
+@app.get("/api/batches/{batch_id}")
+def get_batch(batch_id: str):
+    return batch.view_batch(batch_id)
+
+
+@app.get("/api/batches/{batch_id}/audit")
+def batch_audit(batch_id: str):
+    return batch.view_batch(batch_id)
+
+
+@app.post("/api/batches/{batch_id}/recover")
+def recover_batch(batch_id: str, body: BatchRecover | None = None):
+    return batch.execute_batch(
+        batch_id, recover=True, fault=body.fault.model_dump() if body and body.fault else None
+    )
+
+
+@app.post("/api/batches/{batch_id}/cases/{alias}/decision")
+def decide_batch_case(batch_id: str, alias: str, body: Decision):
+    return batch.decide_case(
+        batch_id,
+        alias,
+        version=body.version,
+        digest_value=body.digest,
+        reviewer=body.reviewer,
+        decision=body.decision,
+    )
+
+
+@app.post("/api/batches/{batch_id}/cases/{alias}/drafts")
+def revise_batch_case(batch_id: str, alias: str, body: Edit):
+    return batch.revise_case(batch_id, alias, version=body.version, topic=body.topic)
+
+
+@app.get("/api/batches/{batch_id}/cases/{alias}/export")
+def export_batch_case(batch_id: str, alias: str):
+    content, filename = batch.export_case(batch_id, alias)
+    return Response(
+        content,
+        media_type="text/plain",
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @app.get("/api/cases/{sid}")

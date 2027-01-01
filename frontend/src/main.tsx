@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import '@fontsource-variable/inter';
 import './styles.css';
+import { BatchDesk } from './batch';
 type Fact = {
   revision: string;
   ref: string;
@@ -458,4 +459,5 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById('root')!).render(<App />);
+const batchRunId = new URLSearchParams(location.search).get('batch_flow_run_id');
+createRoot(document.getElementById('root')!).render(batchRunId ? <BatchDesk runId={batchRunId} /> : <App />);

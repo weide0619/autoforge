@@ -68,6 +68,22 @@ def initialize():
             reused INTEGER NOT NULL DEFAULT 0, error TEXT,
             started_at INTEGER DEFAULT(unixepoch()), ended_at INTEGER,
             PRIMARY KEY(case_id,attempt,step));
+        CREATE TABLE IF NOT EXISTS batches(
+            id TEXT PRIMARY KEY, request_key TEXT UNIQUE NOT NULL, fingerprint TEXT NOT NULL,
+            flow_run_id TEXT UNIQUE NOT NULL, snapshot_digest TEXT NOT NULL, source TEXT NOT NULL,
+            snapshot TEXT NOT NULL, flow_receipt TEXT NOT NULL, state TEXT NOT NULL,
+            created_at INTEGER DEFAULT(unixepoch()));
+        CREATE TABLE IF NOT EXISTS batch_cases(
+            batch_id TEXT NOT NULL REFERENCES batches, alias TEXT NOT NULL, supplier TEXT NOT NULL,
+            lines_json TEXT NOT NULL, state TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+            version INTEGER NOT NULL DEFAULT 1, draft_id TEXT, draft_json TEXT, draft_digest TEXT,
+            decision TEXT, reviewer TEXT, decision_digest TEXT, decided_at INTEGER, error TEXT,
+            updated_at INTEGER DEFAULT(unixepoch()), PRIMARY KEY(batch_id, alias));
+        CREATE TABLE IF NOT EXISTS batch_events(
+            id INTEGER PRIMARY KEY AUTOINCREMENT, batch_id TEXT NOT NULL REFERENCES batches,
+            kind TEXT NOT NULL, alias TEXT, supplier TEXT, detail TEXT NOT NULL,
+            created_at INTEGER DEFAULT(unixepoch()));
+        CREATE INDEX IF NOT EXISTS batch_event_idx ON batch_events(batch_id, id);
         """)
         db.execute("UPDATE cases SET state='INTERRUPTED' WHERE state='INVESTIGATING'")
         db.execute(

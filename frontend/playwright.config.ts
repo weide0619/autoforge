@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 const baseURL = 'http://127.0.0.1:8461';
 export default defineConfig({
   workers: 1,
-  testMatch: 'desk.spec.ts',
+  testMatch: ['desk.spec.ts', 'batch.spec.ts'],
   use: {
     baseURL,
     channel: process.platform === 'win32' ? 'chrome' : undefined,

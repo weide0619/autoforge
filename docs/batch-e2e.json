@@ -1,0 +1,202 @@
+{
+  "all_passed": true,
+  "checks_passed": 21,
+  "checks_total": 21,
+  "flow_run_id": "ea073527-4f73-445c-a82f-6960ffe97464",
+  "batch_id": "3cde94d734fd4ed39738b24689559a80",
+  "input_digest": "sha256:c6565a13c177927cd72721fbfefa5fbfcd2585d0f477e061dd3b06d4dc220a2b",
+  "line_keys": [
+    "001",
+    "004",
+    "009",
+    "017",
+    "019",
+    "034",
+    "037",
+    "038",
+    "051",
+    "057",
+    "068",
+    "076",
+    "085",
+    "095",
+    "102",
+    "114",
+    "119"
+  ],
+  "supplier_totals": {
+    "Supplier A": 540,
+    "Supplier B": 480
+  },
+  "audit_digest": "sha256:88f810e910814be8c862f0e14055727ea1b98d7a2aff8d9bff642c6ba51bef4d",
+  "events": [
+    "BATCH_CREATED",
+    "CASE_STARTED",
+    "CASE_STARTED",
+    "DRAFT_CREATED",
+    "CASE_INTERRUPTED",
+    "BATCH_PARTIAL",
+    "APPROVED",
+    "EXPORTED",
+    "CASE_RESUMED",
+    "BATCH_RECOVERED",
+    "CASE_RECOVERED",
+    "BATCH_NEEDS_REVIEW",
+    "APPROVED",
+    "BATCH_COMPLETED",
+    "EXPORTED"
+  ],
+  "checks": [
+    {
+      "check": "BOMGuard exposes two current Atlas Q1 audits",
+      "passed": true,
+      "detail": [
+        1,
+        2
+      ]
+    },
+    {
+      "check": "BOMGuard selects all 17 union shortage lines",
+      "passed": true,
+      "detail": [
+        "001",
+        "004",
+        "009",
+        "017",
+        "019",
+        "034",
+        "037",
+        "038",
+        "051",
+        "057",
+        "068",
+        "076",
+        "085",
+        "095",
+        "102",
+        "114",
+        "119"
+      ]
+    },
+    {
+      "check": "FlowEngine batch run succeeds with a worker",
+      "passed": true,
+      "detail": "SUCCEEDED"
+    },
+    {
+      "check": "Receipt is flowengine.receipt/v2 with 17 lines",
+      "passed": true,
+      "detail": "flowengine.receipt/v2"
+    },
+    {
+      "check": "Supplier summaries isolate lines and totals (A 540, B 480)",
+      "passed": true,
+      "detail": {
+        "Supplier A": 540,
+        "Supplier B": 480
+      }
+    },
+    {
+      "check": "AutoForge preview shows 11 A lines and 9 B lines with live quote ids",
+      "passed": true,
+      "detail": [
+        11,
+        9
+      ]
+    },
+    {
+      "check": "Preview does not create a batch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Batch reports PARTIAL after injected B failure",
+      "passed": true,
+      "detail": "PARTIAL"
+    },
+    {
+      "check": "Supplier A draft lists all 11 A lines and no Supplier B data",
+      "passed": true,
+      "detail": 11
+    },
+    {
+      "check": "Repeating the same batch request is idempotent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A is approved independently while B remains interrupted",
+      "passed": true,
+      "detail": "PARTIAL"
+    },
+    {
+      "check": "A exports its own multi-line draft without B data",
+      "passed": true,
+      "detail": 601
+    },
+    {
+      "check": "Interrupted B cannot be exported",
+      "passed": true,
+      "detail": 409
+    },
+    {
+      "check": "Recovery retries only B and keeps A approved with the same digest",
+      "passed": true,
+      "detail": [
+        1,
+        2
+      ]
+    },
+    {
+      "check": "Supplier B draft lists only B lines and no Supplier A data",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "check": "Recovering with no interrupted case is rejected",
+      "passed": true,
+      "detail": 409
+    },
+    {
+      "check": "Batch completes after both independent approvals",
+      "passed": true,
+      "detail": "COMPLETED"
+    },
+    {
+      "check": "B exports its own draft without A data",
+      "passed": true,
+      "detail": 512
+    },
+    {
+      "check": "Whole-batch audit trail contains creation, failure, recovery, approval and export events",
+      "passed": true,
+      "detail": [
+        "APPROVED",
+        "BATCH_COMPLETED",
+        "BATCH_CREATED",
+        "BATCH_NEEDS_REVIEW",
+        "BATCH_PARTIAL",
+        "BATCH_RECOVERED",
+        "CASE_INTERRUPTED",
+        "CASE_RECOVERED",
+        "CASE_RESUMED",
+        "CASE_STARTED",
+        "DRAFT_CREATED",
+        "EXPORTED"
+      ]
+    },
+    {
+      "check": "Batch audit digest is stable across identical reads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Upstream BOMGuard change blocks batch export and decision with STALE_SOURCE",
+      "passed": true,
+      "detail": [
+        409,
+        409
+      ]
+    }
+  ]
+}

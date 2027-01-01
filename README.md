@@ -78,9 +78,28 @@ The blind run scored 38/39 for rules and tools: Malay "sebut harga" (quotation) 
 
 `POST /api/cases` accepts an optional `flow_run_id` and reads `GET {FLOWENGINE_URL}/v1/runs/{id}/receipt` (default `http://127.0.0.1:8450`). Before a case is created the envelope is verified against the snapshot reports: schema `flowengine.receipt/v1`, state SUCCEEDED, canonical input digest over both reports, report metadata and per-report digests, line key present in both reports with each shortage equal to `max(0, need - qty)`, and exactly one quote per supplier. A mismatch returns 409 and creates no case; a failed run returns 409; an unreachable FlowEngine returns 503. Cases are keyed by `(flow_run_id, snapshot digest)`: repeating the question returns the same case, another question for the same run returns 409. Approval and export recompute the snapshot digest, so editing the stored snapshot answers 409 STALE_SOURCE for both. `scripts/flow_link_e2e.py` drives both live services; the recorded run is in [flow-link-e2e.json](docs/flow-link-e2e.json) (24 checks). The digest rule is pinned by `fixtures/receipt-vector.json`, asserted by both Go and Python tests.
 
+## Multi-line batches and independent supplier drafts
+
+A batch investigates every shortage line of two suppliers in one run, but drafts, approvals and exports stay per supplier.
+
+- `GET /api/batch-flows/{run_id}` previews a `bomguard-batch` receipt without writing anything: it verifies the `flowengine.receipt/v2` envelope against the live BOMGuard quotes and returns each supplier's isolated shortage lines, plus any existing batch ID for that run.
+- `POST /api/batches` with `{"flow_run_id": "…", "quote_ids": [1, 2]}` and an `Idempotency-Key` verifies the envelope again, creates the batch and runs both supplier cases. `(flow_run_id, snapshot digest)` is unique, so replaying the same request returns the same batch. Add `"fault": {"supplier": "B", "stage": "draft"}` to simulate a drafting failure for one supplier.
+- Each case (`A` and `B`) holds only its own supplier's shortage lines. `GET /api/batches/{id}` returns the supplier cases, isolated drafts, decisions and the whole-batch event log with an `audit_digest`.
+- A failed supplier becomes `INTERRUPTED` while the other stays `NEEDS_REVIEW`; the batch reports `PARTIAL`. `POST /api/batches/{id}/recover` retries only interrupted cases and increments their attempt counter. A supplier already approved keeps its draft, decision and digest.
+- `POST /api/batches/{id}/cases/{alias}/drafts` revises one supplier's draft (`availability` or `delivery` topic) and clears its decision. `POST /api/batches/{id}/cases/{alias}/decision` records `approve`/`reject` bound to the draft version and digest. `GET /api/batches/{id}/cases/{alias}/export` returns text only after approval and only with that supplier's lines. `GET /api/batches/{id}/audit` returns the same audit view as the batch detail.
+- Decisions and exports re-verify the stored snapshot, envelope and draft, then re-read the live BOMGuard quotes; a changed audit answers 409 `STALE_SOURCE`.
+
+Drafts are deterministic local templates built from the supplier's own `SupplierSummary` — no model is called. The demo's injected failure marks its event `injected: true`; it is a recovery drill, not a real upstream outage. Limits: exactly two suppliers, 1–50 lines per batch, self-entered reviewer name, one local process owns the SQLite file.
+
+![Injected failure for Supplier B while A is ready](docs/batch-partial.png)
+
+![Both suppliers approved and exported independently](docs/batch-completed.png)
+
 ## Verification
 
-Local results include 58 Python tests at 92.72% statement coverage, a Chrome workflow, and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace. Identity is a self-entered reviewer name. Resume retries inference using the saved source with the cumulative per-case budget.
+Local results include 82 Python tests at 89.90% statement coverage (1,218 statements, 123 missed), three Chrome Playwright tests (the original desk flow plus two batch flows with mock data), and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace. Identity is a self-entered reviewer name. Resume retries inference using the saved source with the cumulative per-case budget.
+
+The P5 batch path adds `scripts/batch_flow_e2e.py`, a live three-service run against BOMGuard, FlowEngine (serve + worker) and AutoForge: **21/21** checks, recorded in [batch-e2e.json](docs/batch-e2e.json) (17 union shortage lines, A 540 pieces / B 480, injected B failure, A approved independently, only B recovered on attempt 2, both exported, `STALE_SOURCE` after an upstream change). `scripts/batch_browser_e2e.cjs` drives the same path in real Chrome from the BOMGuard button to both downloads: **11/11** checks, recorded in [batch-browser-e2e.json](docs/batch-browser-e2e.json). Screenshots: [FlowEngine batch run](docs/batch-flowengine.png) · [Partial failure](docs/batch-partial.png) · [Completed](docs/batch-completed.png).
 
 ```sh
 uv run ruff check backend tests eval

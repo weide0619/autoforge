@@ -1,0 +1,66 @@
+{
+  "all_passed": true,
+  "checks_passed": 11,
+  "checks_total": 11,
+  "flow_run_id": "1a2d8a46-3f29-4a25-a889-9fa120a9ee4d",
+  "checks": [
+    {
+      "check": "BOMGuard batch button opens a FlowEngine run",
+      "passed": true,
+      "detail": "1a2d8a46-3f29-4a25-a889-9fa120a9ee4d"
+    },
+    {
+      "check": "FlowEngine batch run offers Open in AutoForge",
+      "passed": true,
+      "detail": "http://127.0.0.1:8460/?batch_flow_run_id=1a2d8a46-3f29-4a25-a889-9fa120a9ee4d"
+    },
+    {
+      "check": "AutoForge preview shows 11 A lines and 9 B lines",
+      "passed": true,
+      "detail": [
+        "11 shortage lines · 540 pcs total",
+        "9 shortage lines · 480 pcs total"
+      ]
+    },
+    {
+      "check": "Partial batch keeps A draft and interrupts only B",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Approved A downloads only A lines",
+      "passed": true,
+      "detail": "followup-d0e3975b-A.txt"
+    },
+    {
+      "check": "B is still interrupted after A approval",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Recovery leaves A approved and retries B on attempt 2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Approved B downloads only B lines",
+      "passed": true,
+      "detail": "followup-d0e3975b-B.txt"
+    },
+    {
+      "check": "Audit trail records failure, recovery, approvals and completion",
+      "passed": true,
+      "detail": "BATCH_CREATED,CASE_STARTED,CASE_STARTED,DRAFT_CREATED,CASE_INTERRUPTED,BATCH_PARTIAL,APPROVED,EXPORTED,CASE_RESUMED,BATCH_RECOVERED,CASE_RECOVERED,BATCH_NEEDS_REVIEW,APPROVED,BATCH_COMPLETED"
+    },
+    {
+      "check": "Mobile batch desk has no horizontal overflow",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "Browser has no console or page errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
