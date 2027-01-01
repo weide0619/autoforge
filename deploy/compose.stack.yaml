@@ -1,0 +1,151 @@
+# Full-stack deployment for BOMGuard + FlowEngine + AutoForge behind Nginx gateway.
+# Usage (from autoforge/deploy):
+#   cp .env.example .env
+#   docker compose -f compose.stack.yaml up --build --wait -d
+# Optional Prometheus monitoring:
+#   docker compose -f compose.stack.yaml --profile monitoring up --build --wait -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flow
+      POSTGRES_PASSWORD: ${FLOW_DB_PASSWORD:?set FLOW_DB_PASSWORD}
+      POSTGRES_DB: flow
+    volumes:
+      - flow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flow -d flow"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  bomguard:
+    build:
+      context: ${BOMGUARD_CONTEXT:-../../bomguard}
+    environment:
+      BOMGUARD_DB: /data/bomguard.db
+      FLOWENGINE_URL: http://flowengine-api:8450
+      FLOWENGINE_PUBLIC_URL: /flowengine/
+      FLOWENGINE_API_TOKEN: ${INTERNAL_SERVICE_TOKEN:?set INTERNAL_SERVICE_TOKEN}
+      BOMGUARD_AUTH_TOKENS: ${INTERNAL_SERVICE_TOKEN}:internal,${DEMO_API_TOKEN:?set DEMO_API_TOKEN}:demo
+      BOMGUARD_BASIC_AUTH: ${DEMO_BASIC_USER:-reviewer}:${DEMO_BASIC_PASS:?set DEMO_BASIC_PASS}
+      BOMGUARD_RATE_LIMIT_RPM: ${RATE_LIMIT_RPM:-120}
+      BOMGUARD_TRUST_PROXY: "1"
+      BOMGUARD_METRICS_PUBLIC: "1"
+    volumes:
+      - bomguard_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8425/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  flowengine-api:
+    build:
+      context: ${FLOWENGINE_CONTEXT:-../../flowengine}
+    environment:
+      DATABASE_URL: &database postgres://flow:${FLOW_DB_PASSWORD}@postgres:5432/flow?sslmode=disable
+      FLOW_ADDR: 0.0.0.0:8450
+      AUTOFORGE_PUBLIC_URL: /autoforge/
+      FLOW_AUTH_TOKENS: ${INTERNAL_SERVICE_TOKEN}:internal,${DEMO_API_TOKEN}:demo
+      FLOW_BASIC_AUTH: ${DEMO_BASIC_USER:-reviewer}:${DEMO_BASIC_PASS}
+      FLOW_RATE_LIMIT_RPM: ${RATE_LIMIT_RPM:-120}
+      FLOW_TRUST_PROXY: "1"
+      FLOW_METRICS_PUBLIC: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8450/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  flowengine-worker:
+    build:
+      context: ${FLOWENGINE_CONTEXT:-../../flowengine}
+    command: ["worker"]
+    environment:
+      DATABASE_URL: *database
+    depends_on:
+      flowengine-api:
+        condition: service_healthy
+    deploy:
+      replicas: 2
+    restart: unless-stopped
+
+  autoforge:
+    build:
+      context: ..
+    environment:
+      AUTOFORGE_DB: /data/cases.db
+      BOMGUARD_URL: http://bomguard:8425
+      FLOWENGINE_URL: http://flowengine-api:8450
+      FLOWENGINE_PUBLIC_URL: /flowengine/
+      BOMGUARD_API_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      FLOWENGINE_API_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      AUTOFORGE_AUTH_TOKENS: ${INTERNAL_SERVICE_TOKEN}:internal,${DEMO_API_TOKEN}:demo
+      AUTOFORGE_BASIC_AUTH: ${DEMO_BASIC_USER:-reviewer}:${DEMO_BASIC_PASS}
+      AUTOFORGE_RATE_LIMIT_RPM: ${RATE_LIMIT_RPM:-120}
+      AUTOFORGE_TRUST_PROXY: "1"
+      AUTOFORGE_METRICS_PUBLIC: "1"
+    volumes:
+      - autoforge_data:/data
+    depends_on:
+      bomguard:
+        condition: service_healthy
+      flowengine-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8460/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  gateway:
+    image: nginx:1.27-alpine
+    ports:
+      - "${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_PORT:-8080}:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/index.html:/usr/share/nginx/html/index.html:ro
+    depends_on:
+      bomguard:
+        condition: service_healthy
+      flowengine-api:
+        condition: service_healthy
+      autoforge:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["monitoring"]
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on:
+      bomguard:
+        condition: service_healthy
+      flowengine-api:
+        condition: service_healthy
+      autoforge:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  flow_pgdata: {}
+  bomguard_data: {}
+  autoforge_data: {}

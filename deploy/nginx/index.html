@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Procurement Stack · Live Gateway</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --ok: #22c55e;
+        --err: #ef4444;
+        --accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      main { max-width: 980px; margin: 0 auto; padding: 40px 20px 64px; }
+      h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+      p.lead { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .card h2 { margin: 0; font-size: 19px; }
+      .pill {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #334155;
+        color: var(--text);
+      }
+      .pill.ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+      .pill.err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+      .desc { color: var(--muted); font-size: 14px; margin: 0; flex: 1; }
+      .meta { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+      a.btn {
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        background: var(--accent);
+        color: #082f49;
+        font-weight: 650;
+        padding: 9px 14px;
+        border-radius: 8px;
+        margin-top: 6px;
+      }
+      section.box {
+        margin-top: 24px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      section.box h3 { margin: 0 0 10px; font-size: 16px; }
+      ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+      li + li { margin-top: 6px; }
+      code { background: #0f172a; padding: 2px 6px; border-radius: 5px; font-size: 13px; color: #e2e8f0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>BOMGuard · FlowEngine · AutoForge</h1>
+      <p class="lead">
+        Single-origin reverse proxy gateway for the three-service procurement verification stack:
+        spreadsheet/PDF quote auditing, PostgreSQL DAG execution with lease takeover, and isolated
+        multi-line supplier draft approvals.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="row">
+            <h2>1. BOMGuard</h2>
+            <span class="pill" id="st-bomguard">checking…</span>
+          </div>
+          <p class="desc">
+            Deterministic BOM vs. quote verification, PDF/email intake with page/line evidence, and
+            one-click multi-line shortage handoff.
+          </p>
+          <div class="meta" id="ms-bomguard">/bomguard/</div>
+          <a class="btn" href="bomguard/">Open BOMGuard →</a>
+        </article>
+
+        <article class="card">
+          <div class="row">
+            <h2>2. FlowEngine</h2>
+            <span class="pill" id="st-flowengine">checking…</span>
+          </div>
+          <p class="desc">
+            Go DAG orchestrator backed by PostgreSQL SKIP LOCKED workers, lease expiry takeover, and
+            verifiable <code>flowengine.receipt/v2</code> envelopes.
+          </p>
+          <div class="meta" id="ms-flowengine">/flowengine/</div>
+          <a class="btn" href="flowengine/">Open FlowEngine →</a>
+        </article>
+
+        <article class="card">
+          <div class="row">
+            <h2>3. AutoForge</h2>
+            <span class="pill" id="st-autoforge">checking…</span>
+          </div>
+          <p class="desc">
+            Supplier-isolated investigation desk with digest-bound human approval, crash-window
+            recovery, and live upstream staleness checks.
+          </p>
+          <div class="meta" id="ms-autoforge">/autoforge/</div>
+          <a class="btn" href="autoforge/">Open AutoForge →</a>
+        </article>
+      </div>
+
+      <section class="box">
+        <h3>End-to-end walkthrough (same origin)</h3>
+        <ol>
+          <li>Open <strong>BOMGuard</strong> (when Basic Auth is enabled on this deployment, sign in once — the browser shares credentials across all three paths).</li>
+          <li>Inspect Atlas REV-B quotes, then click <strong>Compare all shortage lines ↗</strong> to submit a 17-line <code>bomguard-batch</code> DAG to FlowEngine.</li>
+          <li>Watch the 5-node DAG complete in <strong>FlowEngine</strong>, then click <strong>Open in AutoForge ↗</strong>.</li>
+          <li>In <strong>AutoForge</strong>, verify the <code>flowengine.receipt/v2</code> preview, run the batch, approve Supplier A independently, and export its isolated draft.</li>
+        </ol>
+      </section>
+    </main>
+    <script>
+      async function probe(name) {
+        const pill = document.getElementById('st-' + name);
+        const meta = document.getElementById('ms-' + name);
+        const t0 = performance.now();
+        try {
+          const r = await fetch(name + '/healthz', { cache: 'no-store' });
+          const ms = Math.round(performance.now() - t0);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          pill.textContent = data.ready ? 'healthy' : 'degraded';
+          pill.className = 'pill ' + (data.ready ? 'ok' : 'err');
+          meta.textContent = '/' + name + '/ · ' + ms + ' ms';
+        } catch (err) {
+          pill.textContent = 'offline';
+          pill.className = 'pill err';
+          meta.textContent = '/' + name + '/ · ' + err.message;
+        }
+      }
+      function pollAll() {
+        ['bomguard', 'flowengine', 'autoforge'].forEach(probe);
+      }
+      pollAll();
+      setInterval(pollAll, 15000);
+    </script>
+  </body>
+</html>

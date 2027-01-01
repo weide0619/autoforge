@@ -96,9 +96,17 @@ Drafts are deterministic local templates built from the supplier's own `Supplier
 
 ![Both suppliers approved and exported independently](docs/batch-completed.png)
 
+## Deployment, reverse proxy, auth and observability
+
+AutoForge includes a multi-stage `Dockerfile` and the full three-service deployment bundle under `deploy/` (`compose.stack.yaml`, Nginx single-origin gateway, Prometheus scrape + alert rules, and `deploy/local_gateway.py` for non-Docker hosts). See [Deployment guide](docs/deployment.md).
+
+- Health & metrics: `GET /healthz`, `GET /readyz`, `GET /api/config`, and Prometheus-format `GET /metrics` (`autoforge_http_requests_total`, `autoforge_http_request_duration_seconds`, `autoforge_auth_rejected_total`, `autoforge_rate_limited_total`, `autoforge_cases_total{state}`, `autoforge_batches_total{state}`).
+- Optional security controls (opt-in via env vars; unset keeps local workstation mode): `AUTOFORGE_AUTH_TOKENS`, `AUTOFORGE_BASIC_AUTH`, `AUTOFORGE_RATE_LIMIT_RPM`, `AUTOFORGE_TRUST_PROXY=1`, `AUTOFORGE_METRICS_PUBLIC=1`, `BOMGUARD_API_TOKEN`, `FLOWENGINE_API_TOKEN`, and `FLOWENGINE_PUBLIC_URL`.
+- Full-stack acceptance (`scripts/stack_e2e.py`) runs in GitHub Actions (`stack` job) against the live 7-container Compose stack (PostgreSQL 16 + BOMGuard + FlowEngine API + 2 workers + AutoForge + Nginx gateway + Prometheus), verifying single-origin routing, 401/200 auth, 403 edge metrics isolation, 429 rate limiting, end-to-end 17-line batch execution, and Prometheus target health.
+
 ## Verification
 
-Local results include 87 Python tests at 90.03% statement coverage (1,224 statements, 122 missed), four Chrome Playwright tests (the original desk flow, two batch flows with mock data and a crashed-pending resume flow), and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace. Identity is a self-entered reviewer name. Resume retries inference using the saved source with the cumulative per-case budget.
+Local results include 91 Python tests at 91.00% statement coverage (1,500 statements, 135 missed), four Chrome Playwright tests (the original desk flow, two batch flows with mock data and a crashed-pending resume flow), a live local reverse-proxy smoke test (`deploy/local_gateway.py` with auth, internal token forwarding, rate limiting and metrics), and a live read of the existing BOMGuard demo through approval and export. One service process owns the local workspace in standalone mode; deployed mode adds Bearer/Basic auth and per-IP rate limiting via environment variables. Resume retries inference using the saved source with the cumulative per-case budget.
 
 The P5 batch path adds `scripts/batch_flow_e2e.py`, a live three-service run against BOMGuard, FlowEngine (serve + worker) and AutoForge: **21/21** checks, recorded in [batch-e2e.json](docs/batch-e2e.json) (17 union shortage lines, A 540 pieces / B 480, injected B failure, A approved independently, only B recovered on attempt 2, both exported, `STALE_SOURCE` after an upstream change). `scripts/batch_browser_e2e.cjs` drives the same path in real Chrome from the BOMGuard button to both downloads: **11/11** checks, recorded in [batch-browser-e2e.json](docs/batch-browser-e2e.json). Screenshots: [FlowEngine batch run](docs/batch-flowengine.png) · [Partial failure](docs/batch-partial.png) · [Completed](docs/batch-completed.png).
 

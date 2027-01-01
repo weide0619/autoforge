@@ -18,6 +18,7 @@ type BatchPreview = {
   revision: string;
   quote_ids: number[] | null;
   batch_id: string | null;
+  flowengine_public_url?: string;
   suppliers: PreviewSupplier[];
 };
 type Draft = {
@@ -210,7 +211,7 @@ function CaseCard({
               Revise request
             </button>
             {item.export_ready && (
-              <a href={`/api/batches/${batch.id}/cases/${item.alias}/export`} data-testid={'export-' + item.alias}>
+              <a href={`api/batches/${batch.id}/cases/${item.alias}/export`} data-testid={'export-' + item.alias}>
                 <Download /> Download draft {item.alias}
               </a>
             )}
@@ -235,10 +236,10 @@ export function BatchDesk({ runId }: { runId: string }) {
       setError('Invalid FlowEngine batch run ID.');
       return;
     }
-    request<BatchPreview>(`/api/batch-flows/${runId}`)
+    request<BatchPreview>(`api/batch-flows/${runId}`)
       .then(async (info) => {
         setPreview(info);
-        if (info.batch_id) setBatch(await request<Batch>(`/api/batches/${info.batch_id}`));
+        if (info.batch_id) setBatch(await request<Batch>(`api/batches/${info.batch_id}`));
       })
       .catch((err) => setError((err as Error).message));
   }, [runId]);
@@ -261,7 +262,7 @@ export function BatchDesk({ runId }: { runId: string }) {
     if (pending.current.value !== value) pending.current = { value, key: crypto.randomUUID() };
     void run(() =>
       request<Batch>(
-        '/api/batches',
+        'api/batches',
         {
           flow_run_id: runId,
           quote_ids: preview.quote_ids,
@@ -277,7 +278,7 @@ export function BatchDesk({ runId }: { runId: string }) {
     if (!batch || !item.draft) return;
     const reviewer = (reviewers[item.alias] ?? '').trim();
     void run(() =>
-      request<Batch>(`/api/batches/${batch.id}/cases/${item.alias}/decision`, {
+      request<Batch>(`api/batches/${batch.id}/cases/${item.alias}/decision`, {
         version: item.version,
         digest: item.draft!.digest,
         reviewer,
@@ -289,13 +290,17 @@ export function BatchDesk({ runId }: { runId: string }) {
   function revise(item: BatchCase) {
     if (!batch || !item.draft) return;
     const topic = item.draft.content.body.includes('earliest delivery date') ? 'availability' : 'delivery';
-    void run(() => request<Batch>(`/api/batches/${batch.id}/cases/${item.alias}/drafts`, { version: item.version, topic }));
+    void run(() => request<Batch>(`api/batches/${batch.id}/cases/${item.alias}/drafts`, { version: item.version, topic }));
   }
 
   function recover() {
     if (!batch) return;
-    void run(() => request<Batch>(`/api/batches/${batch.id}/recover`, {}));
+    void run(() => request<Batch>(`api/batches/${batch.id}/recover`, {}));
   }
+
+  const flowBase =
+    preview?.flowengine_public_url?.replace(/\/?$/, '/') ||
+    (location.pathname.startsWith('/autoforge') ? '../flowengine/' : 'http://127.0.0.1:8450/');
 
   return (
     <>
@@ -311,7 +316,7 @@ export function BatchDesk({ runId }: { runId: string }) {
       <main>
         <div className="top">
           <h1>Batch investigation</h1>
-          <a className="batch-back" href={`http://127.0.0.1:8450/#${runId}`}>
+          <a className="batch-back" href={`${flowBase}#${runId}`}>
             <ArrowLeft size={15} /> FlowEngine run
           </a>
         </div>
@@ -388,7 +393,7 @@ export function BatchDesk({ runId }: { runId: string }) {
               <small>
                 audit digest <code>{batch.audit_digest.slice(0, 23)}…</code>
               </small>
-              <button disabled={busy} onClick={() => run(() => request<Batch>(`/api/batches/${batch.id}`))}>
+              <button disabled={busy} onClick={() => run(() => request<Batch>(`api/batches/${batch.id}`))}>
                 <RefreshCw size={15} /> Refresh
               </button>
             </div>

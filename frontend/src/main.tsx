@@ -122,7 +122,7 @@ function App() {
     const value = JSON.stringify([q, m]);
     if (value !== pending.current.value) pending.current = { value, key: crypto.randomUUID() };
     const link = preview ? { flow_run_id: preview.run_id, quote_ids: preview.quote_ids } : {};
-    action('/api/cases', { question: q, mode: m, ...link }, pending.current.key);
+    action('api/cases', { question: q, mode: m, ...link }, pending.current.key);
   }
   useEffect(() => {
     if (runId !== null) {
@@ -130,21 +130,21 @@ function App() {
         setError('Invalid FlowEngine run ID.');
         return;
       }
-      api<Preview>('/api/flows/' + runId)
+      api<Preview>('api/flows/' + runId)
         .then((info) => {
           setPreview(info);
-          if (info.case_id) action('/api/cases/' + info.case_id);
+          if (info.case_id) action('api/cases/' + info.case_id);
         })
         .catch((e) => setError(e.message));
       return;
     }
     const id = location.hash.slice(1);
-    if (/^[a-f0-9]{32}$/.test(id)) action('/api/cases/' + id);
+    if (/^[a-f0-9]{32}$/.test(id)) action('api/cases/' + id);
     else ask();
   }, []);
   function decide(decision: string) {
     if (data && draft)
-      action('/api/drafts/' + draft.id + '/decision', {
+      action('api/drafts/' + draft.id + '/decision', {
         reviewer: name,
         version: data.version,
         digest: draft.digest,
@@ -263,7 +263,7 @@ function App() {
         )}
         {error && (
           <p role="alert">
-            {error} {data && <button onClick={() => action('/api/cases/' + data.id)}>Reload case</button>}
+            {error} {data && <button onClick={() => action('api/cases/' + data.id)}>Reload case</button>}
           </p>
         )}
         {data?.state === 'INTERRUPTED' && (
@@ -275,14 +275,14 @@ function App() {
             </p>
             <button
               disabled={busy}
-              onClick={() => action('/api/cases/' + data.id + '/resume', { version: data.version })}
+              onClick={() => action('api/cases/' + data.id + '/resume', { version: data.version })}
             >
               Resume
             </button>
           </section>
         )}
         {data?.state === 'INVESTIGATING' && (
-          <button onClick={() => action('/api/cases/' + data.id)}>Refresh investigation</button>
+          <button onClick={() => action('api/cases/' + data.id)}>Refresh investigation</button>
         )}
         {data && result && (
           <div className="layout">
@@ -367,7 +367,7 @@ function App() {
                     <button
                       disabled={busy}
                       onClick={() =>
-                        action('/api/cases/' + data.id + '/drafts', {
+                        action('api/cases/' + data.id + '/drafts', {
                           version: data.version,
                           topic: draft.content.body.includes('earliest') ? 'availability' : 'delivery',
                         })
@@ -376,7 +376,7 @@ function App() {
                       Revise request
                     </button>
                     {data.state === 'APPROVED' && (
-                      <a href={'/api/drafts/' + draft.id + '/export'}>
+                      <a href={'api/drafts/' + draft.id + '/export'}>
                         <Download />
                         Download draft
                       </a>

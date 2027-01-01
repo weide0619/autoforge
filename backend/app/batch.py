@@ -8,7 +8,7 @@ from uuid import uuid4
 
 import httpx
 
-from . import flowlink
+from . import flowlink, ops
 from .db import connect, digest, encode
 from .reports import Reports
 
@@ -89,7 +89,10 @@ def _recheck_live(batch):
     raw = json.loads(batch["snapshot"])
     try:
         with httpx.Client(
-            base_url=os.environ.get("BOMGUARD_URL", "http://127.0.0.1:8425"), timeout=5, trust_env=False
+            base_url=os.environ.get("BOMGUARD_URL", "http://127.0.0.1:8425"),
+            headers=ops.service_headers("BOMGUARD_API_TOKEN"),
+            timeout=5,
+            trust_env=False,
         ) as client:
             fresh = Reports.live(client, [report["quote_id"] for report in raw])
     except httpx.HTTPError as exc:

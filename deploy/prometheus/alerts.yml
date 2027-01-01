@@ -1,0 +1,43 @@
+groups:
+  - name: procurement-stack
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} target is unreachable"
+
+      - alert: HighHttp5xxRate
+        expr: |
+          sum by (job) (rate(bomguard_http_requests_total{status=~"5.."}[5m])) > 0.05
+          or sum by (job) (rate(flowengine_http_requests_total{status=~"5.."}[5m])) > 0.05
+          or sum by (job) (rate(autoforge_http_requests_total{status=~"5.."}[5m])) > 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated HTTP 5xx responses on {{ $labels.job }}"
+
+      - alert: AuthRejectionSpike
+        expr: |
+          increase(bomguard_auth_rejected_total[5m]) > 20
+          or increase(flowengine_auth_rejected_total[5m]) > 20
+          or increase(autoforge_auth_rejected_total[5m]) > 20
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spike in unauthorized requests on {{ $labels.job }}"
+
+      - alert: RateLimitActive
+        expr: |
+          increase(bomguard_rate_limited_total[5m]) > 10
+          or increase(flowengine_rate_limited_total[5m]) > 10
+          or increase(autoforge_rate_limited_total[5m]) > 10
+        for: 1m
+        labels:
+          severity: info
+        annotations:
+          summary: "Rate limiter actively throttling clients on {{ $labels.job }}"

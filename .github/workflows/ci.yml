@@ -31,3 +31,113 @@ jobs:
           name: AutoForge-evidence
           path: docs/*.png
           retention-days: 7
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t autoforge:ci .
+      - run: |
+          docker run -d --name autoforge-ci -p 127.0.0.1:8460:8460 \
+            -e AUTOFORGE_AUTH_TOKENS=ci-tok:ci \
+            -e AUTOFORGE_RATE_LIMIT_RPM=4 \
+            -e AUTOFORGE_METRICS_PUBLIC=1 \
+            autoforge:ci
+          python3 - <<'PY'
+          import time, urllib.error, urllib.request
+          for _ in range(30):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8460/healthz", timeout=2) as r:
+                      if r.status == 200:
+                          break
+              except Exception:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit("autoforge container did not become healthy")
+          try:
+              urllib.request.urlopen("http://127.0.0.1:8460/api/cases/missing", timeout=2)
+              raise SystemExit("expected 401 without token")
+          except urllib.error.HTTPError as e:
+              assert e.code == 401, e.code
+          codes = []
+          for _ in range(5):
+              req = urllib.request.Request("http://127.0.0.1:8460/api/cases/missing", headers={"Authorization": "Bearer ci-tok"})
+              try:
+                  with urllib.request.urlopen(req, timeout=2) as r:
+                      codes.append(r.status)
+              except urllib.error.HTTPError as e:
+                  codes.append(e.code)
+          assert codes == [404, 404, 404, 404, 429], codes
+          with urllib.request.urlopen("http://127.0.0.1:8460/metrics", timeout=2) as r:
+              text = r.read().decode()
+          assert "autoforge_auth_rejected_total 1" in text and "autoforge_rate_limited_total 1" in text
+          print("AutoForge Docker smoke OK")
+          PY
+      - if: always()
+        run: docker rm -f autoforge-ci || true
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: autoforge
+      - uses: actions/checkout@v4
+        with:
+          repository: weide0619/bomguard
+          path: bomguard
+      - uses: actions/checkout@v4
+        with:
+          repository: weide0619/flowengine
+          path: flowengine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install httpx
+      - working-directory: autoforge/deploy
+        env:
+          FLOW_DB_PASSWORD: ci-flow-pass-${{ github.run_id }}
+          INTERNAL_SERVICE_TOKEN: ci-internal-${{ github.run_id }}
+          DEMO_API_TOKEN: ci-demo-${{ github.run_id }}
+          DEMO_BASIC_USER: reviewer
+          DEMO_BASIC_PASS: ci-basic-${{ github.run_id }}
+          RATE_LIMIT_RPM: "30"
+          BOMGUARD_CONTEXT: ../../bomguard
+          FLOWENGINE_CONTEXT: ../../flowengine
+        run: docker compose -f compose.stack.yaml --profile monitoring up --build --wait -d
+      - working-directory: autoforge
+        run: |
+          python3 scripts/stack_e2e.py \
+            --gateway http://127.0.0.1:8080 \
+            --token ci-demo-${{ github.run_id }} \
+            --basic reviewer:ci-basic-${{ github.run_id }} \
+            --rate-limit-rpm 30 \
+            --out docs/stack-e2e.json
+          cat docs/stack-e2e.json
+      - run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          for _ in range(30):
+              with urllib.request.urlopen("http://127.0.0.1:9090/api/v1/targets", timeout=5) as r:
+                  data = json.load(r)
+              active = data["data"]["activeTargets"]
+              up = {t["labels"]["job"]: t["health"] for t in active}
+              if len(up) == 3 and all(v == "up" for v in up.values()):
+                  print("Prometheus targets UP:", up)
+                  break
+              time.sleep(1)
+          else:
+              raise SystemExit(f"Prometheus targets not all up: {up}")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stack-e2e
+          path: autoforge/docs/stack-e2e.json
+          retention-days: 7
+      - if: always()
+        working-directory: autoforge/deploy
+        env:
+          FLOW_DB_PASSWORD: ci-flow-pass-${{ github.run_id }}
+          INTERNAL_SERVICE_TOKEN: ci-internal-${{ github.run_id }}
+          DEMO_API_TOKEN: ci-demo-${{ github.run_id }}
+          DEMO_BASIC_PASS: ci-basic-${{ github.run_id }}
+        run: docker compose -f compose.stack.yaml --profile monitoring down -v

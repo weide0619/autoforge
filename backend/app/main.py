@@ -6,14 +6,18 @@ from uuid import uuid4
 
 import httpx
 from fastapi import FastAPI, Header, HTTPException, Response
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import batch, flowlink
+from . import batch, flowlink, ops
 from .agent import investigate
 from .db import StepLog, budget_used, connect, digest, encode, initialize, linked_case, save_draft, view
 from .provider import MAX_BYTES, MAX_CALLS, LocalModel
 from .reports import ROOT, Reports
+
+METRICS = ops.Metrics("autoforge")
+LIMITER = ops.RateLimiter()
 
 
 @asynccontextmanager
@@ -23,6 +27,66 @@ async def lifespan(app):
 
 
 app = FastAPI(title="AutoForge", lifespan=lifespan)
+app.add_middleware(
+    ops.OpsMiddleware,
+    service="autoforge",
+    env_prefix="AUTOFORGE",
+    metrics=METRICS,
+    limiter=LIMITER,
+)
+
+
+@app.get("/healthz")
+def healthz():
+    try:
+        with connect() as db:
+            db.execute("SELECT 1 FROM cases LIMIT 1").fetchone()
+            db.execute("SELECT 1 FROM batches LIMIT 1").fetchone()
+        return {"status": "ok", "service": "autoforge", "ready": True, "db": "ok"}
+    except Exception:
+        return JSONResponse({"status": "error", "service": "autoforge", "ready": False, "db": "error"}, 503)
+
+
+@app.get("/readyz")
+def readyz():
+    return healthz()
+
+
+@app.get("/api/config")
+def config():
+    return {"flowengine_public_url": os.getenv("FLOWENGINE_PUBLIC_URL", "").strip()}
+
+
+@app.get("/metrics")
+def metrics():
+    def extra() -> list[str]:
+        try:
+            with connect() as db:
+                case_rows = db.execute(
+                    "SELECT state, count(*) FROM cases GROUP BY state ORDER BY state"
+                ).fetchall()
+                batch_rows = db.execute(
+                    "SELECT state, count(*) FROM batches GROUP BY state ORDER BY state"
+                ).fetchall()
+            lines = [
+                "# HELP autoforge_cases_total Stored single-line cases grouped by state.",
+                "# TYPE autoforge_cases_total gauge",
+            ]
+            for row in case_rows:
+                lines.append(f'autoforge_cases_total{{state="{row[0]}"}} {row[1]}')
+            lines.extend(
+                [
+                    "# HELP autoforge_batches_total Stored multi-line batches grouped by state.",
+                    "# TYPE autoforge_batches_total gauge",
+                ]
+            )
+            for row in batch_rows:
+                lines.append(f'autoforge_batches_total{{state="{row[0]}"}} {row[1]}')
+            return lines
+        except Exception:
+            return []
+
+    return ops.metrics_response(METRICS, extra)
 
 
 @app.exception_handler(batch.BatchNotFound)
@@ -99,7 +163,10 @@ def load_reports(ids):
         return Reports.fixture()
     try:
         with httpx.Client(
-            base_url=os.environ.get("BOMGUARD_URL", "http://127.0.0.1:8425"), timeout=5, trust_env=False
+            base_url=os.environ.get("BOMGUARD_URL", "http://127.0.0.1:8425"),
+            headers=ops.service_headers("BOMGUARD_API_TOKEN"),
+            timeout=5,
+            trust_env=False,
         ) as client:
             return Reports.live(client, ids)
     except httpx.HTTPError as exc:
@@ -111,7 +178,10 @@ def load_reports(ids):
 def fetch_flow(run_id):
     try:
         with httpx.Client(
-            base_url=os.environ.get("FLOWENGINE_URL", "http://127.0.0.1:8450"), timeout=5, trust_env=False
+            base_url=os.environ.get("FLOWENGINE_URL", "http://127.0.0.1:8450"),
+            headers=ops.service_headers("FLOWENGINE_API_TOKEN"),
+            timeout=5,
+            trust_env=False,
         ) as client:
             return flowlink.fetch(client, run_id)
     except flowlink.ReceiptError as exc:
@@ -357,7 +427,7 @@ def preview_batch_flow(run_id: str):
                 "total_shortage": sum(line["shortage"] for line in lines),
             }
         )
-    return {
+    out = {
         "run_id": run_id,
         "schema_version": summary["schema_version"],
         "input_digest": summary["input_digest"],
@@ -369,6 +439,10 @@ def preview_batch_flow(run_id: str):
         "suppliers": suppliers,
         "lines": summary["lines"],
     }
+    public = os.getenv("FLOWENGINE_PUBLIC_URL", "").strip()
+    if public:
+        out["flowengine_public_url"] = public
+    return out
 
 
 @app.post("/api/batches")
