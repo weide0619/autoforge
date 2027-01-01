@@ -479,3 +479,68 @@ def test_crash_mid_execution_rolls_back_and_replay_resumes(api, monkeypatch):
     with connect() as db:
         assert db.execute("SELECT count(*) FROM batches").fetchone()[0] == 1
         assert db.execute("SELECT count(*) FROM batch_cases").fetchone()[0] == 2
+
+
+def test_concurrent_recover_resumes_pending_batch_once(api, monkeypatch):
+    setup(monkeypatch)
+    bid = pending_batch("race-recover")
+    from concurrent.futures import ThreadPoolExecutor
+
+    def attempt(_):
+        try:
+            return batch.execute_batch(bid, recover=True)
+        except batch.BatchConflict:
+            return None
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(attempt, range(4)))
+    assert sum(1 for result in results if result is not None) == 1
+    data = batch.view_batch(bid)
+    assert data["state"] == "NEEDS_REVIEW"
+    assert all(item["state"] == "NEEDS_REVIEW" and item["attempts"] == 1 for item in data["suppliers"])
+    kinds = [event["kind"] for event in data["events"]]
+    assert kinds.count("CASE_RESUMED") == 2
+    assert kinds.count("CASE_RECOVERED") == 2
+    assert kinds.count("BATCH_RECOVERED") == 1
+    with connect() as db:
+        assert db.execute("SELECT count(*) FROM batch_cases WHERE batch_id=?", (bid,)).fetchone()[0] == 2
+
+
+def test_concurrent_decisions_on_same_draft_record_only_one(api, monkeypatch):
+    setup(monkeypatch)
+    data = create(api).json()
+    bid = data["id"]
+    a = case_view(data, "A")
+    from concurrent.futures import ThreadPoolExecutor
+
+    def approve(reviewer):
+        try:
+            return batch.decide_case(
+                bid,
+                "A",
+                version=a["version"],
+                digest_value=a["draft"]["digest"],
+                reviewer=reviewer,
+                decision="approve",
+            )
+        except batch.BatchConflict as exc:
+            return str(exc)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(approve, ["R1", "R2", "R3", "R4"]))
+    winners = [result for result in results if isinstance(result, dict)]
+    conflicts = [result for result in results if isinstance(result, str)]
+    assert len(winners) == 1
+    assert len(conflicts) == 3 and all("Decision already recorded" in item for item in conflicts)
+    final = batch.view_batch(bid)
+    approved_events = [
+        event for event in final["events"] if event["kind"] == "APPROVED" and event["alias"] == "A"
+    ]
+    assert len(approved_events) == 1
+    winner_reviewer = case_view(winners[0], "A")["decision"]["reviewer"]
+    a_after = case_view(final, "A")
+    assert a_after["state"] == "APPROVED"
+    assert a_after["decision"]["reviewer"] == winner_reviewer
+    assert approved_events[0]["detail"]["reviewer"] == winner_reviewer
+    b_after = case_view(final, "B")
+    assert b_after["state"] == "NEEDS_REVIEW" and b_after["attempts"] == 1

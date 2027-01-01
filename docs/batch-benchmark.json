@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "sqlite": "3.53.1",
+    "cpu_count": 12,
+    "journal_mode": "wal"
+  },
+  "workload": {
+    "lines_per_batch": 17,
+    "suppliers": 2,
+    "drafts_per_batch": 2,
+    "batches_per_level": 12,
+    "levels": [
+      1,
+      2,
+      4
+    ],
+    "warmup_batches": 1
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "batches": 12,
+      "wall_ms": 930.3,
+      "throughput_batches_per_s": 12.9,
+      "latency_ms": {
+        "median": 80.45,
+        "p95": 83.38,
+        "min": 67.37,
+        "max": 83.42
+      }
+    },
+    {
+      "concurrency": 2,
+      "batches": 12,
+      "wall_ms": 788.9,
+      "throughput_batches_per_s": 15.21,
+      "latency_ms": {
+        "median": 126.89,
+        "p95": 142.4,
+        "min": 98.76,
+        "max": 169.49
+      }
+    },
+    {
+      "concurrency": 4,
+      "batches": 12,
+      "wall_ms": 720.5,
+      "throughput_batches_per_s": 16.66,
+      "latency_ms": {
+        "median": 234.64,
+        "p95": 250.11,
+        "min": 85.01,
+        "max": 251.38
+      }
+    }
+  ],
+  "state_check": {
+    "integrity": "ok",
+    "batches": 37,
+    "cases": 74,
+    "drafts": 74,
+    "expected_drafts": 74
+  },
+  "notes": [
+    "In-process threads share one SQLite file and serialize on BEGIN IMMEDIATE; throughput is expected to stay near one writer.",
+    "Latency includes waiting for the write lock, so higher concurrency raises latency without raising throughput.",
+    "This measures batch drafting and commit cost only; HTTP, BOMGuard and FlowEngine latency are not included.",
+    "Local Windows machine with a temporary database; not a production capacity claim."
+  ]
+}
