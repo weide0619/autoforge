@@ -33,7 +33,7 @@ class Question(Body):
     question: str = Field(min_length=1, max_length=500)
     mode: Literal["rules", "local", "replay"] = "rules"
     quote_ids: tuple[int, int] | None = None
-    flow_run_id: str | None = Field(default=None, max_length=64)
+    flow_run_id: str | None = Field(default=None, min_length=1, max_length=64)
 
 
 class Version(Body):
@@ -71,16 +71,19 @@ def load_reports(ids):
         raise HTTPException(422, "Invalid source pair") from exc
 
 
-def load_flow_receipt(run_id, reports):
+def fetch_flow(run_id):
     try:
         with httpx.Client(
             base_url=os.environ.get("FLOWENGINE_URL", "http://127.0.0.1:8450"), timeout=5, trust_env=False
         ) as client:
-            envelope = flowlink.fetch(client, run_id)
+            return flowlink.fetch(client, run_id)
     except flowlink.ReceiptError as exc:
         raise HTTPException(409, f"Flow receipt rejected: {exc}") from exc
     except httpx.HTTPError as exc:
         raise HTTPException(503, "FlowEngine unavailable") from exc
+
+
+def verify_flow(run_id, envelope, reports):
     try:
         verified = flowlink.verify(envelope, reports)
     except flowlink.ReceiptError as exc:
@@ -88,6 +91,63 @@ def load_flow_receipt(run_id, reports):
     if verified["run_id"] != run_id:
         raise HTTPException(409, "Flow receipt rejected: run id mismatch")
     return verified
+
+
+@app.get("/api/flows/{run_id}")
+def preview_flow(run_id: str):
+    envelope = fetch_flow(run_id)
+    if not isinstance(envelope, dict):
+        raise HTTPException(409, "Invalid receipt")
+    ids = None
+    if envelope.get("source") == "bomguard-live":
+        metas = envelope.get("reports")
+        if (
+            not isinstance(metas, list)
+            or len(metas) != 2
+            or not all(isinstance(m, dict) and type(m.get("quote_id")) is int for m in metas)
+        ):
+            raise HTTPException(409, "Invalid live reports")
+        ids = [m["quote_id"] for m in metas]
+    reports = load_reports(ids)
+    flow = verify_flow(run_id, envelope, reports)
+    with connect() as db:
+        row = linked_case(db, run_id, digest(reports.raw))
+        if row:
+            check_link(row)
+    return {
+        **flow,
+        "quote_ids": ids,
+        "case_id": row["id"] if row else None,
+        "project": reports.raw[0]["project_code"],
+        "revision": reports.raw[0]["bom_revision"],
+        "suppliers": [
+            {
+                "alias": alias,
+                "name": r["supplier_id"],
+                "revision": r["quote_revision"],
+                "shortage": reports.lines[f"{alias}/{flow['line_key']}"]["shortage"],
+            }
+            for alias, r in zip("AB", reports.raw, strict=True)
+        ],
+    }
+
+
+def check_link(row, content=None):
+    if not (row["flow_run_id"] or row["flow_receipt"] or row["flow_digest"]):
+        return
+    try:
+        raw = json.loads(row["snapshot"])
+        if digest(raw) != row["flow_digest"]:
+            raise ValueError
+        flow = json.loads(row["flow_receipt"])
+        reports = Reports(raw)
+        if not isinstance(flow, dict) or flow.get("run_id") != row["flow_run_id"]:
+            raise ValueError
+        if flow != flowlink.verify_summary(flow, reports, flowlink.input_digest(raw)):
+            raise ValueError
+        flowlink.check_scope(flow, reports, row["question"], content)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(409, "STALE_SOURCE") from exc
 
 
 def recheck(case):
@@ -128,11 +188,13 @@ def run(sid):
         result = investigate(row["question"], reports, model=model, replay=replay, steps=journal)
         if row["flow_receipt"]:
             result["flow"] = json.loads(row["flow_receipt"])
+            flowlink.check_scope(result["flow"], reports, row["question"], result["draft"])
             result["steps"].append(
                 {"tool": "flow_receipt", "verified": True, "run_id": result["flow"]["run_id"]}
             )
         state = "NEEDS_REVIEW" if result["draft"] else "ANSWERED"
     except (httpx.HTTPError, ValueError, KeyError) as exc:
+        result = None
         state = "INTERRUPTED"
         error = type(exc).__name__
     with connect(True) as db:
@@ -155,7 +217,9 @@ def existing(db, key, fp):
     row = db.execute("SELECT * FROM cases WHERE request_key=?", (key,)).fetchone()
     if row and fp != row["fingerprint"]:
         raise HTTPException(409, "Key already used")
-    return view(db, row) if row else None
+    if row:
+        check_link(row)
+        return view(db, row)
 
 
 @app.post("/api/cases")
@@ -173,7 +237,12 @@ def create(
         if previous := existing(db, key, fp):
             return previous
     reports = load_reports(body.quote_ids)
-    flow = load_flow_receipt(body.flow_run_id, reports) if body.flow_run_id else None
+    flow = None
+    if body.flow_run_id:
+        envelope = fetch_flow(body.flow_run_id)
+        flow = verify_flow(body.flow_run_id, envelope, reports)
+        if envelope.get("source") == "bomguard-live" and not body.quote_ids:
+            raise HTTPException(409, "Live receipt requires BOMGuard quotes")
     snapshot_digest = digest(reports.raw)
     sid = uuid4().hex
     with connect(True) as db:
@@ -183,8 +252,13 @@ def create(
             row = linked_case(db, body.flow_run_id, snapshot_digest)
             if row:
                 if row["question"] == body.question and row["mode"] == body.mode:
+                    check_link(row)
                     return view(db, row)
                 raise HTTPException(409, "FlowEngine run already linked to another case")
+            try:
+                flowlink.check_scope(flow, reports, body.question)
+            except flowlink.ReceiptError as exc:
+                raise HTTPException(409, f"Flow receipt rejected: {exc}") from exc
         db.execute(
             "INSERT INTO cases(id,request_key,fingerprint,question,mode,state,source,snapshot,flow_run_id,flow_digest,flow_receipt)"
             " VALUES(?,?,?,?,?,'INVESTIGATING',?,?,?,?,?)",
@@ -208,13 +282,16 @@ def create(
 @app.get("/api/cases/{sid}")
 def detail(sid: str):
     with connect() as db:
-        return view(db, read(db, sid))
+        row = read(db, sid)
+        check_link(row)
+        return view(db, row)
 
 
 @app.post("/api/cases/{sid}/resume")
 def resume(sid: str, body: Version):
     with connect(True) as db:
         row = read(db, sid)
+        check_link(row)
         if row["version"] != body.version or row["state"] != "INTERRUPTED":
             raise HTTPException(409, "Already resumed")
         calls, reserved = budget_used(db, sid)
@@ -240,6 +317,7 @@ def revise(sid: str, body: Edit):
             content["body"] = content["body"].replace(
                 "availability and lead time", "the earliest delivery date"
             )
+        check_link(row, content)
         save_draft(db, sid, body.version + 1, content, json.loads(row["snapshot"]))
         db.execute("UPDATE cases SET version=version+1,state='NEEDS_REVIEW' WHERE id=?", (sid,))
         return view(db, read(db, sid))
@@ -256,6 +334,7 @@ def lookup(db, did):
     actual = digest([case["id"], case["version"], content, digest(json.loads(case["snapshot"]))])
     if actual != draft["digest"]:
         raise HTTPException(409, "STALE_SOURCE")
+    check_link(case, content)
     return draft, case
 
 

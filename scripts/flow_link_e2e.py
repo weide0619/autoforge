@@ -73,6 +73,13 @@ def main():
     )
 
     body = {"question": QUESTION, "mode": "rules", "flow_run_id": run_id}
+    for wrong in ("001", "004 and 001", ""):
+        rejected = app.post(
+            "/api/cases",
+            json=body | {"question": QUESTION.replace("004", wrong)},
+            headers={"Idempotency-Key": "link-case-" + stamp},
+        )
+        check(rejected.status_code == 409, f"Rejected first request for line {wrong or 'missing'}", evidence)
     case = app.post("/api/cases", json=body, headers={"Idempotency-Key": "link-case-" + stamp})
     check(case.status_code == 200, "AutoForge accepted the verified receipt", evidence)
     case = case.json()

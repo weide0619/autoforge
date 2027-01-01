@@ -65,6 +65,15 @@ def explain(item):
     return "This line satisfies the recorded checks."
 
 
+def followup(f, topic="availability"):
+    request = "the earliest delivery date" if topic == "delivery" else "availability and lead time"
+    return {
+        "target": f["ref"].split("/")[0],
+        "ref": f["ref"],
+        "body": f"Dear {f['supplier']},\n\nPlease confirm {request} for the remaining {f['shortage']} pieces on line {f['key']}.\n\nThank you.",
+    }
+
+
 def investigate(text, reports, model=None, replay=None, *, typed_counts=True, steps=None):
     trace = []
     if model:
@@ -146,11 +155,7 @@ def investigate(text, reports, model=None, replay=None, *, typed_counts=True, st
     if action == "DRAFT":
         f = next((f for f in lines if f["ref"] == f"{plan.target}/{plan.key}"), None)
         if f and f["shortage"] and f["shortage"] > 0:
-            draft = {
-                "target": plan.target,
-                "ref": f["ref"],
-                "body": f"Dear {f['supplier']},\n\nPlease confirm availability and lead time for the remaining {f['shortage']} pieces on line {f['key']}.\n\nThank you.",
-            }
+            draft = followup(f)
             trace.append({"tool": "propose_followup", "ref": f["ref"]})
         else:
             action = "INSUFFICIENT"

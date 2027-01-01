@@ -69,6 +69,8 @@ def test_verify_accepts_matching_receipt():
     [
         lambda e: e.update(schema_version="flowengine.receipt/v0"),
         lambda e: e.update(state="FAILED"),
+        lambda e: e.update(individually_sufficient=["Supplier A"]),
+        lambda e: e["quotes"][0].update(supplier=[]),
         lambda e: e.update(input_digest="sha256:" + "0" * 64),
         lambda e: e["reports"][0].update(quote_revision="Q9"),
         lambda e: e["reports"][0].update(digest="sha256:" + "0" * 64),
@@ -223,3 +225,79 @@ def test_tampered_snapshot_blocks_export_and_revision_is_version_bound(api, monk
     rejected = api.post(new_path + "/decision", json=new_decision)
     assert rejected.status_code == 409
     assert rejected.json()["detail"] == "STALE_SOURCE"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Draft a request for Supplier A line 001.",
+        "Draft a request for Supplier A.",
+        "Draft a request for Supplier A lines 004 and 001.",
+        "Draft a request for Supplier C line 004.",
+        "Draft a request for Supplier A and Supplier B line 004.",
+        "Draft a request for Supplier A and Supplier C line 004.",
+        "Draft a request for Supplier A line 004 and 100.",
+    ],
+)
+def test_first_request_must_match_receipt_scope(api, monkeypatch, question):
+    from app.db import connect
+
+    mock_flow(monkeypatch, envelope())
+    bad = api.post("/api/cases", json=create_body(question=question), headers=HEADERS)
+    assert bad.status_code == 409
+    with connect() as db:
+        for table in ("cases", "attempts", "drafts"):
+            assert db.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == 0
+    valid = api.post(
+        "/api/cases", json=create_body(question=QUESTION.replace("Supplier A", "Supplier B")), headers=HEADERS
+    )
+    assert valid.json()["draft"]["content"]["ref"] == "B/004"
+    assert "60 pieces" in valid.json()["draft"]["content"]["body"]
+
+
+def test_old_misbound_case_cannot_be_approved_revised_or_exported(api, monkeypatch):
+    from app.db import connect
+
+    mock_flow(monkeypatch, envelope())
+    case = api.post("/api/cases", json=create_body(), headers=HEADERS).json()
+    draft = case["draft"]
+    path = f"/api/drafts/{draft['id']}"
+    decision = dict(reviewer="Sam", version=1, digest=draft["digest"], decision="approve")
+    assert api.post(path + "/decision", json=decision).status_code == 200
+    with connect(True) as db:
+        db.execute("UPDATE cases SET question=?", (QUESTION.replace("004", "001"),))
+    assert api.get(path + "/export").status_code == 409
+    assert api.post(path + "/decision", json=decision).status_code == 409
+    assert (
+        api.post(f"/api/cases/{case['id']}/drafts", json={"version": 1, "topic": "delivery"}).status_code
+        == 409
+    )
+
+
+def test_preview_is_read_only_and_reopens_existing_case(api, monkeypatch):
+    from app.db import connect
+
+    mock_flow(monkeypatch, envelope())
+    url = f"/api/flows/{RUN_ID}"
+    preview = api.get(url).json()
+    assert preview["quote_ids"] is None and preview["case_id"] is None
+    assert [(q["alias"], q["shortage"]) for q in preview["suppliers"]] == [("A", 40), ("B", 60)]
+    with connect() as db:
+        assert db.execute("SELECT count(*) FROM cases").fetchone()[0] == 0
+    case = api.post("/api/cases", json=create_body(), headers=HEADERS).json()
+    assert api.get(url).json()["case_id"] == case["id"]
+
+
+def test_live_receipt_cannot_fall_back_to_identical_snapshot(api, monkeypatch):
+    mock_flow(monkeypatch, envelope(source="bomguard-live"))
+    rejected = api.post("/api/cases", json=create_body(), headers=HEADERS)
+    assert rejected.status_code == 409
+    assert "requires BOMGuard quotes" in rejected.json()["detail"]
+
+
+def test_swapped_alias_must_not_misaddress_a_named_supplier():
+    reports = Reports(Reports.fixture().raw[::-1])
+    flow = flowlink.verify(envelope(reports), reports)
+    with pytest.raises(flowlink.ReceiptError):
+        flowlink.check_scope(flow, reports, QUESTION)
+    flowlink.check_scope(flow, reports, "Draft a request for quote A line 004.")

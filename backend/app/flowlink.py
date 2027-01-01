@@ -4,6 +4,9 @@ import re
 
 import httpx
 
+from .agent import followup
+from .planner import baseline
+
 SCHEMA_VERSION = "flowengine.receipt/v1"
 RUN_ID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 LINE_KEY = re.compile(r"^[0-9]{3}$")
@@ -69,22 +72,31 @@ def verify(envelope, reports):
             raise ReceiptError("Receipt report metadata does not match the source report")
         if meta.get("digest") != report_digest(report):
             raise ReceiptError("Receipt report digest does not match the source report")
+    summary = verify_summary(envelope, reports, expected)
+    sufficient = [q["supplier"] for q in summary["quotes"] if not q["shortage"]]
+    if envelope.get("individually_sufficient") != sufficient:
+        raise ReceiptError("Receipt sufficiency does not match the shortages")
+    return summary
+
+
+def verify_summary(envelope, reports, expected):
     line_key = envelope.get("line_key")
     if not isinstance(line_key, str) or not LINE_KEY.match(line_key):
         raise ReceiptError("Receipt line key is invalid")
     quotes = envelope.get("quotes")
     if not isinstance(quotes, list) or len(quotes) != 2:
         raise ReceiptError("Receipt must list one quote per supplier")
+    suppliers = {r["supplier_id"] for r in reports.raw}
     seen = {}
     for quote in quotes:
         supplier = quote.get("supplier") if isinstance(quote, dict) else None
         shortage = quote.get("shortage") if isinstance(quote, dict) else None
-        if supplier not in by_supplier or supplier in seen:
+        if not isinstance(supplier, str) or supplier not in suppliers or supplier in seen:
             raise ReceiptError("Receipt quotes mix or duplicate suppliers")
         if type(shortage) is not int or shortage < 0:
             raise ReceiptError("Receipt shortage is invalid")
         seen[supplier] = shortage
-    for report in raw:
+    for report in reports.raw:
         finding = next((f for f in report["findings"] if f["key"] == line_key), None)
         if finding is None:
             raise ReceiptError("Receipt line is missing from a source report")
@@ -100,6 +112,31 @@ def verify(envelope, reports):
         "line_key": line_key,
         "quotes": [{"supplier": supplier, "shortage": seen[supplier]} for supplier in sorted(seen)],
     }
+
+
+def check_scope(flow, reports, question, draft=None):
+    plan = baseline(question)
+    key = flow["line_key"]
+    names = re.findall(r"(?:supplier|供应商|pembekal)\s*([a-z]+)", question, re.I)
+    if (
+        plan.action != "DRAFT"
+        or plan.scope != plan.target
+        or plan.key != key
+        or re.findall(r"\d+", question) != [key]
+        or any(name.upper() != plan.target for name in names)
+    ):
+        raise ReceiptError("Specify one supplier and the exact receipt line")
+    line = reports.lines[f"{plan.target}/{key}"]
+    if (
+        names
+        and line["supplier"] in ("Supplier A", "Supplier B")
+        and line["supplier"] != f"Supplier {plan.target}"
+    ):
+        raise ReceiptError("Use the quote alias for the selected recipient")
+    if not line["shortage"]:
+        raise ReceiptError("No shortage for this supplier")
+    if draft is not None and draft not in (followup(line), followup(line, "delivery")):
+        raise ReceiptError("Draft does not match the verified receipt")
 
 
 def build_envelope(reports, run_id, line_key="004"):

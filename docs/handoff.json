@@ -1,0 +1,71 @@
+{
+  "runId": "d936d6d6-dd55-4c83-92bb-4c0fcdb4dee8",
+  "caseId": "7d697961c52a4d309629e2e87a3129df",
+  "attempts": [
+    {
+      "run_id": "d936d6d6-dd55-4c83-92bb-4c0fcdb4dee8",
+      "worker": "47429e70f0e87c9d",
+      "attempt": 1,
+      "node_id": "b",
+      "outcome": "EXPIRED",
+      "ended_at": "2027-01-01T08:18:02.288868+08:00",
+      "error_code": "LEASE_EXPIRED",
+      "started_at": "2027-01-01T08:18:01.056018+08:00"
+    },
+    {
+      "run_id": "d936d6d6-dd55-4c83-92bb-4c0fcdb4dee8",
+      "worker": "4f22c7ddb2f37b52",
+      "attempt": 2,
+      "node_id": "b",
+      "outcome": "SUCCEEDED",
+      "ended_at": "2027-01-01T08:18:03.442704+08:00",
+      "error_code": null,
+      "started_at": "2027-01-01T08:18:03.431359+08:00"
+    }
+  ],
+  "staleAttemptRejected": true,
+  "receipt": {
+    "source": "bomguard-live",
+    "schema_version": "flowengine.receipt/v1",
+    "run_id": "d936d6d6-dd55-4c83-92bb-4c0fcdb4dee8",
+    "state": "SUCCEEDED",
+    "input_digest": "sha256:c6565a13c177927cd72721fbfefa5fbfcd2585d0f477e061dd3b06d4dc220a2b",
+    "reports": [
+      {
+        "supplier": "Supplier A",
+        "project_code": "Atlas",
+        "bom_revision": "REV-B",
+        "bom_revision_id": 1,
+        "quote_id": 1,
+        "audit_run_id": 1,
+        "quote_revision": "Q1",
+        "digest": "sha256:c011a14a35e85ab533a0992811b61023ee5a8c06bc69d37669f048322bea6fab"
+      },
+      {
+        "supplier": "Supplier B",
+        "project_code": "Atlas",
+        "bom_revision": "REV-B",
+        "bom_revision_id": 1,
+        "quote_id": 2,
+        "audit_run_id": 2,
+        "quote_revision": "Q1",
+        "digest": "sha256:39615f8753c2c01ef2164bcaab86607aa71e7ec0b6f4cfa844e759a3561cc2ca"
+      }
+    ],
+    "line_key": "004",
+    "quotes": [
+      {
+        "supplier": "Supplier A",
+        "shortage": 40
+      },
+      {
+        "supplier": "Supplier B",
+        "shortage": 60
+      }
+    ],
+    "individually_sufficient": []
+  },
+  "body": "Dear Supplier A,\n\nPlease confirm the earliest delivery date for the remaining 40 pieces on line 004.\n\nThank you.",
+  "reversed": "Dear Supplier B,\n\nPlease confirm availability and lead time for the remaining 60 pieces on line 004.\n\nThank you.",
+  "staleExport": 409
+}

@@ -33,6 +33,17 @@ type Fact = {
   run: number;
   packs: Record<string, unknown>[];
 };
+const runId = new URLSearchParams(location.search).get('flow_run_id');
+type Preview = {
+  run_id: string;
+  input_digest: string;
+  line_key: string;
+  project: string;
+  revision: string;
+  quote_ids: number[] | null;
+  case_id: string | null;
+  suppliers: { alias: string; name: string; revision: string; shortage: number }[];
+};
 type Case = {
   id: string;
   version: number;
@@ -59,7 +70,7 @@ const samples = [
   ['Part number', 'Check Supplier A on line 002.'],
   ['Replay an error', demo],
 ];
-async function api(url: string, body?: object, key?: string): Promise<Case> {
+async function api<T = Case>(url: string, body?: object, key?: string): Promise<T> {
   const response = await fetch(
     url,
     body
@@ -76,6 +87,7 @@ async function api(url: string, body?: object, key?: string): Promise<Case> {
   return result;
 }
 function App() {
+  const [preview, setPreview] = useState<Preview>();
   const [data, setData] = useState<Case>(),
     [query, setQuery] = useState(compare),
     [mode, setMode] = useState('rules');
@@ -108,9 +120,23 @@ function App() {
   function ask(q = query, m = mode) {
     const value = JSON.stringify([q, m]);
     if (value !== pending.current.value) pending.current = { value, key: crypto.randomUUID() };
-    action('/api/cases', { question: q, mode: m }, pending.current.key);
+    const link = preview ? { flow_run_id: preview.run_id, quote_ids: preview.quote_ids } : {};
+    action('/api/cases', { question: q, mode: m, ...link }, pending.current.key);
   }
   useEffect(() => {
+    if (runId !== null) {
+      if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(runId)) {
+        setError('Invalid FlowEngine run ID.');
+        return;
+      }
+      api<Preview>('/api/flows/' + runId)
+        .then((info) => {
+          setPreview(info);
+          if (info.case_id) action('/api/cases/' + info.case_id);
+        })
+        .catch((e) => setError(e.message));
+      return;
+    }
     const id = location.hash.slice(1);
     if (/^[a-f0-9]{32}$/.test(id)) action('/api/cases/' + id);
     else ask();
@@ -133,56 +159,107 @@ function App() {
             AutoForge
           </div>
           <span>Procurement</span>
-          <small>Atlas · REV-B</small>
+          <small>
+            {preview
+              ? preview.project + ' · ' + preview.revision
+              : runId === null
+                ? 'Atlas · REV-B'
+                : 'FlowEngine'}
+          </small>
         </nav>
       </header>
       <main>
         <div className="top">
           <h1>Quote investigation</h1>
-          <select
-            disabled={busy}
-            aria-label="Mode"
-            value={mode}
-            onChange={(e) => {
-              setMode(e.target.value);
-              if (e.target.value === 'replay') setQuery(demo);
-            }}
-          >
-            <option value="rules">Rules · offline</option>
-            <option value="local">Local AI · Qwen 3B</option>
-            <option value="replay">Error replay</option>
-          </select>
-        </div>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            ask();
-          }}
-        >
-          <textarea
-            maxLength={500}
-            aria-label="Question"
-            value={query}
-            disabled={busy || mode === 'replay'}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <button className="primary" disabled={!query.trim() || busy}>
-            {busy ? 'Checking…' : 'Investigate'}
-            <ArrowRight />
-          </button>
-        </form>
-        <div className="samples">
-          {samples.map(([title, q]) => (
-            <button
-              key={title}
+          {runId === null && (
+            <select
               disabled={busy}
-              onClick={() => ask(q, q === demo ? 'replay' : mode === 'local' ? 'local' : 'rules')}
+              aria-label="Mode"
+              value={mode}
+              onChange={(e) => {
+                setMode(e.target.value);
+                if (e.target.value === 'replay') setQuery(demo);
+              }}
             >
-              {title}
-              <ArrowUpRight />
-            </button>
-          ))}
+              <option value="rules">Rules · offline</option>
+              <option value="local">Local AI · Qwen 3B</option>
+              <option value="replay">Error replay</option>
+            </select>
+          )}
         </div>
+        {runId !== null ? (
+          preview ? (
+            <section className="receipt">
+              <h2>
+                <ShieldCheck /> Verified receipt · Line {preview.line_key}
+              </h2>
+              <p>
+                {preview.quote_ids ? 'BOMGuard · Live' : 'Bundled reports'} · FlowEngine run{' '}
+                <code>{preview.run_id}</code>
+              </p>
+              <div className="recipients">
+                {preview.suppliers.map((q) => (
+                  <div key={q.alias}>
+                    <strong>
+                      Quote {q.alias} · {q.name} · {q.revision}
+                    </strong>
+                    <span>{q.shortage} pieces short</span>
+                    {!data && !preview.case_id && (
+                      <button
+                        className="primary"
+                        disabled={busy || !q.shortage}
+                        onClick={() =>
+                          ask(`Draft a request for quote ${q.alias} line ${preview.line_key}.`, 'rules')
+                        }
+                      >
+                        Draft for {q.name} <ArrowRight />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <details>
+                <summary>Verified input digest</summary>
+                <code>{preview.input_digest}</code>
+              </details>
+            </section>
+          ) : (
+            !error && <p role="status">Checking both source reports…</p>
+          )
+        ) : (
+          <>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                ask();
+              }}
+            >
+              <textarea
+                maxLength={500}
+                aria-label="Question"
+                value={query}
+                disabled={busy || mode === 'replay'}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <button className="primary" disabled={!query.trim() || busy}>
+                {busy ? 'Checking…' : 'Investigate'}
+                <ArrowRight />
+              </button>
+            </form>
+            <div className="samples">
+              {samples.map(([title, q]) => (
+                <button
+                  key={title}
+                  disabled={busy}
+                  onClick={() => ask(q, q === demo ? 'replay' : mode === 'local' ? 'local' : 'rules')}
+                >
+                  {title}
+                  <ArrowUpRight />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         {error && (
           <p role="alert">
             {error} {data && <button onClick={() => action('/api/cases/' + data.id)}>Reload case</button>}

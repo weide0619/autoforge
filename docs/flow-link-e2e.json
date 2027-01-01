@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T16:04:00.792705+00:00",
-  "flow_run_id": "09c494f3-d7f4-474a-a047-902e4a4648f4",
-  "autoforge_case_id": "bdf89f4632814f7bb7842ce90eeca059",
+  "generated_at": "2027-01-01T00:18:12.126496+00:00",
+  "flow_run_id": "83d00c49-9bcd-43c8-b84c-876805628e8a",
+  "autoforge_case_id": "c7ed9b1e25614776b6820ed9ce612543",
   "receipt": {
     "line_key": "004",
     "quotes": [
@@ -35,6 +35,18 @@
     },
     {
       "check": "receipt reports and digest",
+      "ok": true
+    },
+    {
+      "check": "Rejected first request for line 001",
+      "ok": true
+    },
+    {
+      "check": "Rejected first request for line 004 and 001",
+      "ok": true
+    },
+    {
+      "check": "Rejected first request for line missing",
       "ok": true
     },
     {
